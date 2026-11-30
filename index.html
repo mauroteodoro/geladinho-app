@@ -55,11 +55,10 @@ input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- Header ---------- */
-.top{position:sticky;top:0;z-index:50;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:var(--bg);transition:box-shadow .25s}
-.top.scrolled{box-shadow:0 1px 0 var(--line)}
+.top{position:relative;z-index:1;padding:calc(16px + env(safe-area-inset-top)) 20px 14px;background:var(--bg)}
 .top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm)}
-.top h1{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.logo{width:42px;height:42px;border-radius:12px;object-fit:cover;display:block}
+.top h1{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text);text-rendering:optimizeLegibility}
 .top .sub{font-size:.78rem;color:var(--muted);font-weight:500}
 .top .grow{flex:1;min-width:0}
 .sync{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:.3s}
@@ -294,6 +293,24 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .chart-box{height:240px;position:relative}
 @media (min-width:700px){.stats{gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .card{margin-bottom:0}}
 .hide{display:none!important}
+.spin{display:inline-block;animation:spin .9s steps(8) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty i.spin{opacity:.8;color:var(--brand)}
+.stat .v .spin{color:var(--faint);font-size:1.1rem}
+.rep-hero .v .spin{font-size:1.8rem;opacity:.8}
+.hint{color:var(--muted);font-size:.82rem;line-height:1.45;margin:-4px 0 12px}
+.dt{display:flex;gap:8px;align-items:center}
+.dt .input{flex:1;font-size:1.05rem;letter-spacing:.02em}
+.cal{position:relative;width:46px;height:46px;flex:none;border-radius:var(--r-md);background:var(--surface-2);display:grid;place-items:center;font-size:1.3rem;color:var(--brand);transition:background .2s}
+.cal:hover{background:var(--surface-3)}
+.cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.kv{margin-top:14px;border-radius:var(--r-lg);background:var(--surface-2);padding:4px 14px;animation:pop .3s var(--ease)}
+.kv .row{border-color:var(--line)}
+.kv .row:first-child{padding-top:12px}
+.kv .tot b,.kv .tot .r{font-size:1.05rem;font-weight:800}
+.alert{margin-top:12px;border-radius:var(--r-lg);background:var(--amber-soft);padding:14px;font-size:.86rem;line-height:1.45;animation:pop .3s var(--ease)}
+.alert b{color:var(--amber)}
+.alert .btn{margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -305,7 +322,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     <img class="logo" src="geladinhos.jpg?v=3" alt="" />
     <div class="grow">
       <h1>Geladinhos</h1>
-      <div class="sub" id="hdrSub">Carregando…</div>
+      <div class="sub" id="hdrSub"><i class="ph-bold ph-spinner spin"></i> Carregando…</div>
     </div>
     <span class="sync" id="sync"></span>
   </div>
@@ -321,9 +338,9 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </button>
 
     <div class="stats">
-      <button class="stat red" data-go-filter="pendente"><div class="l"><i class="ph ph-hourglass-medium"></i>A receber</div><div class="v num" id="stReceber">R$ 0,00</div></button>
-      <button class="stat amber" data-go-tab="repasses"><div class="l"><i class="ph ph-hand-coins"></i>A repassar</div><div class="v num" id="stRepassar">R$ 0,00</div></button>
-      <div class="stat brand"><div class="l"><i class="ph ph-sun"></i>Hoje</div><div class="v num" id="stHoje">R$ 0,00</div></div>
+      <button class="stat red" data-go-filter="pendente"><div class="l"><i class="ph ph-hourglass-medium"></i>A receber</div><div class="v num" id="stReceber"><i class="ph-bold ph-spinner spin"></i></div></button>
+      <button class="stat amber" data-go-tab="repasses"><div class="l"><i class="ph ph-hand-coins"></i>A repassar</div><div class="v num" id="stRepassar"><i class="ph-bold ph-spinner spin"></i></div></button>
+      <div class="stat brand"><div class="l"><i class="ph ph-sun"></i>Hoje</div><div class="v num" id="stHoje"><i class="ph-bold ph-spinner spin"></i></div></div>
     </div>
 
     <div class="seg" id="segFiltro" style="margin-bottom:12px">
@@ -332,24 +349,33 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
       <button data-f="todos">Todos</button>
     </div>
     <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaPedidos" placeholder="Buscar pessoa…" autocomplete="off" /></div>
-    <div id="listaPedidos"><div class="empty"><i class="ph ph-spinner-gap"></i>Carregando…</div></div>
+    <div id="listaPedidos"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
   </section>
 
   <!-- ================= REPASSES ================= -->
   <section class="tab" id="tab-repasses">
     <div class="rep-hero" id="repHero">
       <div class="l">Recebido e ainda não repassado</div>
-      <div class="v num" id="repValor">R$ 0,00</div>
-      <div class="s" id="repSub">—</div>
+      <div class="v num" id="repValor"><i class="ph-bold ph-spinner spin"></i></div>
+      <div class="s" id="repSub">Carregando…</div>
       <button class="btn" id="btnRepassar"><i class="ph-bold ph-check-circle"></i>Marcar como repassado</button>
     </div>
     <div class="card">
-      <div class="card-h"><h3><i class="ph ph-clock-countdown"></i>Falta repassar</h3></div>
-      <div id="listaARepassar"></div>
+      <div class="card-h"><h3><i class="ph ph-funnel"></i>Data do último repasse</h3><button class="btn btn-soft btn-sm hide" id="corteLimpar"><i class="ph-bold ph-x"></i>Limpar</button></div>
+      <p class="hint">Veja no banco quando foi o último repasse e coloque a data aqui. O que foi recebido a partir desse dia é o que você ainda deve repassar.</p>
+      <div class="dt">
+        <input class="input num" id="corteData" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off" />
+        <label class="cal" aria-label="Abrir calendário"><i class="ph ph-calendar-blank"></i><input type="date" id="corteNat" tabindex="-1" /></label>
+      </div>
+      <div id="corteRes"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3><i class="ph ph-clock-countdown"></i><span id="tituloFalta">Falta repassar</span></h3></div>
+      <div id="listaARepassar"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
     </div>
     <div class="card">
       <div class="card-h"><h3><i class="ph ph-clock-counter-clockwise"></i>Repasses feitos</h3></div>
-      <div id="listaRepasses"></div>
+      <div id="listaRepasses"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
     </div>
   </section>
 
@@ -357,13 +383,13 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
   <section class="tab" id="tab-clientes">
     <button class="btn btn-primary btn-block" id="btnNovoCliente" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-user-plus"></i>Novo cliente</button>
     <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaClientes" placeholder="Buscar cliente…" autocomplete="off" /></div>
-    <div class="card"><div id="listaClientes"></div></div>
+    <div class="card"><div id="listaClientes"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div></div>
   </section>
 
   <!-- ================= SABORES ================= -->
   <section class="tab" id="tab-sabores">
     <button class="btn btn-primary btn-block" id="btnNovoSabor" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-plus"></i>Novo sabor</button>
-    <div class="card"><div id="listaSabores"></div></div>
+    <div class="card"><div id="listaSabores"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div></div>
   </section>
 
   <!-- ================= RELATÓRIOS ================= -->
@@ -385,7 +411,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </div>
     <div class="card" style="margin-top:14px">
       <div class="card-h"><h3><i class="ph ph-warning-circle" style="color:var(--red)"></i>Quem está devendo</h3></div>
-      <div id="listaDevedores"></div>
+      <div id="listaDevedores"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
     </div>
   </section>
 </main>
@@ -500,6 +526,10 @@ const dKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "
 const dCurta = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—");
 const dLonga = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "") : "—");
 const hojeKey = () => dKey(new Date());
+const LOAD = '<div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div>';
+const SPIN = '<i class="ph-bold ph-spinner spin"></i>';
+function carregando(btn, txt = "Salvando…") { const h = btn.innerHTML; btn.disabled = true; btn.innerHTML = SPIN + " " + txt; return () => { btn.disabled = false; btn.innerHTML = h; }; }
+const dataReceb = (p) => toDate(p.dataPagamento) || toDate(p.ultimoRecebimento) || toDate(p.data);
 
 const recebido = (p) => (typeof p.valorPago === "number" ? p.valorPago : p.pago ? p.total : 0);
 const falta = (p) => Math.max(0, round2(p.total - recebido(p)));
@@ -568,10 +598,10 @@ function iniciar() {
   onSnapshot(query(collection(db, "pedidos"), orderBy("data", "desc")), (s) => { pedidos = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.p = true; pronto(); renderTudo(); });
   onSnapshot(query(collection(db, "repasses"), orderBy("data", "desc")), (s) => { repasses = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.r = true; pronto(); renderRepasses(); }, () => { loaded.r = true; pronto(); });
 }
-function renderTudo() { renderPedidos(); renderClientes(); renderRepasses(); renderRelatorios(); renderHeader(); }
+function renderTudo() {
+  renderPedidos(); renderClientes(); renderRepasses(); renderRelatorios(); renderHeader(); }
 
 /* ================= Navegação ================= */
-addEventListener("scroll", () => $(".top").classList.toggle("scrolled", scrollY > 4), { passive: true });
 function irPara(tab) {
   $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
   $$(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + tab));
@@ -584,6 +614,7 @@ $$("[data-go-filter]").forEach((b) => b.addEventListener("click", () => setFiltr
 
 /* ================= Header + stats ================= */
 function renderHeader() {
+  if (!loaded.p) return;
   const totRec = pedidos.reduce((a, p) => a + falta(p), 0);
   const totRep = pedidos.reduce((a, p) => a + aRepassar(p), 0);
   const hoje = pedidos.filter((p) => toDate(p.data) && dKey(toDate(p.data)) === hojeKey());
@@ -620,6 +651,7 @@ function pillPedido(p) {
 
 function renderPedidos() {
   const box = $("#listaPedidos");
+  if (!loaded.p) { box.innerHTML = LOAD; return; }
   $("#cntPend").textContent = new Set(pedidos.filter((p) => falta(p) > 0).map((p) => p.clienteId)).size;
   let lista = pedidos;
   if (filtro === "pendente") lista = lista.filter((p) => falta(p) > 0);
@@ -723,6 +755,7 @@ window.abrirReceber = (cid) => {
     let v = round2(parseFloat(inp.value.replace(/\./g, "").replace(",", ".")) || 0);
     if (v <= 0) return toast("Digite um valor", "err");
     if (v > tot) v = tot;
+    const pronto = carregando($("#recOk"));
     const batch = writeBatch(db); let resto = v;
     for (const p of pend) {
       if (resto <= 0) break;
@@ -730,7 +763,7 @@ window.abrirReceber = (cid) => {
       const novo = round2(recebido(p) + take); const quit = novo >= p.total - 0.001;
       batch.update(doc(db, "pedidos", p.id), { valorPago: novo, pago: quit, dataPagamento: quit ? Timestamp.now() : p.dataPagamento || null, ultimoRecebimento: Timestamp.now() });
     }
-    await batch.commit();
+    try { await batch.commit(); } catch (e) { console.error(e); pronto(); return toast("Erro ao salvar", "err"); }
     fecharOv($("#ovForm")); vibrar(20);
     toast(v >= tot ? `${nome} quitou tudo (${brl(v)})` : `Recebido ${brl(v)} de ${nome}`);
   };
@@ -854,7 +887,7 @@ $("#pedSalvar").addEventListener("click", async () => {
   if (!itens.length) return;
   const total = totalPed(); const pago = ped.pagamento === "pago";
   const ds = $("#pedData").value || hojeKey();
-  const btn = $("#pedSalvar"); btn.disabled = true;
+  const btn = $("#pedSalvar"); const pronto = carregando(btn);
   try {
     const ref = await addDoc(collection(db, "pedidos"), {
       clienteId: c.id, clienteNome: c.nome, clienteWhatsapp: c.whatsapp || "", itens, total, pago,
@@ -863,7 +896,7 @@ $("#pedSalvar").addEventListener("click", async () => {
     });
     fecharOv($("#ovPedido")); vibrar(25);
     toast(`${c.nome.split(" ")[0]} · ${brl(total)} ${pago ? "pago" : "fiado"}`, "ok", () => deleteDoc(ref));
-  } catch (e) { console.error(e); toast("Erro ao salvar o pedido", "err"); btn.disabled = false; }
+  } catch (e) { console.error(e); toast("Erro ao salvar o pedido", "err"); pronto(); }
 });
 
 /* ================= VOZ ================= */
@@ -974,25 +1007,80 @@ $("#pedVoz").addEventListener("click", ouvir);
 $("#voiceCancel").addEventListener("click", fecharVoz);
 
 /* ================= REPASSES ================= */
+let corte = null; // Date do último repasse (filtro)
+try { const k = localStorage.getItem("corteRepasse"); if (k) corte = new Date(k + "T12:00:00"); } catch {}
 function renderRepasses() {
-  const lista = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => (toDate(a.dataPagamento) || toDate(a.data)) - (toDate(b.dataPagamento) || toDate(b.data)));
-  const tot = round2(lista.reduce((a, p) => a + aRepassar(p), 0));
+  if (!loaded.p) { $("#listaARepassar").innerHTML = LOAD; return; }
+  const todos = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => dataReceb(a) - dataReceb(b));
+  const tot = round2(todos.reduce((a, p) => a + aRepassar(p), 0));
   $("#repValor").textContent = brl(tot);
   $("#repHero").classList.toggle("zero", tot === 0);
-  $("#repSub").textContent = tot === 0 ? "Tudo repassado 🎉" : `${lista.length} pedido${lista.length > 1 ? "s" : ""} recebido${lista.length > 1 ? "s" : ""} aguardando repasse`;
+  $("#repSub").textContent = tot === 0 ? "Tudo repassado 🎉" : `${todos.length} pedido${todos.length > 1 ? "s" : ""} recebido${todos.length > 1 ? "s" : ""} aguardando repasse`;
+  renderCorte();
+  const ck = corte ? dKey(corte) : null;
+  const lista = ck ? todos.filter((p) => dKey(dataReceb(p)) >= ck) : todos;
+  $("#tituloFalta").textContent = ck ? `Recebido desde ${dCurta(corte)}` : "Falta repassar";
   $("#listaARepassar").innerHTML = lista.length ? lista.map((p) => `
-    <div class="row">${avatar(p.clienteNome)}<div class="t"><b>${esc(p.clienteNome)}</b><small>${dCurta(toDate(p.data))} · ${itensTxt(p)}</small></div>
+    <div class="row">${avatar(p.clienteNome)}<div class="t"><b>${esc(p.clienteNome)}</b><small>Recebido ${dCurta(dataReceb(p))} · ${itensTxt(p)}</small></div>
     <div class="r num" style="color:var(--amber)">${brl(aRepassar(p))}</div></div>`).join("")
-    : `<div class="empty"><i class="ph ph-check-circle"></i>Nada pendente de repasse.</div>`;
-  $("#listaRepasses").innerHTML = repasses.length ? repasses.slice(0, 50).map((r) => `
+    : `<div class="empty"><i class="ph ph-check-circle"></i>${ck ? "Nada recebido desde " + dCurta(corte) + "." : "Nada pendente de repasse."}</div>`;
+  $("#listaRepasses").innerHTML = !loaded.r ? LOAD : repasses.length ? repasses.slice(0, 50).map((r) => `
     <div class="row"><span class="av" style="background:var(--green-soft);color:var(--green)"><i class="ph-bold ph-check"></i></span>
-    <div class="t"><b class="num">${brl(r.valor)}</b><small>${toDate(r.data)?.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })} · ${(r.itens || []).length} pedido${(r.itens || []).length === 1 ? "" : "s"}</small></div>
+    <div class="t"><b class="num">${brl(r.valor)}</b><small>${r.tipo === "corte" ? "Acerto: recebidos antes de " + dCurta(toDate(r.data)) : toDate(r.data)?.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })} · ${(r.itens || []).length} pedido${(r.itens || []).length === 1 ? "" : "s"}</small></div>
     <button class="icon-btn danger" onclick="desfazerRepasse('${r.id}')" aria-label="Desfazer"><i class="ph ph-arrow-u-up-left"></i></button></div>`).join("")
     : `<div class="empty"><i class="ph ph-hand-coins"></i>Nenhum repasse registrado ainda.</div>`;
   renderHeader();
 }
+function renderCorte() {
+  const box = $("#corteRes");
+  $("#corteLimpar").classList.toggle("hide", !corte);
+  if (!corte) { box.innerHTML = ""; return; }
+  const ck = dKey(corte), dc = dCurta(corte);
+  const depois = pedidos.filter((p) => aRepassar(p) > 0 && dKey(dataReceb(p)) >= ck);
+  const antes = pedidos.filter((p) => aRepassar(p) > 0 && dKey(dataReceb(p)) < ck);
+  const vDep = round2(depois.reduce((a, p) => a + aRepassar(p), 0));
+  const vAnt = round2(antes.reduce((a, p) => a + aRepassar(p), 0));
+  const vFut = round2(pedidos.reduce((a, p) => a + falta(p), 0));
+  box.innerHTML = `<div class="kv">
+      <div class="row"><div class="t"><b>Recebido desde ${dc}</b><small>${depois.length} pedido${depois.length === 1 ? "" : "s"} · deve repassar</small></div><div class="r num" style="color:var(--amber)">${brl(vDep)}</div></div>
+      <div class="row"><div class="t"><b>Ainda vai receber</b><small>Fiado em aberto · entra no próximo repasse</small></div><div class="r num" style="color:var(--red)">${brl(vFut)}</div></div>
+      <div class="row tot"><div class="t"><b>Total para ela</b></div><div class="r num">${brl(vDep + vFut)}</div></div>
+    </div>
+    ${vAnt > 0 ? `<div class="alert">Tem <b>${brl(vAnt)}</b> recebido <b>antes de ${dc}</b> (${antes.length} pedido${antes.length === 1 ? "" : "s"}) ainda marcado como não repassado. Se você já repassou, marque aqui:
+      <button class="btn btn-primary btn-sm btn-block" id="corteMarcar"><i class="ph-bold ph-check"></i>Marcar o que foi antes de ${dc} como repassado</button></div>` : ""}`;
+  const b = $("#corteMarcar");
+  if (b) b.onclick = async () => {
+    if (!(await confirmar("Marcar como repassado?", `${antes.length} pedido(s) recebidos antes de ${dc}, somando ${brl(vAnt)}, vão para "repassado". Dá para desfazer depois no histórico.`, "Marcar"))) return;
+    const pronto = carregando($("#corteMarcar") || b);
+    try {
+      const batch = writeBatch(db); const itens = [];
+      for (const p of antes) { const v = aRepassar(p); batch.update(doc(db, "pedidos", p.id), { valorRepassado: round2(repassado(p) + v) }); itens.push({ pedidoId: p.id, valor: v, clienteNome: p.clienteNome }); }
+      const d = new Date(corte); d.setHours(12, 0, 0, 0);
+      batch.set(doc(collection(db, "repasses")), { valor: vAnt, data: Timestamp.fromDate(d), itens, tipo: "corte" });
+      await batch.commit(); vibrar(25); toast(`${brl(vAnt)} marcado como repassado`);
+    } catch (e) { console.error(e); pronto(); toast("Erro ao marcar", "err"); }
+  };
+}
+const mascaraData = (v) => { v = v.replace(/\D/g, "").slice(0, 8); if (v.length > 4) return v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4); if (v.length > 2) return v.slice(0, 2) + "/" + v.slice(2); return v; };
+function lerData(txt) { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(txt); if (!m) return null; const d = new Date(+m[3], +m[2] - 1, +m[1], 12); return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null; }
+function setCorte(d) {
+  corte = d;
+  try { d ? localStorage.setItem("corteRepasse", dKey(d)) : localStorage.removeItem("corteRepasse"); } catch {}
+  $("#corteData").value = d ? d.toLocaleDateString("pt-BR") : "";
+  $("#corteNat").value = d ? dKey(d) : "";
+  renderRepasses();
+}
+$("#corteData").addEventListener("input", (e) => {
+  e.target.value = mascaraData(e.target.value);
+  if (e.target.value.length === 10) { const d = lerData(e.target.value); if (d) { setCorte(d); e.target.blur(); } else toast("Data inválida", "err"); }
+  else if (!e.target.value) setCorte(null);
+});
+$("#corteNat").addEventListener("change", (e) => { if (e.target.value) setCorte(new Date(e.target.value + "T12:00:00")); });
+$("#corteNat").addEventListener("click", (e) => { try { e.target.showPicker?.(); } catch {} });
+$("#corteLimpar").addEventListener("click", () => setCorte(null));
+if (corte) { $("#corteData").value = corte.toLocaleDateString("pt-BR"); $("#corteNat").value = dKey(corte); }
 $("#btnRepassar").addEventListener("click", () => {
-  const lista = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => (toDate(a.dataPagamento) || toDate(a.data)) - (toDate(b.dataPagamento) || toDate(b.data)));
+  const lista = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => dataReceb(a) - dataReceb(b));
   const tot = round2(lista.reduce((a, p) => a + aRepassar(p), 0));
   $("#formTitulo").textContent = "Registrar repasse";
   $("#formBody").innerHTML = `
@@ -1004,6 +1092,7 @@ $("#btnRepassar").addEventListener("click", () => {
     let v = round2(parseFloat($("#repIn").value.replace(/\./g, "").replace(",", ".")) || 0);
     if (v <= 0) return toast("Digite um valor", "err");
     if (v > tot) v = tot;
+    const pronto = carregando($("#repOk"));
     const batch = writeBatch(db); let resto = v; const itens = [];
     for (const p of lista) {
       if (resto <= 0) break;
@@ -1012,7 +1101,7 @@ $("#btnRepassar").addEventListener("click", () => {
       itens.push({ pedidoId: p.id, valor: round2(take), clienteNome: p.clienteNome });
     }
     batch.set(doc(collection(db, "repasses")), { valor: v, data: Timestamp.now(), itens });
-    await batch.commit();
+    try { await batch.commit(); } catch (e) { console.error(e); pronto(); return toast("Erro ao salvar", "err"); }
     fecharOv($("#ovForm")); vibrar(25); toast(`Repasse de ${brl(v)} registrado`);
   };
   abrir("#ovForm"); setTimeout(() => $("#repIn").select(), 350);
@@ -1041,6 +1130,7 @@ function abrirFormCliente(id, nomeIni = "", depois) {
     const nome = up($("#fcNome").value); if (!nome) return toast("Digite o nome", "err");
     const dados = { nome, departamento: up($("#fcDep").value), whatsapp: $("#fcFone").value.replace(/\D/g, "") };
     if (!c && clientes.some((x) => norm(x.nome) === norm(nome))) return toast("Já existe um cliente com esse nome", "err");
+    const pronto = carregando($("#fcOk"));
     try {
       if (c) { await updateDoc(doc(db, "clientes", c.id), dados); toast("Cliente atualizado"); fecharOv($("#ovForm")); }
       else {
@@ -1048,7 +1138,7 @@ function abrirFormCliente(id, nomeIni = "", depois) {
         fecharOv($("#ovForm")); toast(`${nome} cadastrado`);
         if (depois) { const espera = () => (clientes.some((x) => x.id === ref.id) ? depois(ref.id) : setTimeout(espera, 80)); espera(); }
       }
-    } catch (e) { console.error(e); toast("Erro ao salvar", "err"); }
+    } catch (e) { console.error(e); pronto(); toast("Erro ao salvar", "err"); }
   };
   abrir("#ovForm"); setTimeout(() => !c && $("#fcNome").focus(), 350);
 }
@@ -1056,6 +1146,7 @@ window.editarCliente = (id) => abrirFormCliente(id);
 $("#btnNovoCliente").addEventListener("click", () => abrirFormCliente(null));
 $("#buscaClientes").addEventListener("input", renderClientes);
 function renderClientes() {
+  if (!loaded.c || !loaded.p) { $("#listaClientes").innerHTML = LOAD; return; }
   const q = norm($("#buscaClientes").value);
   const lista = clientes.filter((c) => !q || norm(c.nome).includes(q) || norm(c.departamento).includes(q));
   $("#listaClientes").innerHTML = lista.length ? lista.map((c) => {
@@ -1084,14 +1175,16 @@ function abrirFormSabor(id) {
   $("#fsOk").onclick = async () => {
     const nome = up($("#fsNome").value); const preco = round2(parseFloat($("#fsPreco").value.replace(",", ".")) || 0);
     if (!nome || preco <= 0) return toast("Preencha sabor e preço", "err");
+    const pronto = carregando($("#fsOk"));
     try { if (s) await updateDoc(doc(db, "sabores", s.id), { nome, preco }); else await addDoc(collection(db, "sabores"), { nome, preco }); fecharOv($("#ovForm")); toast(s ? "Sabor atualizado" : `${nome} cadastrado`); }
-    catch (e) { console.error(e); toast("Erro ao salvar", "err"); }
+    catch (e) { console.error(e); pronto(); toast("Erro ao salvar", "err"); }
   };
   abrir("#ovForm"); setTimeout(() => !s && $("#fsNome").focus(), 350);
 }
 window.editarSabor = (id) => abrirFormSabor(id);
 $("#btnNovoSabor").addEventListener("click", () => abrirFormSabor(null));
 function renderSabores() {
+  if (!loaded.s) { $("#listaSabores").innerHTML = LOAD; return; }
   $("#listaSabores").innerHTML = sabores.length ? sabores.map((s) => `
     <div class="row"><span class="av" style="background:var(--surface-2);font-size:1.4rem">${emoji(s.nome)}</span><div class="t"><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small></div>
     <button class="icon-btn" onclick="editarSabor('${s.id}')" aria-label="Editar"><i class="ph ph-pencil-simple"></i></button>
@@ -1118,6 +1211,7 @@ function renderRelatorios() {
   $("#rPendente").textContent = brl(ps.reduce((a, p) => a + falta(p), 0));
   $("#rQtd").textContent = ps.reduce((a, p) => a + qtdItens(p), 0);
 
+  if (!loaded.p) { $("#listaDevedores").innerHTML = LOAD; return; }
   const dev = {};
   for (const p of pedidos) if (falta(p) > 0) { dev[p.clienteId] ??= { nome: p.clienteNome, v: 0, desde: toDate(p.data) }; dev[p.clienteId].v += falta(p); if (toDate(p.data) < dev[p.clienteId].desde) dev[p.clienteId].desde = toDate(p.data); }
   const ds = Object.entries(dev).sort((a, b) => b[1].v - a[1].v);
