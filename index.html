@@ -1,2005 +1,1095 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="apple-mobile-web-app-title" content="Geladinhos" />
-    <meta name="theme-color" content="#007aff" />
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Geladinhos" />
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="geladinhos.jpg?v=3" />
+<link rel="icon" type="image/jpeg" href="geladinhos.jpg?v=3" />
+<title>Geladinhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface-2:#f1f3f8; --surface-3:#e8ebf2;
+  --text:#111827; --muted:#6b7280; --faint:#9ca3af; --line:rgba(17,24,39,.07);
+  --brand:#6d5dfc; --brand-2:#9b5cf6; --brand-soft:rgba(109,93,252,.11); --on-brand:#fff;
+  --green:#16a34a; --green-soft:rgba(22,163,74,.12);
+  --red:#e11d48; --red-soft:rgba(225,29,72,.1);
+  --amber:#d97706; --amber-soft:rgba(217,119,6,.12);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.04),0 2px 8px rgba(17,24,39,.04);
+  --shadow:0 2px 6px rgba(17,24,39,.04),0 12px 32px rgba(17,24,39,.07);
+  --shadow-lg:0 -8px 40px rgba(17,24,39,.14);
+  --r-xl:26px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --nav-h:68px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1016; --surface:#171a22; --surface-2:#1f232d; --surface-3:#292e3a;
+    --text:#f3f4f6; --muted:#9aa3b2; --faint:#6b7280; --line:rgba(255,255,255,.07);
+    --brand:#8b7dff; --brand-2:#b18cff; --brand-soft:rgba(139,125,255,.16);
+    --green:#34d399; --green-soft:rgba(52,211,153,.14);
+    --red:#fb7185; --red-soft:rgba(251,113,133,.14);
+    --amber:#fbbf24; --amber-soft:rgba(251,191,36,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 -10px 40px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100dvh;
+  -webkit-font-smoothing:antialiased;touch-action:manipulation;overflow-x:hidden;
+  padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
 
-    <!-- Ícones do App -->
-    <link rel="apple-touch-icon" href="geladinhos.jpg?v=2" />
-    <link rel="icon" type="image/jpeg" href="geladinhos.jpg?v=2" />
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:50;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm)}
+.top h1{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.top .sub{font-size:.78rem;color:var(--muted);font-weight:500}
+.top .grow{flex:1;min-width:0}
+.sync{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:.3s}
+.sync.on{background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
 
-    <title>Geladinhos</title>
+main{max-width:760px;margin:0 auto;padding:6px 16px 0}
+.tab{display:none}
+.tab.active{display:block;animation:tabIn .45s var(--ease)}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-    <!-- Fonte do Sistema (San Francisco para iOS) e Ícones Phosphor -->
+/* ---------- Cards ---------- */
+.card{background:var(--surface);border-radius:var(--r-xl);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-h h3{font-size:1rem;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card-h h3 i{font-size:1.15rem;color:var(--brand)}
+.sec-title{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 4px 10px}
 
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-sm);text-align:left;transition:transform .2s var(--ease)}
+button.stat:active{transform:scale(.97)}
+.stat .l{font-size:.7rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:6px;white-space:nowrap}
+.stat .v{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.stat.red .v{color:var(--red)} .stat.green .v{color:var(--green)} .stat.amber .v{color:var(--amber)} .stat.brand .v{color:var(--brand)}
+@media (max-width:380px){.stat{padding:12px 10px}.stat .v{font-size:.95rem}}
 
-    <title>Geladinho App</title>
+/* ---------- Hero button ---------- */
+.hero-btn{width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r-xl);
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--on-brand);box-shadow:0 10px 30px -8px color-mix(in srgb,var(--brand) 70%,transparent);
+  transition:transform .25s var(--spring),box-shadow .25s;margin-bottom:14px;text-align:left;position:relative;overflow:hidden}
+.hero-btn::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 85% 10%,rgba(255,255,255,.28),transparent 70%)}
+.hero-btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px -8px color-mix(in srgb,var(--brand) 80%,transparent)}
+.hero-btn:active{transform:scale(.98)}
+.hero-btn .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.6rem;flex:none}
+.hero-btn b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+.hero-btn span{font-size:.8rem;opacity:.85}
+.hero-btn .mic{margin-left:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.3rem;flex:none;position:relative;z-index:1;transition:background .2s}
+.hero-btn .mic:hover{background:rgba(255,255,255,.3)}
 
-    <style>
-      /* ============================================================
-       VARIÁVEIS E RESET
-       ============================================================ */
-      :root {
-        --primary: #007aff;
-        --primary-gradient: linear-gradient(135deg, #5ac8fa, #007aff);
-        --secondary: #34c759;
-        --bg-color: #f8f9fa;
-        --glass-bg: rgba(255, 255, 255, 0.65);
-        --glass-border: rgba(255, 255, 255, 0.8);
-        --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-        --text-main: #1c1c1e;
-        --text-muted: #8e8e93;
-        --success: #34c759;
-        --danger: #ff3b30;
-        --radius-lg: 24px;
-        --radius-md: 16px;
-        --radius-sm: 10px;
-        --nav-height: 80px;
-      }
+/* ---------- Segmented ---------- */
+.seg{display:flex;background:var(--surface-3);border-radius:14px;padding:4px;gap:2px;position:relative}
+.seg button{flex:1;padding:9px 8px;border-radius:10px;font-size:.84rem;font-weight:600;color:var(--muted);transition:color .2s,background .2s;position:relative;z-index:1;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg .cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--surface-2);font-size:.7rem;line-height:18px}
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
-      }
+/* ---------- Search ---------- */
+.search{position:relative;margin-bottom:12px}
+.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:1.1rem;pointer-events:none}
+.input,.search input{width:100%;padding:13px 14px;border-radius:var(--r-md);border:1.5px solid transparent;background:var(--surface-2);font-size:1rem;outline:none;transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.search input{padding-left:42px;background:var(--surface)}
+.input:focus,.search input:focus{border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px var(--brand-soft)}
+label.f{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:14px 2px 6px}
 
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-main);
-        min-height: 100dvh;
-        touch-action: manipulation; /* Bloqueia o zoom de toque duplo */
-        padding-bottom: calc(
-          var(--nav-height) + 20px + env(safe-area-inset-bottom)
-        );
-        overflow-x: hidden;
-        overflow-y: scroll; /* Impede o menu de pular */
-        /* Fundo animado para destacar o efeito vidro */
-        background: linear-gradient(45deg, #e2f1ff, #e2f9ff, #f2e2ff, #fff5e2);
-        background-size: 400% 400%;
-        animation: gradientBG 15s ease infinite;
-      }
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:var(--r-md);font-weight:700;font-size:.95rem;transition:transform .18s var(--ease),background .2s,filter .2s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-primary{background:var(--brand);color:var(--on-brand)} .btn-primary:hover{filter:brightness(1.08)}
+.btn-green{background:var(--green);color:#fff} .btn-green:hover{filter:brightness(1.08)}
+.btn-soft{background:var(--surface-2);color:var(--text)} .btn-soft:hover{background:var(--surface-3)}
+.btn-ghost-green{background:var(--green-soft);color:var(--green)} .btn-ghost-green:hover{filter:brightness(1.05);background:color-mix(in srgb,var(--green) 20%,transparent)}
+.btn-ghost-brand{background:var(--brand-soft);color:var(--brand)} .btn-ghost-brand:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+.btn-sm{padding:9px 13px;font-size:.84rem;border-radius:12px}
+.btn-block{width:100%}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;color:var(--muted);font-size:1.15rem;transition:background .2s,color .2s,transform .15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn.danger:hover{background:var(--red-soft);color:var(--red)}
 
-      @keyframes gradientBG {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
-      }
+/* ---------- Avatar ---------- */
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none;color:#fff;letter-spacing:-.02em}
 
-      /* Bolhas de luz para dar profundidade ao vidro */
-      .orb {
-        position: fixed;
-        border-radius: 50%;
-        filter: blur(80px);
-        z-index: -1;
-        opacity: 0.6;
-      }
-      .orb-1 {
-        top: -10%;
-        left: -10%;
-        width: 300px;
-        height: 300px;
-        background: #90cdf4;
-      }
-      .orb-2 {
-        bottom: 10%;
-        right: -10%;
-        width: 250px;
-        height: 250px;
-        background: #805ad5;
-      }
-      .orb-3 {
-        top: 40%;
-        left: 60%;
-        width: 200px;
-        height: 200px;
-        background: #81e6d9;
-      }
+/* ---------- Client group (pedidos) ---------- */
+.grp{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-sm);margin-bottom:10px;overflow:hidden;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grp-h{display:flex;align-items:center;gap:12px;padding:14px 16px;width:100%;text-align:left;transition:background .2s}
+.grp-h:hover{background:var(--surface-2)}
+.grp-h .nm{font-weight:700;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-h .meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+.grp-h .amt{margin-left:auto;text-align:right;flex:none}
+.grp-h .amt b{display:block;font-weight:800;font-size:1rem}
+.grp-h .amt small{font-size:.7rem;color:var(--muted);font-weight:600}
+.grp-h .chev{color:var(--faint);transition:transform .3s var(--ease);font-size:1rem;flex:none}
+.grp.open .chev{transform:rotate(180deg)}
+.grp-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.grp.open .grp-b{grid-template-rows:1fr}
+.grp-b>div{overflow:hidden}
+.grp-in{padding:0 16px 14px}
+.ord{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.ord .d{font-size:.78rem;font-weight:700;color:var(--muted);width:44px;flex:none;line-height:1.2}
+.ord .it{flex:1;min-width:0;font-size:.9rem;line-height:1.35}
+.ord .it small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
+.ord .v{font-weight:700;font-size:.92rem;flex:none}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:.7rem;font-weight:700;transition:transform .15s,filter .2s;white-space:nowrap}
+button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92)}
+.pill.paid{background:var(--green-soft);color:var(--green)}
+.pill.pend{background:var(--red-soft);color:var(--red)}
+.pill.part{background:var(--amber-soft);color:var(--amber)}
+.pill.rep{background:var(--brand-soft);color:var(--brand)}
+.grp-act{display:flex;gap:8px;margin-top:12px}
+.grp-act .btn{flex:1}
 
-      /* ============================================================
-       GLASSMORPHISM UTILITIES
-       ============================================================ */
-      .glass {
-        background: var(--glass-bg);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--glass-shadow);
-        border-radius: var(--radius-lg);
-      }
+/* ---------- Simple rows ---------- */
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:none;padding-top:2px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:650;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:var(--muted);font-size:.78rem}
+.row .r{font-weight:700;flex:none}
+.empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:.9rem}
+.empty i{font-size:2.6rem;opacity:.35;display:block;margin-bottom:8px}
 
-      /* ============================================================
-       HEADER E LAYOUT
-       ============================================================ */
-      header {
-        padding: 20px 24px;
-        padding-top: calc(
-          40px + env(safe-area-inset-top)
-        ); /* Aumentei o espaço no topo */
-        text-align: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-      }
-      header h1 {
-        font-size: 1.4rem;
-        font-weight: 700;
-        letter-spacing: -0.5px;
-      }
+/* ---------- Repasse hero ---------- */
+.rep-hero{border-radius:var(--r-xl);padding:22px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.rep-hero.zero{background:linear-gradient(135deg,#475569,#64748b)}
+.rep-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1)}
+.rep-hero .l{font-size:.82rem;font-weight:600;opacity:.9}
+.rep-hero .v{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}
+.rep-hero .s{font-size:.8rem;opacity:.85;margin-bottom:16px}
+.rep-hero .btn{background:#fff;color:#0f766e;position:relative;z-index:1}
+.rep-hero.zero .btn{display:none}
 
-      main {
-        padding: 0 20px;
-        max-width: 800px;
-        margin: 0 auto;
-        animation: fadeIn 0.4s ease-out;
-      }
+/* ---------- Bottom nav ---------- */
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;
+  width:calc(100% - 24px);max-width:520px;height:var(--nav-h);display:flex;align-items:center;padding:6px;border-radius:24px;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.8) blur(22px);-webkit-backdrop-filter:saturate(1.8) blur(22px);box-shadow:var(--shadow)}
+.nav button{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;
+  font-size:.66rem;font-weight:600;color:var(--faint);transition:color .25s,background .25s;position:relative}
+.nav button i{font-size:1.45rem;transition:transform .35s var(--spring)}
+.nav button:hover{color:var(--muted)}
+.nav button.on{color:var(--brand);background:var(--brand-soft)}
+.nav button.on i{transform:translateY(-1px) scale(1.08)}
+.nav .dot{position:absolute;top:8px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:.6rem;font-weight:800;display:none;align-items:center;justify-content:center}
+.nav .dot.show{display:flex}
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+/* ---------- Sheet ---------- */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(10,12,20,.42);opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{background:var(--surface);width:100%;max-width:620px;max-height:92dvh;border-radius:28px 28px 0 0;box-shadow:var(--shadow-lg);
+  transform:translateY(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.ov.show .sheet{transform:none}
+@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:28px;max-height:86dvh;transform:translateY(30px) scale(.97);opacity:0;transition:transform .4s var(--ease),opacity .3s}.ov.show .sheet{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--surface-3);margin:10px auto 0;flex:none}
+.sh-h{display:flex;align-items:center;gap:10px;padding:10px 18px 12px;flex:none}
+.sh-h h2{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0}
+.sh-b{padding:0 18px 18px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.sh-f{padding:12px 18px 16px;border-top:1px solid var(--line);flex:none;background:var(--surface)}
 
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
+/* Client picker */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cchip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:var(--r-lg);background:var(--surface-2);transition:transform .2s var(--spring),background .2s;animation:pop .35s var(--ease) both;min-width:0}
+.cchip:hover{background:var(--surface-3)}
+.cchip:active{transform:scale(.93)}
+.cchip .av{width:46px;height:46px;font-size:.95rem}
+.cchip b{font-size:.8rem;font-weight:650;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.cchip small{font-size:.66rem;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-4px}
+.cchip.add{border:1.5px dashed var(--surface-3);background:transparent;color:var(--brand)}
+.cchip.add .av{background:var(--brand-soft);color:var(--brand);font-size:1.3rem}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 
-      /* ============================================================
-       BOTTOM NAVIGATION (Estilo iOS Flutuante)
-       ============================================================ */
-      .bottom-nav {
-        position: fixed;
-        bottom: calc(20px + env(safe-area-inset-bottom));
-        left: 50%;
-        transform: translateX(-50%);
-        width: calc(100% - 40px);
-        max-width: 500px;
-        height: var(--nav-height);
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        z-index: 100;
-        padding: 0 10px;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(30px);
-        -webkit-backdrop-filter: blur(30px);
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-        border-radius: 40px;
-      }
+/* Selected client bar */
+.selc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-lg);background:var(--brand-soft);margin-bottom:14px;animation:pop .3s var(--ease)}
+.selc b{font-weight:700} .selc small{display:block;color:var(--muted);font-size:.76rem}
+.selc .t{flex:1;min-width:0}
 
-      .nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        background: none;
-        border: none;
-        color: var(--text-muted);
-        font-size: 0.7rem;
-        font-weight: 500;
-        padding: 10px;
-        border-radius: 20px;
-        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        cursor: pointer;
-        width: 70px;
-      }
+/* Flavor grid */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fl{position:relative;border-radius:var(--r-lg);background:var(--surface-2);padding:14px 12px 12px;text-align:left;transition:transform .2s var(--spring),background .2s,box-shadow .2s;animation:pop .35s var(--ease) both;user-select:none;-webkit-user-select:none;min-width:0}
+.fl:hover{background:var(--surface-3)}
+.fl:active{transform:scale(.95)}
+.fl .em{font-size:1.9rem;line-height:1}
+.fl b{display:block;font-size:.9rem;font-weight:700;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl small{font-size:.78rem;color:var(--muted);font-weight:600}
+.fl.sel{background:var(--brand-soft);box-shadow:inset 0 0 0 2px var(--brand)}
+.fl .q{position:absolute;top:10px;right:10px;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;display:none;align-items:center;justify-content:center}
+.fl.sel .q{display:flex}
+.fl .q.bump{animation:bump .35s var(--spring)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.fl .minus{position:absolute;bottom:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--surface);color:var(--text);display:none;place-items:center;font-size:1rem;box-shadow:var(--shadow-sm);transition:transform .15s}
+.fl .minus:hover{background:var(--surface-3)}
+.fl .minus:active{transform:scale(.85)}
+.fl.sel .minus{display:grid}
 
-      .nav-item i {
-        font-size: 1.6rem;
-        transition: transform 0.3s;
-      }
+.foot-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-row .seg{flex:1}
+.date-in{width:138px;flex:none;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent;font-size:.86rem;outline:none}
+.date-in:focus{border-color:var(--brand)}
+.tot{display:flex;align-items:center;gap:12px}
+.tot .tv{flex:1}
+.tot .tv small{display:block;font-size:.74rem;color:var(--muted);font-weight:600}
+.tot .tv b{font-size:1.45rem;font-weight:800;letter-spacing:-.03em}
+.tot .btn{padding:15px 22px;font-size:1rem}
 
-      .nav-item.active {
-        color: var(--primary);
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15); /* Sombra Azul */
-      }
-      .nav-item.active i {
-        transform: translateY(-2px);
-      }
+/* Voice */
+.voice-ov{position:fixed;inset:0;z-index:200;background:rgba(10,12,20,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;color:#fff;padding:24px;text-align:center}
+.voice-ov.show{display:flex;animation:tabIn .3s var(--ease)}
+.pulse{width:96px;height:96px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:2.4rem;position:relative}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);opacity:.5;animation:ring 1.6s ease-out infinite}
+.pulse::after{animation-delay:.8s}
+@keyframes ring{to{transform:scale(1.9);opacity:0}}
+.voice-ov p{font-size:1rem;max-width:340px;line-height:1.5;opacity:.9}
+.voice-ov .heard{font-size:1.15rem;font-weight:700;min-height:1.5em}
 
-      /* ============================================================
-       CARDS E LISTAS
-       ============================================================ */
-      .card {
-        background: var(--glass-bg);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid var(--glass-border);
-        border-radius: var(--radius-lg);
-        padding: 20px;
-        margin-bottom: 20px;
-        box-shadow: var(--glass-shadow);
-        transition: transform 0.2s;
-      }
+/* Toast */
+#toasts{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
+.toast{background:#111827;color:#fff;padding:11px 16px;border-radius:14px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:tIn .4s var(--spring) both;pointer-events:auto}
+.toast .bd{width:8px;height:8px;border-radius:50%;flex:none;background:#9ca3af}
+.toast.ok .bd{background:#34d399} .toast.err .bd{background:#fb7185}
+.toast .undo{margin-left:auto;color:#a5b4fc;font-weight:700;padding-left:8px}
+.toast.out{animation:tOut .3s var(--ease) forwards}
+@keyframes tIn{from{opacity:0;transform:translateY(-14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateY(-10px) scale(.96)}}
 
-      .card h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-bottom: 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
+/* Confirm */
+.cf .sh-b p{color:var(--muted);line-height:1.5;font-size:.95rem}
+.cf .btns{display:flex;gap:10px;margin-top:18px}
+.cf .btns .btn{flex:1}
 
-      .list-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 0;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      }
-      .list-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-      .list-item:first-child {
-        padding-top: 0;
-      }
+.money-in{font-size:1.8rem;font-weight:800;text-align:center;letter-spacing:-.02em;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{padding:8px 12px;border-radius:999px;background:var(--surface-2);font-size:.82rem;font-weight:600;transition:background .2s}
+.chips button:hover{background:var(--surface-3)}
 
-      .item-info {
-        flex: 1;
-      }
-      .item-title {
-        font-weight: 600;
-        font-size: 1rem;
-        margin-bottom: 4px;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .item-sub {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        line-height: 1.4;
-      }
-      .item-actions {
-        display: flex;
-        gap: 8px;
-      }
+.chart-box{height:240px;position:relative}
+@media (min-width:700px){.stats{gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .card{margin-bottom:0}}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
 
-      /* Badges */
-      .badge {
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.65rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-      .badge-pago {
-        background: rgba(52, 199, 89, 0.15);
-        color: var(--success);
-      }
-      .badge-pendente {
-        background: rgba(255, 59, 48, 0.15);
-        color: var(--danger);
-      }
+<header class="top">
+  <div class="top-in">
+    <img class="logo" src="geladinhos.jpg?v=3" alt="" />
+    <div class="grow">
+      <h1>Geladinhos</h1>
+      <div class="sub" id="hdrSub">Carregando…</div>
+    </div>
+    <span class="sync" id="sync"></span>
+  </div>
+</header>
 
-      /* ============================================================
-       BOTÕES E INPUTS
-       ============================================================ */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 20px;
-        border-radius: var(--radius-md);
-        border: none;
-        font-size: 0.95rem;
-        font-weight: 600;
-        font-family: inherit;
-        cursor: pointer;
-        transition: all 0.2s;
-        box-shadow: none; /* Sombra removida de todos os botões */
-      }
-      .btn:active {
-        transform: scale(0.96);
-      }
+<main>
+  <!-- ================= PEDIDOS ================= -->
+  <section class="tab active" id="tab-pedidos">
+    <button class="hero-btn" id="btnNovo">
+      <span class="ic"><i class="ph-bold ph-plus"></i></span>
+      <span><b>Novo pedido</b><span>Escolha a pessoa e os sabores</span></span>
+      <span class="mic hide" id="btnVozHero" role="button" aria-label="Pedido por voz"><i class="ph-fill ph-microphone"></i></span>
+    </button>
 
-      .btn-primary {
-        background: var(--primary-gradient);
-        color: white;
-        box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
-      }
-      .btn-outline {
-        background: rgba(255, 255, 255, 0.5);
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        color: var(--text-main);
-        box-shadow: none; /* Remove a sombra padrão */
-      }
-      .btn-icon {
-        padding: 10px;
-        border-radius: 50%;
-        aspect-ratio: 1;
-      }
-      .btn-sm {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        border-radius: var(--radius-sm);
-      }
-
-      /* Estilo para o botão de filtro ativo */
-      .filtro-status.active {
-        background: var(--primary) !important;
-        color: white !important;
-        border-color: var(--primary) !important;
-        box-shadow: none !important;
-      }
-
-      input,
-      select {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: var(--radius-md);
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        background: rgba(255, 255, 255, 0.6);
-        font-size: 1rem;
-        font-family: inherit;
-        color: var(--text-main);
-        outline: none;
-        transition: all 0.2s;
-        -webkit-appearance: none;
-      }
-      input:focus,
-      select:focus {
-        background: #fff;
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
-      }
-      label {
-        display: block;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        margin: 12px 0 6px;
-      }
-
-      /* ============================================================
-       SUMMARY CARDS (Relatórios)
-       ============================================================ */
-      .summary-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-bottom: 20px;
-      }
-      .summary-card {
-        padding: 16px;
-        text-align: center;
-        border-radius: var(--radius-lg);
-      }
-      .summary-card .label {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-muted);
-        font-weight: 600;
-        margin-bottom: 8px;
-      }
-      .summary-card .value {
-        font-size: 1.3rem;
-        font-weight: 700;
-      }
-      .value-green {
-        color: var(--success);
-      }
-      .value-red {
-        color: var(--danger);
-      }
-      .value-blue {
-        color: #007aff;
-      }
-
-      /* ============================================================
-       MODAL BOTTOM SHEET (Estilo iOS)
-       ============================================================ */
-      .modal-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
-        z-index: 1000;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-      }
-      .modal-overlay.show {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .modal {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(30px);
-        -webkit-backdrop-filter: blur(30px);
-        width: 100%;
-        max-width: 600px;
-        border-radius: 30px 30px 0 0;
-        padding: 24px;
-        transform: translateY(100%);
-        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        max-height: 90dvh;
-        overflow-y: auto;
-        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
-      }
-      .modal-overlay.show .modal {
-        transform: translateY(0);
-      }
-
-      .modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-      }
-      .modal-header h2 {
-        font-size: 1.2rem;
-        font-weight: 700;
-      }
-      .close-btn {
-        background: rgba(0, 0, 0, 0.05);
-        border: none;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.2rem;
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: 0.2s;
-      }
-      .close-btn:hover {
-        background: rgba(0, 0, 0, 0.1);
-      }
-
-      /* ============================================================
-       ITENS DO PEDIDO
-       ============================================================ */
-      .item-row {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 10px;
-        align-items: center;
-      }
-      .item-row select {
-        flex: 2;
-        padding: 12px;
-      }
-      .item-row input {
-        flex: 1;
-        padding: 12px;
-        text-align: center;
-      }
-      .total-display {
-        text-align: right;
-        font-size: 1.4rem;
-        font-weight: 700;
-        margin: 20px 0;
-        color: var(--primary);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(0, 122, 255, 0.1);
-        padding: 16px;
-        border-radius: var(--radius-md);
-      }
-
-      /* ============================================================
-       TOAST NOTIFICATIONS
-       ============================================================ */
-      #toast-container {
-        position: fixed;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2000;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        pointer-events: none;
-      }
-      .toast {
-        background: rgba(30, 30, 30, 0.9);
-        color: white;
-        padding: 12px 20px;
-        border-radius: 30px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        animation: toastIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-        backdrop-filter: blur(10px);
-      }
-      .toast.error {
-        background: rgba(255, 59, 48, 0.9);
-      }
-      .toast.success {
-        background: rgba(52, 199, 89, 0.9);
-      }
-
-      @keyframes toastIn {
-        from {
-          opacity: 0;
-          transform: translateY(-20px) scale(0.9);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-      @keyframes toastOut {
-        from {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-        to {
-          opacity: 0;
-          transform: translateY(-20px) scale(0.9);
-        }
-      }
-
-      /* Utilitários */
-      .empty-state {
-        text-align: center;
-        padding: 40px 20px;
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-      }
-      .empty-state i {
-        font-size: 3rem;
-        opacity: 0.3;
-      }
-      .flex-between {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .mt-4 {
-        margin-top: 16px;
-      }
-      .mb-4 {
-        margin-bottom: 16px;
-      }
-
-      /* Ajustes Mobile */
-      @media (min-width: 600px) {
-        .summary-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        main {
-          padding-top: 20px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Bolhas de fundo do Glassmorphism -->
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div id="toast-container"></div>
-
-    <header>
-      <h1>🍦 Geladinhos</h1>
-    </header>
-
-    <main>
-      <!-- ABA PEDIDOS -->
-      <section id="tab-pedidos" class="tab-content active">
-        <button
-          class="btn btn-primary"
-          id="btnNovoPedido"
-          style="width: 100%; margin-bottom: 20px; padding: 16px"
-        >
-          <i class="ph ph-plus-circle" style="font-size: 1.2rem"></i> Novo
-          Pedido
-        </button>
-
-        <div
-          style="
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-          "
-        >
-          <button
-            class="btn btn-sm btn-outline filtro-status"
-            data-status="todos"
-          >
-            Todos
-          </button>
-          <button
-            class="btn btn-sm btn-outline filtro-status active"
-            data-status="pendente"
-          >
-            Pendentes
-          </button>
-          <button
-            class="btn btn-sm btn-outline filtro-status"
-            data-status="pago"
-          >
-            Pagos
-          </button>
-        </div>
-
-        <div id="listaPedidos">
-          <div class="card empty-state">
-            <i class="ph ph-spinner-gap ph-spin"></i> Carregando pedidos...
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA CLIENTES -->
-      <section id="tab-clientes" class="tab-content">
-        <div class="card">
-          <h3>
-            <i class="ph ph-user-plus" style="color: var(--primary)"></i>
-            Cadastrar Cliente
-          </h3>
-          <form id="formCliente">
-            <label>Nome</label>
-            <input
-              type="text"
-              id="clienteNome"
-              required
-              placeholder="Ex: João da Silva"
-            />
-
-            <label>Departamento</label>
-            <input
-              type="text"
-              id="clienteDepartamento"
-              placeholder="Ex: RH, TI, Vendas..."
-            />
-
-            <label>WhatsApp (com DDD)</label>
-            <input
-              type="tel"
-              id="clienteWhatsapp"
-              placeholder="Ex: 11999998888"
-              required
-            />
-
-            <button
-              type="submit"
-              class="btn btn-primary"
-              style="width: 100%; margin-top: 16px"
-            >
-              Salvar Cliente
-            </button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>
-            <i class="ph ph-users" style="color: var(--primary)"></i> Clientes
-          </h3>
-          <div id="listaClientes">
-            <div class="empty-state">
-              <i class="ph ph-spinner-gap ph-spin"></i> Carregando...
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA SABORES -->
-      <section id="tab-sabores" class="tab-content">
-        <div class="card">
-          <h3>
-            <i class="ph ph-ice-cream" style="color: var(--primary)"></i>
-            Cadastrar Sabor
-          </h3>
-          <form id="formSabor">
-            <label>Nome do Sabor</label>
-            <input
-              type="text"
-              id="saborNome"
-              required
-              placeholder="Ex: Morango, Chocolate..."
-            />
-
-            <label>Preço Unitário (R$)</label>
-            <input
-              type="number"
-              id="saborPreco"
-              step="0.01"
-              min="0"
-              required
-              placeholder="0,00"
-            />
-
-            <button
-              type="submit"
-              class="btn btn-primary"
-              style="width: 100%; margin-top: 16px"
-            >
-              Salvar Sabor
-            </button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>
-            <i class="ph ph-list-dashes" style="color: var(--primary)"></i>
-            Sabores e Preços
-          </h3>
-          <div id="listaSabores">
-            <div class="empty-state">
-              <i class="ph ph-spinner-gap ph-spin"></i> Carregando...
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA RELATÓRIOS -->
-      <section id="tab-relatorios" class="tab-content">
-        <div class="summary-grid">
-          <div class="summary-card glass">
-            <div class="label">Total Vendas</div>
-            <div class="value value-blue" id="relTotalVendas">R$ 0,00</div>
-          </div>
-          <div class="summary-card glass">
-            <div class="label">Recebido</div>
-            <div class="value value-green" id="relFaturamento">R$ 0,00</div>
-          </div>
-          <div class="summary-card glass">
-            <div class="label">Pendente</div>
-            <div class="value value-red" id="relPendente">R$ 0,00</div>
-          </div>
-          <div class="summary-card glass">
-            <div class="label">Pedidos</div>
-            <div class="value" id="relQtdPedidos">0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>
-            <i class="ph ph-warning-circle" style="color: var(--danger)"></i>
-            Devedores
-          </h3>
-          <div id="listaDevedores">
-            <div class="empty-state">
-              <i class="ph ph-spinner-gap ph-spin"></i> Carregando...
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>
-            <i class="ph ph-chart-bar" style="color: var(--primary)"></i> Top 5
-            Sabores
-          </h3>
-          <div style="height: 250px; width: 100%">
-            <canvas id="graficoSabores"></canvas>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>
-            <i class="ph ph-cloud-sun" style="color: var(--primary)"></i> Vendas
-            por Clima
-          </h3>
-          <div style="height: 250px; width: 100%">
-            <canvas id="graficoClima"></canvas>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- NAVEGAÇÃO INFERIOR -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="pedidos">
-        <i class="ph ph-package"></i>Pedidos
-      </button>
-      <button class="nav-item" data-tab="clientes">
-        <i class="ph ph-users"></i>Clientes
-      </button>
-      <button class="nav-item" data-tab="sabores">
-        <i class="ph ph-ice-cream"></i>Sabores
-      </button>
-      <button class="nav-item" data-tab="relatorios">
-        <i class="ph ph-chart-pie-slice"></i>Relatórios
-      </button>
-    </nav>
-
-    <!-- MODAL NOVO PEDIDO -->
-    <div class="modal-overlay" id="modalPedido">
-      <div class="modal">
-        <div class="modal-header">
-          <h2>Novo Pedido</h2>
-          <button class="close-btn" id="fecharModalPedido">
-            <i class="ph ph-x"></i>
-          </button>
-        </div>
-
-        <form id="formPedido">
-          <label>Cliente</label>
-          <select id="pedidoCliente" required></select>
-
-          <label style="margin-top: 16px">Itens do Pedido</label>
-          <div id="itensPedido"></div>
-          <button
-            type="button"
-            class="btn btn-outline btn-sm"
-            id="btnAddItem"
-            style="margin-top: 8px"
-          >
-            <i class="ph ph-plus"></i> Adicionar Sabor
-          </button>
-
-          <div class="total-display">
-            <span>Total:</span>
-            <span id="pedidoTotal">R$ 0,00</span>
-          </div>
-
-          <div style="display: flex; gap: 12px">
-            <div style="flex: 1">
-              <label>Data</label>
-              <input type="date" id="pedidoData" required />
-            </div>
-            <div style="flex: 1">
-              <label>Status</label>
-              <select id="pedidoStatus">
-                <option value="pendente">Fiado (Pendente)</option>
-                <option value="pago">Pago na hora</option>
-              </select>
-            </div>
-          </div>
-
-          <label>Como está o clima hoje?</label>
-          <select id="pedidoClima">
-            <option value="Ensolarado">☀️ Ensolarado</option>
-            <option value="Nublado">☁️ Nublado</option>
-            <option value="Chuvoso">🌧️ Chuvoso</option>
-          </select>
-
-          <button
-            type="submit"
-            class="btn btn-primary"
-            style="width: 100%; margin-top: 24px; padding: 16px"
-          >
-            <i class="ph ph-check-circle"></i> Salvar Pedido
-          </button>
-        </form>
-      </div>
+    <div class="stats">
+      <button class="stat red" data-go-filter="pendente"><div class="l"><i class="ph ph-hourglass-medium"></i>A receber</div><div class="v num" id="stReceber">R$ 0,00</div></button>
+      <button class="stat amber" data-go-tab="repasses"><div class="l"><i class="ph ph-hand-coins"></i>A repassar</div><div class="v num" id="stRepassar">R$ 0,00</div></button>
+      <div class="stat brand"><div class="l"><i class="ph ph-sun"></i>Hoje</div><div class="v num" id="stHoje">R$ 0,00</div></div>
     </div>
 
-    <!-- MODAL EDITAR CLIENTE -->
-    <div class="modal-overlay" id="modalEditarCliente">
-      <div class="modal">
-        <div class="modal-header">
-          <h2>Editar Cliente</h2>
-          <button type="button" class="close-btn" id="fecharModalEditarCliente">
-            <i class="ph ph-x"></i>
-          </button>
-        </div>
-        <form id="formEditarCliente">
-          <input type="hidden" id="editClienteId" />
+    <div class="seg" id="segFiltro" style="margin-bottom:12px">
+      <button data-f="pendente" class="on">Pendentes<span class="cnt" id="cntPend">0</span></button>
+      <button data-f="pago">Pagos</button>
+      <button data-f="todos">Todos</button>
+    </div>
+    <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaPedidos" placeholder="Buscar pessoa…" autocomplete="off" /></div>
+    <div id="listaPedidos"><div class="empty"><i class="ph ph-spinner-gap"></i>Carregando…</div></div>
+  </section>
 
-          <label>Nome</label>
-          <input type="text" id="editClienteNome" required />
+  <!-- ================= REPASSES ================= -->
+  <section class="tab" id="tab-repasses">
+    <div class="rep-hero" id="repHero">
+      <div class="l">Recebido e ainda não repassado</div>
+      <div class="v num" id="repValor">R$ 0,00</div>
+      <div class="s" id="repSub">—</div>
+      <button class="btn" id="btnRepassar"><i class="ph-bold ph-check-circle"></i>Marcar como repassado</button>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3><i class="ph ph-clock-countdown"></i>Falta repassar</h3></div>
+      <div id="listaARepassar"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3><i class="ph ph-clock-counter-clockwise"></i>Repasses feitos</h3></div>
+      <div id="listaRepasses"></div>
+    </div>
+  </section>
 
-          <label>Departamento</label>
-          <input type="text" id="editClienteDepartamento" />
+  <!-- ================= CLIENTES ================= -->
+  <section class="tab" id="tab-clientes">
+    <button class="btn btn-primary btn-block" id="btnNovoCliente" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-user-plus"></i>Novo cliente</button>
+    <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaClientes" placeholder="Buscar cliente…" autocomplete="off" /></div>
+    <div class="card"><div id="listaClientes"></div></div>
+  </section>
 
-          <label>WhatsApp</label>
-          <input type="tel" id="editClienteWhatsapp" required />
+  <!-- ================= SABORES ================= -->
+  <section class="tab" id="tab-sabores">
+    <button class="btn btn-primary btn-block" id="btnNovoSabor" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-plus"></i>Novo sabor</button>
+    <div class="card"><div id="listaSabores"></div></div>
+  </section>
 
-          <button
-            type="submit"
-            class="btn btn-primary"
-            style="width: 100%; margin-top: 24px; padding: 16px"
-          >
-            <i class="ph ph-check-circle"></i> Salvar Alterações
-          </button>
-        </form>
+  <!-- ================= RELATÓRIOS ================= -->
+  <section class="tab" id="tab-relatorios">
+    <div class="seg" id="segPeriodo" style="margin-bottom:12px">
+      <button data-p="7">7 dias</button>
+      <button data-p="30" class="on">30 dias</button>
+      <button data-p="0">Tudo</button>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+      <div class="stat brand"><div class="l">Vendido</div><div class="v num" id="rVendido">R$ 0,00</div></div>
+      <div class="stat green"><div class="l">Recebido</div><div class="v num" id="rRecebido">R$ 0,00</div></div>
+      <div class="stat red"><div class="l">A receber</div><div class="v num" id="rPendente">R$ 0,00</div></div>
+      <div class="stat"><div class="l">Geladinhos</div><div class="v num" id="rQtd">0</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h3><i class="ph ph-chart-bar"></i>Vendas por dia</h3></div><div class="chart-box"><canvas id="chDias"></canvas></div></div>
+      <div class="card"><div class="card-h"><h3><i class="ph ph-ice-cream"></i>Sabores mais vendidos</h3></div><div class="chart-box"><canvas id="chSabores"></canvas></div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3><i class="ph ph-warning-circle" style="color:var(--red)"></i>Quem está devendo</h3></div>
+      <div id="listaDevedores"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" id="nav">
+  <button class="on" data-tab="pedidos"><i class="ph ph-receipt"></i>Pedidos</button>
+  <button data-tab="repasses"><i class="ph ph-hand-coins"></i>Repasses<span class="dot" id="dotRep"></span></button>
+  <button data-tab="clientes"><i class="ph ph-users-three"></i>Clientes</button>
+  <button data-tab="sabores"><i class="ph ph-ice-cream"></i>Sabores</button>
+  <button data-tab="relatorios"><i class="ph ph-chart-line-up"></i>Relatórios</button>
+</nav>
+
+<!-- ============ SHEET: NOVO PEDIDO ============ -->
+<div class="ov" id="ovPedido">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh-h">
+      <button class="icon-btn hide" id="pedVoltar" aria-label="Voltar"><i class="ph-bold ph-arrow-left"></i></button>
+      <h2 id="pedTitulo">Para quem?</h2>
+      <button class="icon-btn hide" id="pedVoz" aria-label="Falar pedido"><i class="ph-fill ph-microphone"></i></button>
+      <button class="icon-btn" data-close aria-label="Fechar"><i class="ph-bold ph-x"></i></button>
+    </div>
+    <div class="sh-b">
+      <div id="passo1">
+        <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaCli" placeholder="Digite o nome…" autocomplete="off" style="background:var(--surface-2)" /></div>
+        <div class="cgrid" id="gridClientes"></div>
+      </div>
+      <div id="passo2" class="hide">
+        <div class="selc" id="selCliente"></div>
+        <div class="fgrid" id="gridSabores"></div>
       </div>
     </div>
-
-    <!-- MODAL EDITAR SABOR -->
-    <div class="modal-overlay" id="modalEditarSabor">
-      <div class="modal">
-        <div class="modal-header">
-          <h2>Editar Sabor</h2>
-          <button type="button" class="close-btn" id="fecharModalEditarSabor">
-            <i class="ph ph-x"></i>
-          </button>
+    <div class="sh-f hide" id="pedFooter">
+      <div class="foot-row">
+        <div class="seg" id="segPag">
+          <button data-pag="fiado" class="on">Fiado</button>
+          <button data-pag="pago">Pagou agora</button>
         </div>
-        <form id="formEditarSabor">
-          <input type="hidden" id="editSaborId" />
-
-          <label>Nome do Sabor</label>
-          <input type="text" id="editSaborNome" required />
-
-          <label>Preço (R$)</label>
-          <input
-            type="number"
-            id="editSaborPreco"
-            step="0.01"
-            min="0"
-            required
-          />
-
-          <button
-            type="submit"
-            class="btn btn-primary"
-            style="width: 100%; margin-top: 24px; padding: 16px"
-          >
-            <i class="ph ph-check-circle"></i> Salvar Alterações
-          </button>
-        </form>
+        <input type="date" class="date-in" id="pedData" />
+      </div>
+      <div class="tot">
+        <div class="tv"><small id="pedQtd">0 geladinhos</small><b class="num" id="pedTotal">R$ 0,00</b></div>
+        <button class="btn btn-primary" id="pedSalvar" disabled><i class="ph-bold ph-check"></i>Salvar</button>
       </div>
     </div>
+  </div>
+</div>
 
-    <!-- FIREBASE -->
-    <script type="module">
-      // 1. IMPORTS DO FIREBASE (Versão 10.12.0)
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-      import {
-        getAuth,
-        signInAnonymously,
-        onAuthStateChanged,
-      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-      import {
-        getFirestore,
-        collection,
-        addDoc,
-        getDocs,
-        updateDoc,
-        deleteDoc,
-        doc,
-        query,
-        where,
-        orderBy,
-        Timestamp,
-        onSnapshot,
-      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+<!-- ============ SHEET: GENÉRICO (forms) ============ -->
+<div class="ov" id="ovForm">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sh-h"><h2 id="formTitulo"></h2><button class="icon-btn" data-close aria-label="Fechar"><i class="ph-bold ph-x"></i></button></div>
+    <div class="sh-b" id="formBody"></div>
+  </div>
+</div>
 
-      // 2. CONFIGURAÇÃO DO PROJETO "GELADINHOS"
-      const firebaseConfig = {
-        apiKey: "AIzaSyC5qi5oDl5FtSY-m4AWoR2xawiMUzxBjcU",
-        authDomain: "geladinhos-9655b.firebaseapp.com",
-        projectId: "geladinhos-9655b",
-        storageBucket: "geladinhos-9655b.firebasestorage.app",
-        messagingSenderId: "335696413503",
-        appId: "1:335696413503:web:4ab3911ce367f2216a098a",
-        measurementId: "G-N8YEHRKNLH",
-      };
+<!-- ============ CONFIRM ============ -->
+<div class="ov cf" id="ovConfirm">
+  <div class="sheet" style="max-width:440px">
+    <div class="grab"></div>
+    <div class="sh-h"><h2 id="cfTitulo"></h2></div>
+    <div class="sh-b"><p id="cfTexto"></p><div class="btns"><button class="btn btn-soft" id="cfNao">Cancelar</button><button class="btn btn-primary" id="cfSim">Confirmar</button></div></div>
+  </div>
+</div>
 
-      // 3. INICIALIZAÇÃO
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
+<!-- ============ VOZ ============ -->
+<div class="voice-ov" id="voiceOv">
+  <div class="pulse"><i class="ph-fill ph-microphone"></i></div>
+  <div class="heard" id="voiceHeard">Pode falar…</div>
+  <p>Ex.: <b>"Elias, três de morango e dois de uva"</b></p>
+  <button class="btn btn-soft" id="voiceCancel">Cancelar</button>
+</div>
 
-      let clientes = [],
-        sabores = [],
-        pedidos = [],
-        filtroStatus = "pendente";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, orderBy, Timestamp, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-      // TOAST NOTIFICATIONS
-      function showToast(msg, type = "success") {
-        const container = document.getElementById("toast-container");
-        const toast = document.createElement("div");
-        toast.className = `toast ${type}`;
-        toast.innerHTML = `<i class="ph ${
-          type === "success" ? "ph-check-circle" : "ph-warning-circle"
-        }" style="font-size:1.2rem;"></i> ${msg}`;
-        container.appendChild(toast);
-        setTimeout(() => {
-          toast.style.animation = "toastOut 0.3s forwards";
-          setTimeout(() => toast.remove(), 300);
-        }, 3000);
-      }
+const app = initializeApp({
+  apiKey: "AIzaSyC5qi5oDl5FtSY-m4AWoR2xawiMUzxBjcU",
+  authDomain: "geladinhos-9655b.firebaseapp.com",
+  projectId: "geladinhos-9655b",
+  storageBucket: "geladinhos-9655b.firebasestorage.app",
+  messagingSenderId: "335696413503",
+  appId: "1:335696413503:web:4ab3911ce367f2216a098a",
+  measurementId: "G-N8YEHRKNLH",
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-      // AUTENTICAÇÃO
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          iniciarListeners();
-        } else {
-          signInAnonymously(auth).catch(() =>
-            showToast("Erro de conexão com Firebase", "error")
-          );
-        }
-      });
+/* ================= Estado ================= */
+let clientes = [], sabores = [], pedidos = [], repasses = [];
+let filtro = "pendente", periodo = 30, busca = "";
+const abertos = new Set();
+const loaded = { c: false, s: false, p: false, r: false };
 
-      // LISTENERS
-      function iniciarListeners() {
-        onSnapshot(
-          query(collection(db, "clientes"), orderBy("nome")),
-          (snap) => {
-            clientes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderizarClientes();
-            preencherSelectClientes();
-          }
-        );
+/* ================= Utilidades ================= */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const brl = (v) => (v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const up = (s) => String(s || "").trim().replace(/\s+/g, " ");
+const round2 = (v) => Math.round(v * 100) / 100;
+const toDate = (t) => (t?.toDate ? t.toDate() : t ? new Date(t) : null);
+const dKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dCurta = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—");
+const dLonga = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "") : "—");
+const hojeKey = () => dKey(new Date());
 
-        onSnapshot(
-          query(collection(db, "sabores"), orderBy("nome")),
-          (snap) => {
-            sabores = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderizarSabores();
-          }
-        );
+const recebido = (p) => (typeof p.valorPago === "number" ? p.valorPago : p.pago ? p.total : 0);
+const falta = (p) => Math.max(0, round2(p.total - recebido(p)));
+const repassado = (p) => p.valorRepassado || 0;
+const aRepassar = (p) => Math.max(0, round2(recebido(p) - repassado(p)));
+const qtdItens = (p) => (p.itens || []).reduce((a, i) => a + i.quantidade, 0);
+const itensTxt = (p) => (p.itens || []).map((i) => `${i.quantidade}× ${esc(i.saborNome)}`).join(", ");
 
-        onSnapshot(
-          query(collection(db, "pedidos"), orderBy("data", "desc")),
-          (snap) => {
-            pedidos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderizarPedidos();
-            atualizarRelatorios();
-          }
-        );
-      }
+const CORES = ["#6d5dfc", "#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#ef4444", "#8b5cf6", "#14b8a6", "#f97316", "#0ea5e9"];
+const corDe = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
+const iniciais = (n) => { const p = String(n || "?").trim().split(/\s+/); return ((p[0]?.[0] || "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
+const avatar = (n) => `<span class="av" style="background:${corDe(n)}">${esc(iniciais(n))}</span>`;
 
-      // NAVEGAÇÃO
-      document.querySelectorAll(".nav-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document
-            .querySelectorAll(".nav-item")
-            .forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          document
-            .querySelectorAll(".tab-content")
-            .forEach((t) => t.classList.remove("active"));
-          document
-            .getElementById("tab-" + btn.dataset.tab)
-            .classList.add("active");
-        });
-      });
+function emoji(sabor) {
+  const n = norm(sabor);
+  const m = [["morango","🍓"],["limao","🍋"],["uva","🍇"],["maracuja","🥭"],["manga","🥭"],["abacaxi","🍍"],["coco","🥥"],["nutella","🍫"],["choco","🍫"],["brigadeiro","🍫"],["amendoim","🥜"],["pacoca","🥜"],["cafe","☕"],["ninho","🥛"],["leite","🥛"],["creme","🥛"],["acai","🫐"],["kiwi","🥝"],["banana","🍌"],["laranja","🍊"],["milho","🌽"],["goiaba","🍈"],["melancia","🍉"],["pessego","🍑"],["ameixa","🍑"],["cereja","🍒"],["oreo","🍪"],["bolacha","🍪"],["abacate","🥑"],["caramelo","🍮"],["doce de leite","🍮"]];
+  for (const [k, e] of m) if (n.includes(k)) return e;
+  return "🍦";
+}
 
-      // --- CLIENTES ---
-      document
-        .getElementById("formCliente")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const nome = document.getElementById("clienteNome").value.trim();
-          const departamento = document
-            .getElementById("clienteDepartamento")
-            .value.trim();
-          const whatsapp = document
-            .getElementById("clienteWhatsapp")
-            .value.replace(/\D/g, "");
+function toast(msg, tipo = "ok", undo) {
+  const t = document.createElement("div");
+  t.className = `toast ${tipo}`;
+  t.innerHTML = `<span class="bd"></span><span>${esc(msg)}</span>`;
+  if (undo) { const b = document.createElement("button"); b.className = "undo"; b.textContent = "Desfazer"; b.onclick = () => { undo(); fechar(); }; t.appendChild(b); }
+  $("#toasts").appendChild(t);
+  const fechar = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+  setTimeout(fechar, undo ? 5000 : 2600);
+}
+const vibrar = (ms = 10) => { try { navigator.vibrate?.(ms); } catch {} };
 
-          try {
-            await addDoc(collection(db, "clientes"), {
-              nome,
-              departamento,
-              whatsapp,
-              criadoEm: Timestamp.now(),
-            });
-            document.getElementById("formCliente").reset();
-            showToast("Cliente cadastrado!");
-          } catch (err) {
-            showToast("Erro ao salvar.", "error");
-          }
-        });
+/* ---------- Sheets ---------- */
+function abrir(id) { const o = $(id); o.classList.add("show"); document.body.style.overflow = "hidden"; }
+function fecharOv(o) { o.classList.remove("show"); if (!$$(".ov.show").length) document.body.style.overflow = ""; }
+$$(".ov").forEach((o) => {
+  o.addEventListener("click", (e) => { if (e.target === o || e.target.closest("[data-close]")) fecharOv(o); });
+  // arrastar para baixo para fechar
+  const sh = o.querySelector(".sheet"); let y0 = null, dy = 0;
+  sh.addEventListener("touchstart", (e) => { const b = sh.querySelector(".sh-b"); if (e.target.closest(".sh-h,.grab") || (b && b.scrollTop <= 0 && e.target.closest(".sh-b") === null)) { y0 = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; } }, { passive: true });
+  sh.addEventListener("touchmove", (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  sh.addEventListener("touchend", () => { if (y0 === null) return; sh.style.transition = ""; sh.style.transform = ""; if (dy > 110) fecharOv(o); y0 = null; });
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const o = $$(".ov.show").pop(); if (o) fecharOv(o); } });
 
-      function renderizarClientes() {
-        const container = document.getElementById("listaClientes");
-        if (!clientes.length) {
-          container.innerHTML =
-            '<div class="empty-state"><i class="ph ph-users"></i> Nenhum cliente cadastrado.</div>';
-          return;
-        }
-        container.innerHTML = clientes
-          .map(
-            (c) => `
-        <div class="list-item">
-          <div class="item-info">
-            <div class="item-title">${c.nome}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-sm btn-outline btn-icon" onclick="editarCliente('${c.id}')"><i class="ph ph-pencil-simple"></i></button>
-            <button class="btn btn-sm btn-outline btn-icon" style="color: var(--danger); border-color: rgba(255,59,48,0.2);" onclick="excluirCliente('${c.id}')"><i class="ph ph-trash"></i></button>
-          </div>
+function confirmar(titulo, texto, sim = "Confirmar", perigo = false) {
+  return new Promise((res) => {
+    $("#cfTitulo").textContent = titulo; $("#cfTexto").textContent = texto;
+    const b = $("#cfSim"); b.textContent = sim; b.className = "btn " + (perigo ? "btn-primary" : "btn-primary");
+    if (perigo) b.style.background = "var(--red)"; else b.style.background = "";
+    const ov = $("#ovConfirm");
+    const done = (v) => { fecharOv(ov); b.onclick = null; $("#cfNao").onclick = null; res(v); };
+    b.onclick = () => done(true); $("#cfNao").onclick = () => done(false);
+    abrir("#ovConfirm");
+  });
+}
+
+/* ================= Firebase ================= */
+onAuthStateChanged(auth, (u) => {
+  if (u) iniciar();
+  else signInAnonymously(auth).catch(() => toast("Sem conexão com o servidor", "err"));
+});
+function pronto() { if (Object.values(loaded).every(Boolean)) $("#sync").classList.add("on"); }
+function iniciar() {
+  onSnapshot(query(collection(db, "clientes"), orderBy("nome")), (s) => { clientes = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.c = true; pronto(); renderTudo(); });
+  onSnapshot(query(collection(db, "sabores"), orderBy("nome")), (s) => { sabores = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.s = true; pronto(); renderSabores(); if ($("#ovPedido").classList.contains("show")) renderGridSabores(); });
+  onSnapshot(query(collection(db, "pedidos"), orderBy("data", "desc")), (s) => { pedidos = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.p = true; pronto(); renderTudo(); });
+  onSnapshot(query(collection(db, "repasses"), orderBy("data", "desc")), (s) => { repasses = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.r = true; pronto(); renderRepasses(); }, () => { loaded.r = true; pronto(); });
+}
+function renderTudo() { renderPedidos(); renderClientes(); renderRepasses(); renderRelatorios(); renderHeader(); }
+
+/* ================= Navegação ================= */
+function irPara(tab) {
+  $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + tab));
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (tab === "relatorios") renderRelatorios();
+}
+$$("#nav button").forEach((b) => b.addEventListener("click", () => { vibrar(); irPara(b.dataset.tab); }));
+$$("[data-go-tab]").forEach((b) => b.addEventListener("click", () => irPara(b.dataset.goTab)));
+$$("[data-go-filter]").forEach((b) => b.addEventListener("click", () => setFiltro(b.dataset.goFilter)));
+
+/* ================= Header + stats ================= */
+function renderHeader() {
+  const totRec = pedidos.reduce((a, p) => a + falta(p), 0);
+  const totRep = pedidos.reduce((a, p) => a + aRepassar(p), 0);
+  const hoje = pedidos.filter((p) => toDate(p.data) && dKey(toDate(p.data)) === hojeKey());
+  $("#stReceber").textContent = brl(totRec);
+  $("#stRepassar").textContent = brl(totRep);
+  $("#stHoje").textContent = brl(hoje.reduce((a, p) => a + p.total, 0));
+  const qh = hoje.reduce((a, p) => a + qtdItens(p), 0);
+  const hora = new Date().getHours();
+  const saud = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
+  $("#hdrSub").textContent = `${saud} · ${qh} ${qh === 1 ? "geladinho vendido" : "geladinhos vendidos"} hoje`;
+  const dot = $("#dotRep");
+  const n = pedidos.filter((p) => aRepassar(p) > 0).length;
+  dot.textContent = n > 99 ? "99+" : n; dot.classList.toggle("show", n > 0);
+}
+
+/* ================= PEDIDOS (lista) ================= */
+function setFiltro(f) {
+  filtro = f;
+  $$("#segFiltro button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+  irPara("pedidos"); renderPedidos();
+}
+$$("#segFiltro button").forEach((b) => b.addEventListener("click", () => setFiltro(b.dataset.f)));
+$("#buscaPedidos").addEventListener("input", (e) => { busca = norm(e.target.value); renderPedidos(); });
+
+function pillPedido(p) {
+  const r = recebido(p);
+  if (r >= p.total - 0.001) {
+    const rp = repassado(p) >= p.total - 0.001;
+    return `<button class="pill ${rp ? "rep" : "paid"}" onclick="togglePago('${p.id}')">${rp ? '<i class="ph-bold ph-check"></i>Repassado' : '<i class="ph-bold ph-check"></i>Pago'}</button>`;
+  }
+  if (r > 0) return `<button class="pill part" onclick="togglePago('${p.id}')">Falta ${brl(falta(p))}</button>`;
+  return `<button class="pill pend" onclick="togglePago('${p.id}')">Pendente</button>`;
+}
+
+function renderPedidos() {
+  const box = $("#listaPedidos");
+  $("#cntPend").textContent = new Set(pedidos.filter((p) => falta(p) > 0).map((p) => p.clienteId)).size;
+  let lista = pedidos;
+  if (filtro === "pendente") lista = lista.filter((p) => falta(p) > 0);
+  if (filtro === "pago") lista = lista.filter((p) => falta(p) === 0);
+  if (busca) lista = lista.filter((p) => norm(p.clienteNome).includes(busca));
+
+  if (!lista.length) {
+    const msg = filtro === "pendente" && !busca ? ["ph-confetti", "Ninguém devendo. Tudo recebido!"] : ["ph-receipt", "Nenhum pedido por aqui."];
+    box.innerHTML = `<div class="card empty"><i class="ph ${msg[0]}"></i>${msg[1]}</div>`;
+    return;
+  }
+  const grupos = new Map();
+  for (const p of lista) {
+    if (!grupos.has(p.clienteId)) grupos.set(p.clienteId, { id: p.clienteId, nome: clientes.find((c) => c.id === p.clienteId)?.nome || p.clienteNome, ps: [] });
+    grupos.get(p.clienteId).ps.push(p);
+  }
+  const arr = [...grupos.values()].map((g) => {
+    const todos = pedidos.filter((p) => p.clienteId === g.id);
+    g.falta = todos.reduce((a, p) => a + falta(p), 0);
+    g.ultima = Math.max(...g.ps.map((p) => toDate(p.data)?.getTime() || 0));
+    return g;
+  });
+  arr.sort((a, b) => (filtro === "pendente" ? b.falta - a.falta : b.ultima - a.ultima));
+
+  box.innerHTML = arr.map((g, i) => {
+    const qtd = g.ps.reduce((a, p) => a + qtdItens(p), 0);
+    const aberto = abertos.has(g.id);
+    const ords = g.ps.map((p) => `
+      <div class="ord">
+        <div class="d">${dCurta(toDate(p.data))}</div>
+        <div class="it">${itensTxt(p)}<small>${pillPedido(p)}</small></div>
+        <div class="v num">${brl(p.total)}</div>
+        <button class="icon-btn danger" onclick="excluirPedido('${p.id}')" aria-label="Excluir"><i class="ph ph-trash"></i></button>
+      </div>`).join("");
+    return `
+    <div class="grp ${aberto ? "open" : ""}" data-g="${g.id}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+      <button class="grp-h" onclick="toggleGrupo('${g.id}')">
+        ${avatar(g.nome)}
+        <div style="min-width:0;flex:1"><div class="nm">${esc(g.nome)}</div><div class="meta">${g.ps.length} ${g.ps.length === 1 ? "pedido" : "pedidos"} · ${qtd} geladinho${qtd === 1 ? "" : "s"}</div></div>
+        <div class="amt">${g.falta > 0 ? `<b class="num" style="color:var(--red)">${brl(g.falta)}</b><small>a receber</small>` : `<b style="color:var(--green)"><i class="ph-bold ph-check-circle"></i></b><small>tudo pago</small>`}</div>
+        <i class="ph-bold ph-caret-down chev"></i>
+      </button>
+      <div class="grp-b"><div><div class="grp-in">
+        ${ords}
+        <div class="grp-act">
+          ${g.falta > 0 ? `<button class="btn btn-ghost-green btn-sm" onclick="abrirReceber('${g.id}')"><i class="ph-bold ph-money"></i>Receber</button>` : ""}
+          <button class="btn btn-ghost-brand btn-sm" onclick="novoParaCliente('${g.id}')"><i class="ph-bold ph-plus"></i>Pedido</button>
+          <button class="btn btn-soft btn-sm" onclick="enviarRecibo('${g.id}')"><i class="ph-bold ph-whatsapp-logo"></i>Recibo</button>
         </div>
-      `
-          )
-          .join("");
+      </div></div></div>
+    </div>`;
+  }).join("");
+}
+window.toggleGrupo = (id) => {
+  vibrar(5);
+  const el = document.querySelector(`.grp[data-g="${id}"]`);
+  if (abertos.has(id)) abertos.delete(id); else abertos.add(id);
+  el?.classList.toggle("open", abertos.has(id));
+};
+
+window.togglePago = async (id) => {
+  const p = pedidos.find((x) => x.id === id); if (!p) return;
+  vibrar();
+  if (falta(p) > 0) {
+    const ant = { valorPago: recebido(p), pago: !!p.pago, dataPagamento: p.dataPagamento || null };
+    await updateDoc(doc(db, "pedidos", id), { valorPago: p.total, pago: true, dataPagamento: Timestamp.now() });
+    toast(`Recebido ${brl(falta(p))} de ${p.clienteNome}`, "ok", () => updateDoc(doc(db, "pedidos", id), ant));
+  } else {
+    if (repassado(p) > 0) {
+      const ok = await confirmar("Voltar para pendente?", "Esse valor já foi marcado como repassado. Se continuar, ele também sai do repasse.", "Voltar para pendente", true);
+      if (!ok) return;
+    }
+    await updateDoc(doc(db, "pedidos", id), { valorPago: 0, pago: false, dataPagamento: null, valorRepassado: 0 });
+    toast("Voltou para pendente", "neutral");
+  }
+};
+
+window.excluirPedido = async (id) => {
+  const p = pedidos.find((x) => x.id === id); if (!p) return;
+  if (!(await confirmar("Excluir pedido?", `${p.clienteNome} · ${(p.itens || []).map((i) => `${i.quantidade}× ${i.saborNome}`).join(", ")} · ${brl(p.total)}`, "Excluir", true))) return;
+  const { id: _, ...dados } = p;
+  await deleteDoc(doc(db, "pedidos", id));
+  toast("Pedido apagado", "err", () => addDoc(collection(db, "pedidos"), dados));
+};
+
+/* ---------- Receber (total ou parcial) ---------- */
+window.abrirReceber = (cid) => {
+  const pend = pedidos.filter((p) => p.clienteId === cid && falta(p) > 0).sort((a, b) => toDate(a.data) - toDate(b.data));
+  const tot = round2(pend.reduce((a, p) => a + falta(p), 0));
+  const nome = clientes.find((c) => c.id === cid)?.nome || pend[0]?.clienteNome || "";
+  $("#formTitulo").textContent = "Receber de " + nome;
+  $("#formBody").innerHTML = `
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">Deve <b style="color:var(--red)">${brl(tot)}</b> em ${pend.length} pedido${pend.length > 1 ? "s" : ""}. Quanto recebeu?</p>
+    <input class="input money-in num" id="recValor" inputmode="decimal" value="${tot.toFixed(2).replace(".", ",")}" />
+    <div class="chips"><button data-v="${tot}">Tudo (${brl(tot)})</button>${[5, 10, 20, 50].filter((v) => v < tot).map((v) => `<button data-v="${v}">${brl(v)}</button>`).join("")}</div>
+    <p style="color:var(--muted);font-size:.78rem;margin-top:12px">Se for menos que o total, abate dos pedidos mais antigos primeiro.</p>
+    <button class="btn btn-green btn-block" id="recOk" style="margin-top:16px;padding:15px"><i class="ph-bold ph-check"></i>Confirmar recebimento</button>`;
+  const inp = $("#recValor");
+  $$("#formBody .chips button").forEach((b) => (b.onclick = () => { inp.value = (+b.dataset.v).toFixed(2).replace(".", ","); }));
+  $("#recOk").onclick = async () => {
+    let v = round2(parseFloat(inp.value.replace(/\./g, "").replace(",", ".")) || 0);
+    if (v <= 0) return toast("Digite um valor", "err");
+    if (v > tot) v = tot;
+    const batch = writeBatch(db); let resto = v;
+    for (const p of pend) {
+      if (resto <= 0) break;
+      const take = Math.min(resto, falta(p)); resto = round2(resto - take);
+      const novo = round2(recebido(p) + take); const quit = novo >= p.total - 0.001;
+      batch.update(doc(db, "pedidos", p.id), { valorPago: novo, pago: quit, dataPagamento: quit ? Timestamp.now() : p.dataPagamento || null, ultimoRecebimento: Timestamp.now() });
+    }
+    await batch.commit();
+    fecharOv($("#ovForm")); vibrar(20);
+    toast(v >= tot ? `${nome} quitou tudo (${brl(v)})` : `Recebido ${brl(v)} de ${nome}`);
+  };
+  abrir("#ovForm");
+  setTimeout(() => inp.select(), 350);
+};
+
+/* ---------- Recibo WhatsApp ---------- */
+window.enviarRecibo = (cid) => {
+  const c = clientes.find((x) => x.id === cid);
+  const fone = (c?.whatsapp || pedidos.find((p) => p.clienteId === cid)?.clienteWhatsapp || "").replace(/\D/g, "");
+  if (!fone) return toast("Cliente sem WhatsApp cadastrado", "err");
+  const ps = pedidos.filter((p) => p.clienteId === cid).sort((a, b) => toDate(a.data) - toDate(b.data));
+  const pend = ps.filter((p) => falta(p) > 0);
+  const pagos = ps.filter((p) => falta(p) === 0).slice(-10);
+  const linha = (p) => `▪️ ${dCurta(toDate(p.data))} – ${(p.itens || []).map((i) => `${emoji(i.saborNome)} ${i.quantidade}x ${i.saborNome}`).join(", ")} (${brl(p.total)}${recebido(p) > 0 && falta(p) > 0 ? `, pago ${brl(recebido(p))}` : ""})`;
+  let m = `🍦 *Geladinhos*\n\n👤 *${c?.nome || ps[0]?.clienteNome}*\n📅 ${new Date().toLocaleDateString("pt-BR")}\n━━━━━━━━━━━━━━\n`;
+  if (pend.length) m += `⏳ *EM ABERTO:*\n${pend.map(linha).join("\n")}\n\n`;
+  if (pagos.length) m += `✅ *PAGOS (últimos):*\n${pagos.map(linha).join("\n")}\n\n`;
+  const tf = pend.reduce((a, p) => a + falta(p), 0);
+  m += `━━━━━━━━━━━━━━\n` + (tf > 0 ? `💰 *Falta pagar: ${brl(tf)}*\n\n` : `✅ *Tudo pago!*\n\n`) + `_Obrigado!_ 😊`;
+  const num = fone.length <= 11 ? "55" + fone : fone;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(m)}`, "_blank", "noopener");
+};
+
+/* ================= NOVO PEDIDO ================= */
+const ped = { cliente: null, qtd: {}, pagamento: "fiado" };
+
+function freqClientes() {
+  const f = {}; const ult = {};
+  for (const p of pedidos) { f[p.clienteId] = (f[p.clienteId] || 0) + 1; const t = toDate(p.data)?.getTime() || 0; if (!ult[p.clienteId] || t > ult[p.clienteId]) ult[p.clienteId] = t; }
+  return [...clientes].sort((a, b) => (ult[b.id] || 0) - (ult[a.id] || 0) || (f[b.id] || 0) - (f[a.id] || 0) || a.nome.localeCompare(b.nome));
+}
+
+function abrirNovoPedido(cid) {
+  if (!sabores.length) { toast("Cadastre um sabor primeiro", "err"); irPara("sabores"); return; }
+  ped.cliente = null; ped.qtd = {}; ped.pagamento = "fiado";
+  $("#pedData").value = hojeKey();
+  $$("#segPag button").forEach((b) => b.classList.toggle("on", b.dataset.pag === "fiado"));
+  $("#buscaCli").value = "";
+  if (cid) escolherCliente(cid); else passo(1);
+  abrir("#ovPedido");
+}
+window.novoParaCliente = (cid) => abrirNovoPedido(cid);
+$("#btnNovo").addEventListener("click", (e) => { if (e.target.closest("#btnVozHero")) return; vibrar(); abrirNovoPedido(); });
+
+function passo(n) {
+  $("#passo1").classList.toggle("hide", n !== 1);
+  $("#passo2").classList.toggle("hide", n !== 2);
+  $("#pedFooter").classList.toggle("hide", n !== 2);
+  $("#pedVoltar").classList.toggle("hide", n !== 2);
+  $("#pedTitulo").textContent = n === 1 ? "Para quem?" : "Quais sabores?";
+  $("#ovPedido .sh-b").scrollTop = 0;
+  if (n === 1) renderGridClientes();
+  else renderGridSabores();
+}
+$("#pedVoltar").addEventListener("click", () => passo(1));
+
+function renderGridClientes() {
+  const q = norm($("#buscaCli").value);
+  const lista = freqClientes().filter((c) => !q || norm(c.nome).includes(q) || norm(c.departamento).includes(q));
+  const nomeDig = $("#buscaCli").value.trim();
+  $("#gridClientes").innerHTML = lista.map((c, i) => `
+    <button class="cchip" style="animation-delay:${Math.min(i, 20) * 18}ms" onclick="escolherCliente('${c.id}')">${avatar(c.nome)}<b>${esc(c.nome.split(" ")[0])}</b>${c.departamento ? `<small>${esc(c.departamento)}</small>` : `<small>${esc(c.nome.split(" ").slice(1).join(" ")) || "&nbsp;"}</small>`}</button>`).join("")
+    + `<button class="cchip add" onclick="cadastroRapido()"><span class="av"><i class="ph-bold ph-plus"></i></span><b>${nomeDig && !lista.length ? esc(up(nomeDig).split(" ")[0]) : "Novo"}</b><small>${nomeDig && !lista.length ? "cadastrar" : "cliente"}</small></button>`;
+}
+$("#buscaCli").addEventListener("input", renderGridClientes);
+$("#buscaCli").addEventListener("keydown", (e) => { if (e.key === "Enter") { const f = $("#gridClientes .cchip"); f?.click(); } });
+
+window.cadastroRapido = () => {
+  const nome = $("#buscaCli").value.trim();
+  abrirFormCliente(null, nome, (id) => escolherCliente(id));
+};
+
+window.escolherCliente = (cid) => {
+  const c = clientes.find((x) => x.id === cid); if (!c) return;
+  vibrar(); ped.cliente = c;
+  const ult = pedidos.filter((p) => p.clienteId === cid).sort((a, b) => toDate(b.data) - toDate(a.data))[0];
+  const deve = pedidos.filter((p) => p.clienteId === cid).reduce((a, p) => a + falta(p), 0);
+  $("#selCliente").innerHTML = `${avatar(c.nome)}<div class="t"><b>${esc(c.nome)}</b><small>${deve > 0 ? `Já deve ${brl(deve)}` : "Nada pendente"}${c.departamento ? " · " + esc(c.departamento) : ""}</small></div>
+    ${ult ? `<button class="btn btn-sm btn-ghost-brand" id="btnRepetir"><i class="ph-bold ph-arrow-counter-clockwise"></i>Repetir</button>` : ""}
+    <button class="icon-btn" onclick="passo1()" aria-label="Trocar"><i class="ph-bold ph-swap"></i></button>`;
+  if (ult) $("#btnRepetir").onclick = () => { ped.qtd = {}; for (const i of ult.itens || []) if (sabores.some((s) => s.id === i.saborId)) ped.qtd[i.saborId] = i.quantidade; renderGridSabores(); vibrar(15); toast("Último pedido copiado", "neutral"); };
+  passo(2);
+};
+window.passo1 = () => passo(1);
+
+function renderGridSabores() {
+  $("#gridSabores").innerHTML = sabores.map((s, i) => {
+    const q = ped.qtd[s.id] || 0;
+    return `<div class="fl ${q ? "sel" : ""}" data-s="${s.id}" role="button" tabindex="0" style="animation-delay:${Math.min(i, 20) * 20}ms">
+      <span class="em">${emoji(s.nome)}</span><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small>
+      <span class="q num">${q}</span><button class="minus" aria-label="Tirar um"><i class="ph-bold ph-minus"></i></button></div>`;
+  }).join("");
+  atualizarTotal();
+}
+$("#gridSabores").addEventListener("click", (e) => {
+  const card = e.target.closest(".fl"); if (!card) return;
+  const id = card.dataset.s;
+  if (e.target.closest(".minus")) ped.qtd[id] = Math.max(0, (ped.qtd[id] || 0) - 1);
+  else ped.qtd[id] = (ped.qtd[id] || 0) + 1;
+  if (!ped.qtd[id]) delete ped.qtd[id];
+  vibrar(8);
+  const q = ped.qtd[id] || 0;
+  card.classList.toggle("sel", q > 0);
+  const qe = card.querySelector(".q"); qe.textContent = q; qe.classList.remove("bump"); void qe.offsetWidth; qe.classList.add("bump");
+  atualizarTotal();
+});
+function totalPed() { return round2(Object.entries(ped.qtd).reduce((a, [id, q]) => a + (sabores.find((s) => s.id === id)?.preco || 0) * q, 0)); }
+function atualizarTotal() {
+  const q = Object.values(ped.qtd).reduce((a, b) => a + b, 0);
+  $("#pedQtd").textContent = `${q} ${q === 1 ? "geladinho" : "geladinhos"}`;
+  $("#pedTotal").textContent = brl(totalPed());
+  $("#pedSalvar").disabled = q === 0;
+}
+$$("#segPag button").forEach((b) => b.addEventListener("click", () => { ped.pagamento = b.dataset.pag; $$("#segPag button").forEach((x) => x.classList.toggle("on", x === b)); vibrar(5); }));
+
+$("#pedSalvar").addEventListener("click", async () => {
+  const c = ped.cliente; if (!c) return;
+  const itens = Object.entries(ped.qtd).map(([id, q]) => { const s = sabores.find((x) => x.id === id); return { saborId: s.id, saborNome: s.nome, preco: s.preco, quantidade: q }; });
+  if (!itens.length) return;
+  const total = totalPed(); const pago = ped.pagamento === "pago";
+  const ds = $("#pedData").value || hojeKey();
+  const btn = $("#pedSalvar"); btn.disabled = true;
+  try {
+    const ref = await addDoc(collection(db, "pedidos"), {
+      clienteId: c.id, clienteNome: c.nome, clienteWhatsapp: c.whatsapp || "", itens, total, pago,
+      valorPago: pago ? total : 0, valorRepassado: 0,
+      data: Timestamp.fromDate(new Date(ds + "T12:00:00")), dataPagamento: pago ? Timestamp.now() : null, criadoEm: Timestamp.now(),
+    });
+    fecharOv($("#ovPedido")); vibrar(25);
+    toast(`${c.nome.split(" ")[0]} · ${brl(total)} ${pago ? "pago" : "fiado"}`, "ok", () => deleteDoc(ref));
+  } catch (e) { console.error(e); toast("Erro ao salvar o pedido", "err"); btn.disabled = false; }
+});
+
+/* ================= VOZ ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+if (SR) { $("#btnVozHero").classList.remove("hide"); $("#pedVoz").classList.remove("hide"); }
+const NUMS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30 };
+function interpretar(txt) {
+  let t = " " + norm(txt).replace(/[.,;!?]/g, " ").replace(/\s+/g, " ") + " ";
+  for (const [w, n] of Object.entries(NUMS)) t = t.replace(new RegExp(` ${w} `, "g"), ` ${n} `).replace(new RegExp(` ${w} `, "g"), ` ${n} `);
+  // cliente: nome completo, depois primeiro nome
+  let cli = null, melhor = 0;
+  for (const c of clientes) {
+    const n = norm(c.nome), f = n.split(" ")[0];
+    if (t.includes(` ${n} `) && n.length > melhor) { cli = c; melhor = n.length + 100; }
+    else if (f.length > 2 && t.includes(` ${f} `) && f.length > melhor) { cli = c; melhor = f.length; }
+  }
+  // sabores: nome completo; senão palavra-chave única
+  const qtd = {};
+  const usados = [];
+  const ordenados = [...sabores].sort((a, b) => norm(b.nome).length - norm(a.nome).length);
+  for (const s of ordenados) {
+    const n = norm(s.nome);
+    let chaves = [n];
+    const palavras = n.split(" ").filter((w) => w.length > 3 && !["com", "de", "sabor"].includes(w));
+    for (const w of palavras) if (sabores.filter((x) => norm(x.nome).includes(w)).length === 1) chaves.push(w);
+    for (const k of chaves) {
+      const re = new RegExp(`(?:(\\d+)\\s+(?:(?:geladinhos?|picoles?)\\s+)?(?:de\\s+|do\\s+|da\\s+)?)?${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?= )`, "g");
+      let m, achou = false;
+      while ((m = re.exec(t))) {
+        const ini = m.index, fim = m.index + m[0].length;
+        if (usados.some(([a, b]) => ini < b && fim > a)) continue;
+        usados.push([ini, fim]); qtd[s.id] = (qtd[s.id] || 0) + (m[1] ? +m[1] : 1); achou = true;
       }
+      if (achou) break;
+    }
+  }
+  return { cli, qtd };
+}
+window.__interpretar = interpretar;
+function ouvir() {
+  if (!SR) return;
+  if (!clientes.length || !sabores.length) return toast("Cadastre clientes e sabores primeiro", "err");
+  rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
+  let final = "";
+  $("#voiceHeard").textContent = "Pode falar…"; $("#voiceOv").classList.add("show");
+  rec.onresult = (e) => { let s = ""; for (const r of e.results) s += r[0].transcript; $("#voiceHeard").textContent = "“" + s + "”"; final = s; };
+  rec.onerror = (e) => { $("#voiceOv").classList.remove("show"); if (e.error !== "aborted") toast(e.error === "not-allowed" ? "Permita o microfone" : "Não entendi, tente de novo", "err"); };
+  rec.onend = () => {
+    $("#voiceOv").classList.remove("show");
+    if (!final) return;
+    const { cli, qtd } = interpretar(final);
+    if (!$("#ovPedido").classList.contains("show")) abrirNovoPedido();
+    if (cli) escolherCliente(cli.id); else if (ped.cliente) passo(2);
+    if (Object.keys(qtd).length) { ped.qtd = qtd; renderGridSabores(); }
+    if (!cli && !ped.cliente) { $("#buscaCli").value = ""; passo(1); toast("Não reconheci a pessoa — escolha na lista", "err"); }
+    else toast(Object.keys(qtd).length ? "Confira e toque em Salvar" : "Não reconheci os sabores — toque neles", Object.keys(qtd).length ? "ok" : "err");
+  };
+  try { rec.start(); } catch { $("#voiceOv").classList.remove("show"); }
+}
+$("#btnVozHero").addEventListener("click", (e) => { e.stopPropagation(); vibrar(); ouvir(); });
+$("#pedVoz").addEventListener("click", ouvir);
+$("#voiceCancel").addEventListener("click", () => { try { rec?.abort(); } catch {} $("#voiceOv").classList.remove("show"); });
 
-      // Função para formatar o telefone visualmente: (15) 99122-8066
-      function formatarTelefone(value) {
-        if (!value) return "";
-        value = value.replace(/\D/g, ""); // Remove tudo que não for número
-        value = value.replace(/^(\d{2})(\d)/g, "($1) $2"); // Coloca parênteses
-        value = value.replace(/(\d)(\d{4})$/, "$1-$2"); // Coloca o traço
-        return value;
+/* ================= REPASSES ================= */
+function renderRepasses() {
+  const lista = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => (toDate(a.dataPagamento) || toDate(a.data)) - (toDate(b.dataPagamento) || toDate(b.data)));
+  const tot = round2(lista.reduce((a, p) => a + aRepassar(p), 0));
+  $("#repValor").textContent = brl(tot);
+  $("#repHero").classList.toggle("zero", tot === 0);
+  $("#repSub").textContent = tot === 0 ? "Tudo repassado 🎉" : `${lista.length} pedido${lista.length > 1 ? "s" : ""} recebido${lista.length > 1 ? "s" : ""} aguardando repasse`;
+  $("#listaARepassar").innerHTML = lista.length ? lista.map((p) => `
+    <div class="row">${avatar(p.clienteNome)}<div class="t"><b>${esc(p.clienteNome)}</b><small>${dCurta(toDate(p.data))} · ${itensTxt(p)}</small></div>
+    <div class="r num" style="color:var(--amber)">${brl(aRepassar(p))}</div></div>`).join("")
+    : `<div class="empty"><i class="ph ph-check-circle"></i>Nada pendente de repasse.</div>`;
+  $("#listaRepasses").innerHTML = repasses.length ? repasses.slice(0, 50).map((r) => `
+    <div class="row"><span class="av" style="background:var(--green-soft);color:var(--green)"><i class="ph-bold ph-check"></i></span>
+    <div class="t"><b class="num">${brl(r.valor)}</b><small>${toDate(r.data)?.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })} · ${(r.itens || []).length} pedido${(r.itens || []).length === 1 ? "" : "s"}</small></div>
+    <button class="icon-btn danger" onclick="desfazerRepasse('${r.id}')" aria-label="Desfazer"><i class="ph ph-arrow-u-up-left"></i></button></div>`).join("")
+    : `<div class="empty"><i class="ph ph-hand-coins"></i>Nenhum repasse registrado ainda.</div>`;
+  renderHeader();
+}
+$("#btnRepassar").addEventListener("click", () => {
+  const lista = pedidos.filter((p) => aRepassar(p) > 0).sort((a, b) => (toDate(a.dataPagamento) || toDate(a.data)) - (toDate(b.dataPagamento) || toDate(b.data)));
+  const tot = round2(lista.reduce((a, p) => a + aRepassar(p), 0));
+  $("#formTitulo").textContent = "Registrar repasse";
+  $("#formBody").innerHTML = `
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">Quanto você entregou para ela? (pendente: <b>${brl(tot)}</b>)</p>
+    <input class="input money-in num" id="repIn" inputmode="decimal" value="${tot.toFixed(2).replace(".", ",")}" />
+    <p style="color:var(--muted);font-size:.78rem;margin-top:12px">Se for menos que o total, abate dos recebimentos mais antigos primeiro.</p>
+    <button class="btn btn-block" id="repOk" style="margin-top:16px;padding:15px;background:#0f766e;color:#fff"><i class="ph-bold ph-check"></i>Confirmar repasse</button>`;
+  $("#repOk").onclick = async () => {
+    let v = round2(parseFloat($("#repIn").value.replace(/\./g, "").replace(",", ".")) || 0);
+    if (v <= 0) return toast("Digite um valor", "err");
+    if (v > tot) v = tot;
+    const batch = writeBatch(db); let resto = v; const itens = [];
+    for (const p of lista) {
+      if (resto <= 0) break;
+      const take = Math.min(resto, aRepassar(p)); resto = round2(resto - take);
+      batch.update(doc(db, "pedidos", p.id), { valorRepassado: round2(repassado(p) + take) });
+      itens.push({ pedidoId: p.id, valor: round2(take), clienteNome: p.clienteNome });
+    }
+    batch.set(doc(collection(db, "repasses")), { valor: v, data: Timestamp.now(), itens });
+    await batch.commit();
+    fecharOv($("#ovForm")); vibrar(25); toast(`Repasse de ${brl(v)} registrado`);
+  };
+  abrir("#ovForm"); setTimeout(() => $("#repIn").select(), 350);
+});
+window.desfazerRepasse = async (id) => {
+  const r = repasses.find((x) => x.id === id); if (!r) return;
+  if (!(await confirmar("Desfazer repasse?", `O valor de ${brl(r.valor)} volta para "falta repassar".`, "Desfazer", true))) return;
+  const batch = writeBatch(db);
+  for (const it of r.itens || []) { const p = pedidos.find((x) => x.id === it.pedidoId); if (p) batch.update(doc(db, "pedidos", p.id), { valorRepassado: Math.max(0, round2(repassado(p) - it.valor)) }); }
+  batch.delete(doc(db, "repasses", id));
+  await batch.commit(); toast("Repasse desfeito", "neutral");
+};
+
+/* ================= CLIENTES ================= */
+const fmtFone = (v) => { v = String(v || "").replace(/\D/g, "").slice(0, 11); if (v.length > 6) return `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}`; if (v.length > 2) return `(${v.slice(0, 2)}) ${v.slice(2)}`; return v; };
+function abrirFormCliente(id, nomeIni = "", depois) {
+  const c = id ? clientes.find((x) => x.id === id) : null;
+  $("#formTitulo").textContent = c ? "Editar cliente" : "Novo cliente";
+  $("#formBody").innerHTML = `
+    <label class="f">Nome</label><input class="input" id="fcNome" value="${esc(c?.nome || up(nomeIni))}" placeholder="Ex.: João da Silva" autocomplete="off" />
+    <label class="f">Setor / apelido (opcional)</label><input class="input" id="fcDep" value="${esc(c?.departamento || "")}" placeholder="Ex.: RH, Produção…" autocomplete="off" />
+    <label class="f">WhatsApp (opcional)</label><input class="input" id="fcFone" inputmode="tel" value="${fmtFone(c?.whatsapp)}" placeholder="(11) 99999-8888" />
+    <button class="btn btn-primary btn-block" id="fcOk" style="margin-top:20px;padding:15px"><i class="ph-bold ph-check"></i>${c ? "Salvar alterações" : "Cadastrar"}</button>`;
+  $("#fcFone").addEventListener("input", (e) => (e.target.value = fmtFone(e.target.value)));
+  $("#fcOk").onclick = async () => {
+    const nome = up($("#fcNome").value); if (!nome) return toast("Digite o nome", "err");
+    const dados = { nome, departamento: up($("#fcDep").value), whatsapp: $("#fcFone").value.replace(/\D/g, "") };
+    if (!c && clientes.some((x) => norm(x.nome) === norm(nome))) return toast("Já existe um cliente com esse nome", "err");
+    try {
+      if (c) { await updateDoc(doc(db, "clientes", c.id), dados); toast("Cliente atualizado"); fecharOv($("#ovForm")); }
+      else {
+        const ref = await addDoc(collection(db, "clientes"), { ...dados, criadoEm: Timestamp.now() });
+        fecharOv($("#ovForm")); toast(`${nome} cadastrado`);
+        if (depois) { const espera = () => (clientes.some((x) => x.id === ref.id) ? depois(ref.id) : setTimeout(espera, 80)); espera(); }
       }
-
-      const modalEditarCliente = document.getElementById("modalEditarCliente");
-
-      window.editarCliente = (id) => {
-        const c = clientes.find((x) => x.id === id);
-        if (!c) return;
-
-        document.getElementById("editClienteId").value = c.id;
-        document.getElementById("editClienteNome").value = c.nome;
-        document.getElementById("editClienteDepartamento").value =
-          c.departamento || "";
-
-        // Aplica a formatação ao abrir o modal
-        document.getElementById("editClienteWhatsapp").value = formatarTelefone(
-          c.whatsapp
-        );
-
-        modalEditarCliente.classList.add("show");
-      };
-
-      // Aplica a máscara em tempo real enquanto o usuário digita (Editar e Cadastrar)
-      document
-        .getElementById("editClienteWhatsapp")
-        .addEventListener("input", (e) => {
-          e.target.value = formatarTelefone(e.target.value);
-        });
-      document
-        .getElementById("clienteWhatsapp")
-        .addEventListener("input", (e) => {
-          e.target.value = formatarTelefone(e.target.value);
-        });
-
-      // Fechar modal de editar cliente
-      document
-        .getElementById("fecharModalEditarCliente")
-        .addEventListener("click", () =>
-          modalEditarCliente.classList.remove("show")
-        );
-      modalEditarCliente.addEventListener("click", (e) => {
-        if (e.target === modalEditarCliente)
-          modalEditarCliente.classList.remove("show");
-      });
-
-      // Salvar edição do cliente
-      document
-        .getElementById("formEditarCliente")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const id = document.getElementById("editClienteId").value;
-          const nome = document.getElementById("editClienteNome").value.trim();
-          const departamento = document
-            .getElementById("editClienteDepartamento")
-            .value.trim();
-          const whatsapp = document
-            .getElementById("editClienteWhatsapp")
-            .value.replace(/\D/g, "");
-
-          try {
-            await updateDoc(doc(db, "clientes", id), {
-              nome,
-              departamento,
-              whatsapp,
-            });
-            modalEditarCliente.classList.remove("show");
-            showToast("Cliente atualizado!");
-          } catch (error) {
-            showToast("Erro ao atualizar cliente.", "error");
-            console.error(error);
-          }
-        });
-
-      window.excluirCliente = async (id) => {
-        if (confirm("Excluir este cliente?")) {
-          try {
-            await deleteDoc(doc(db, "clientes", id));
-            showToast("Cliente excluído.");
-          } catch (error) {
-            showToast("Erro ao excluir cliente.", "error");
-            console.error(error);
-          }
-        }
-      };
-
-      // --- SABORES ---
-      document
-        .getElementById("formSabor")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const nome = document.getElementById("saborNome").value.trim();
-          const preco = parseFloat(document.getElementById("saborPreco").value);
-
-          try {
-            await addDoc(collection(db, "sabores"), { nome, preco });
-            document.getElementById("formSabor").reset();
-            showToast("Sabor cadastrado!");
-          } catch (err) {
-            showToast("Erro ao salvar.", "error");
-          }
-        });
-
-      function renderizarSabores() {
-        const container = document.getElementById("listaSabores");
-        if (!sabores.length) {
-          container.innerHTML =
-            '<div class="empty-state"><i class="ph ph-ice-cream"></i> Nenhum sabor cadastrado.</div>';
-          return;
-        }
-        container.innerHTML = sabores
-          .map(
-            (s) => `
-        <div class="list-item">
-          <div class="item-info">
-            <div class="item-title">${s.nome}</div>
-            <div class="item-sub">R$ ${s.preco
-              .toFixed(2)
-              .replace(".", ",")}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-sm btn-outline btn-icon" onclick="editarSabor('${
-              s.id
-            }')"><i class="ph ph-pencil-simple"></i></button>
-            <button class="btn btn-sm btn-outline btn-icon" style="color: var(--danger); border-color: rgba(255,59,48,0.2);" onclick="excluirSabor('${
-              s.id
-            }')"><i class="ph ph-trash"></i></button>
-          </div>
-        </div>
-      `
-          )
-          .join("");
-      }
-
-      const modalEditarSabor = document.getElementById("modalEditarSabor");
-
-      window.editarSabor = (id) => {
-        const s = sabores.find((x) => x.id === id);
-        if (!s) return;
-
-        document.getElementById("editSaborId").value = s.id;
-        document.getElementById("editSaborNome").value = s.nome;
-        document.getElementById("editSaborPreco").value = s.preco;
-
-        modalEditarSabor.classList.add("show");
-      };
-
-      // Fechar modal de editar sabor
-      document
-        .getElementById("fecharModalEditarSabor")
-        .addEventListener("click", () =>
-          modalEditarSabor.classList.remove("show")
-        );
-      modalEditarSabor.addEventListener("click", (e) => {
-        if (e.target === modalEditarSabor)
-          modalEditarSabor.classList.remove("show");
-      });
-
-      // Salvar edição do sabor
-      document
-        .getElementById("formEditarSabor")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const id = document.getElementById("editSaborId").value;
-          const nome = document.getElementById("editSaborNome").value.trim();
-          const preco = parseFloat(
-            document.getElementById("editSaborPreco").value
-          );
-
-          try {
-            await updateDoc(doc(db, "sabores", id), { nome, preco });
-            modalEditarSabor.classList.remove("show");
-            showToast("Sabor atualizado!");
-          } catch (error) {
-            showToast("Erro ao atualizar sabor.", "error");
-            console.error(error);
-          }
-        });
-
-      window.excluirSabor = async (id) => {
-        if (confirm("Excluir este sabor?")) {
-          try {
-            await deleteDoc(doc(db, "sabores", id));
-            showToast("Sabor excluído.");
-          } catch (error) {
-            showToast("Erro ao excluir sabor.", "error");
-            console.error(error);
-          }
-        }
-      };
-
-      // --- PEDIDOS ---
-      const modalPedido = document.getElementById("modalPedido");
-      const itensPedidoDiv = document.getElementById("itensPedido");
-      let itensTemp = [];
-
-      document.getElementById("btnNovoPedido").addEventListener("click", () => {
-        if (!clientes.length)
-          return showToast("Cadastre um cliente primeiro.", "error");
-        if (!sabores.length)
-          return showToast("Cadastre um sabor primeiro.", "error");
-
-        itensTemp = [{ saborId: "", quantidade: 1 }];
-        renderizarItensTemp();
-        document.getElementById("pedidoData").value = new Date()
-          .toISOString()
-          .split("T")[0];
-        modalPedido.classList.add("show");
-      });
-
-      document
-        .getElementById("fecharModalPedido")
-        .addEventListener("click", () => modalPedido.classList.remove("show"));
-      modalPedido.addEventListener("click", (e) => {
-        if (e.target === modalPedido) modalPedido.classList.remove("show");
-      });
-      document.getElementById("btnAddItem").addEventListener("click", () => {
-        itensTemp.push({ saborId: "", quantidade: 1 });
-        renderizarItensTemp();
-      });
-
-      function renderizarItensTemp() {
-        itensPedidoDiv.innerHTML = "";
-        itensTemp.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "item-row";
-
-          const select = document.createElement("select");
-          select.innerHTML =
-            '<option value="">Selecione o sabor</option>' +
-            sabores
-              .map(
-                (s) =>
-                  `<option value="${s.id}" ${
-                    s.id === item.saborId ? "selected" : ""
-                  }>${s.nome} - R$ ${s.preco
-                    .toFixed(2)
-                    .replace(".", ",")}</option>`
-              )
-              .join("");
-          select.addEventListener("change", (e) => {
-            itensTemp[idx].saborId = e.target.value;
-            calcularTotalTemp();
-          });
-
-          const qtdInput = document.createElement("input");
-          qtdInput.type = "number";
-          qtdInput.min = 1;
-          qtdInput.value = item.quantidade;
-          qtdInput.addEventListener("input", (e) => {
-            itensTemp[idx].quantidade = Math.max(
-              1,
-              parseInt(e.target.value) || 1
-            );
-            calcularTotalTemp();
-          });
-
-          const removeBtn = document.createElement("button");
-          removeBtn.type = "button";
-          removeBtn.className = "btn btn-icon btn-outline";
-          removeBtn.style.color = "var(--danger)";
-          removeBtn.innerHTML = '<i class="ph ph-trash"></i>';
-          removeBtn.addEventListener("click", () => {
-            itensTemp.splice(idx, 1);
-            renderizarItensTemp();
-          });
-
-          row.append(select, qtdInput, removeBtn);
-          itensPedidoDiv.appendChild(row);
-        });
-        calcularTotalTemp();
-      }
-
-      function calcularTotalTemp() {
-        let total = 0;
-        itensTemp.forEach((item) => {
-          const sabor = sabores.find((s) => s.id === item.saborId);
-          if (sabor) total += sabor.preco * item.quantidade;
-        });
-        document.getElementById("pedidoTotal").textContent = `R$ ${total
-          .toFixed(2)
-          .replace(".", ",")}`;
-        return total;
-      }
-
-      document
-        .getElementById("formPedido")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const clienteId = document.getElementById("pedidoCliente").value;
-          const dataStr = document.getElementById("pedidoData").value;
-          const pago = document.getElementById("pedidoStatus").value === "pago";
-          const clima = document.getElementById("pedidoClima").value;
-
-          if (!clienteId) return showToast("Selecione um cliente.", "error");
-          if (itensTemp.some((i) => !i.saborId))
-            return showToast("Preencha todos os itens.", "error");
-
-          const cliente = clientes.find((c) => c.id === clienteId);
-          const itens = itensTemp.map((item) => {
-            const sabor = sabores.find((s) => s.id === item.saborId);
-            return {
-              saborId: sabor.id,
-              saborNome: sabor.nome,
-              preco: sabor.preco,
-              quantidade: item.quantidade,
-            };
-          });
-
-          try {
-            await addDoc(collection(db, "pedidos"), {
-              clienteId,
-              clienteNome: cliente.nome,
-              clienteWhatsapp: cliente.whatsapp,
-              itens,
-              total: calcularTotalTemp(),
-              pago,
-              clima,
-              data: Timestamp.fromDate(new Date(dataStr + "T12:00:00")),
-              dataPagamento: pago ? Timestamp.now() : null,
-            });
-            modalPedido.classList.remove("show");
-            document.getElementById("formPedido").reset();
-            showToast("Pedido salvo com sucesso!");
-          } catch (err) {
-            showToast("Erro ao salvar pedido.", "error");
-          }
-        });
-
-      function preencherSelectClientes() {
-        const select = document.getElementById("pedidoCliente");
-        if (!select) return;
-        select.innerHTML =
-          '<option value="">Selecione o cliente</option>' +
-          clientes
-            .map((c) => `<option value="${c.id}">${c.nome}</option>`)
-            .join("");
-      }
-
-      function renderizarPedidos() {
-        const container = document.getElementById("listaPedidos");
-        const filtrados =
-          filtroStatus === "todos"
-            ? pedidos
-            : pedidos.filter((p) =>
-                filtroStatus === "pago" ? p.pago : !p.pago
-              );
-
-        if (!filtrados.length) {
-          container.innerHTML =
-            '<div class="card empty-state"><i class="ph ph-receipt"></i> Nenhum pedido encontrado.</div>';
-          return;
-        }
-
-        const agrupados = {};
-        filtrados.forEach((p) => {
-          if (!agrupados[p.clienteId]) {
-            agrupados[p.clienteId] = {
-              clienteId: p.clienteId,
-              clienteNome: p.clienteNome,
-              pedidos: [],
-              totalPendente: 0,
-              temPendente: false,
-            };
-          }
-          agrupados[p.clienteId].pedidos.push(p);
-          if (!p.pago) {
-            agrupados[p.clienteId].totalPendente += p.total;
-            agrupados[p.clienteId].temPendente = true;
-          }
-        });
-
-        const clientesComPedidos = Object.values(agrupados);
-
-        container.innerHTML = clientesComPedidos
-          .map((c) => {
-            const pedidosHtml = c.pedidos
-              .map((p) => {
-                const dataF = p.data?.toDate
-                  ? p.data.toDate().toLocaleDateString("pt-BR")
-                  : "—";
-                // Etiqueta clicável (botão)
-                const badge = p.pago
-                  ? `<button class="badge badge-pago" style="cursor:pointer; border:none;" onclick="toggleStatusPedido('${p.id}', true)">Pago</button>`
-                  : `<button class="badge badge-pendente" style="cursor:pointer; border:none;" onclick="toggleStatusPedido('${p.id}', false)">Pendente</button>`;
-
-                return `
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-                  <div style="flex: 1;">
-                    <div style="font-size: 0.85rem; margin-bottom: 4px; color: var(--text-main); display:flex; align-items:center; gap:6px;">
-                      <span style="font-weight: 600;">${dataF}</span> ${badge}
-                    </div>
-                    <div class="item-sub">${p.itens
-                      .map((i) => `${i.quantidade}x ${i.saborNome}`)
-                      .join(", ")}</div>
-                  </div>
-                  <div style="font-weight: 700; color: var(--primary); margin-left: 12px;">
-                    R$ ${p.total.toFixed(2).replace(".", ",")}
-                  </div>
-                  <div style="display: flex; gap: 4px; margin-left: 8px;">
-                    <button class="btn btn-sm btn-outline btn-icon" style="padding: 6px; color: var(--danger); border-color: transparent;" onclick="excluirPedido('${
-                      p.id
-                    }')"><i class="ph ph-trash"></i></button>
-                  </div>
-                </div>
-                `;
-              })
-              .join("");
-
-            return `
-            <div class="card" style="padding: 16px; margin-bottom: 12px;">
-              <div class="flex-between mb-4">
-                <div class="item-title" style="font-size: 1.1rem;">${
-                  c.clienteNome
-                }</div>
-                <div style="font-weight: 700; color: ${
-                  c.temPendente ? "var(--danger)" : "var(--success)"
-                };">
-                  ${
-                    c.temPendente
-                      ? `Falta: R$ ${c.totalPendente
-                          .toFixed(2)
-                          .replace(".", ",")}`
-                      : "Tudo Pago"
-                  }
-                </div>
-              </div>
-              
-              <div style="margin-bottom: 16px;">
-                ${pedidosHtml}
-              </div>
-
-              <div style="display: flex; gap: 8px;">
-                ${
-                  c.temPendente
-                    ? `<button class="btn btn-sm btn-outline" style="flex:1; color:var(--success); border-color: rgba(52,199,89,0.3);" onclick="receberTudo('${c.clienteId}')"><i class="ph ph-check"></i> Receber Tudo</button>`
-                    : ""
-                }
-                <button class="btn btn-sm btn-primary" style="flex:1;" onclick="enviarReciboConsolidado('${
-                  c.clienteId
-                }')"><i class="ph ph-whatsapp-logo"></i> Recibo Completo</button>
-              </div>
-            </div>
-          `;
-          })
-          .join("");
-      }
-
-      document.querySelectorAll(".filtro-status").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document
-            .querySelectorAll(".filtro-status")
-            .forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          filtroStatus = btn.dataset.status;
-          renderizarPedidos();
-        });
-      });
-      window.toggleStatusPedido = async (id, isPago) => {
-        try {
-          const novoStatus = !isPago;
-          await updateDoc(doc(db, "pedidos", id), {
-            pago: novoStatus,
-            dataPagamento: novoStatus ? Timestamp.now() : null,
-          });
-          showToast(
-            novoStatus ? "Marcado como Pago!" : "Voltou para Pendente",
-            novoStatus ? "success" : "error"
-          );
-        } catch (error) {
-          showToast("Erro ao alterar status.", "error");
-          console.error(error);
-        }
-      };
-
-      window.receberTudo = async (clienteId) => {
-        const pendentes = pedidos.filter(
-          (p) => p.clienteId === clienteId && !p.pago
-        );
-        if (pendentes.length === 0)
-          return showToast("Nenhum pedido pendente.", "error");
-
-        if (!confirm(`Deseja marcar ${pendentes.length} pedido(s) como PAGO?`))
-          return;
-
-        try {
-          const promises = pendentes.map((p) =>
-            updateDoc(doc(db, "pedidos", p.id), {
-              pago: true,
-              dataPagamento: Timestamp.now(),
-            })
-          );
-          await Promise.all(promises);
-          showToast("Todos os pedidos foram recebidos!");
-        } catch (error) {
-          showToast("Erro ao receber pedidos.", "error");
-          console.error(error);
-        }
-      };
-
-      window.excluirPedido = async (id) => {
-        if (confirm("Excluir este pedido?")) {
-          try {
-            await deleteDoc(doc(db, "pedidos", id));
-            showToast("Pedido excluído.");
-          } catch (error) {
-            showToast("Erro ao excluir pedido.", "error");
-            console.error(error);
-          }
-        }
-      };
-      // --- FUNÇÃO PARA ESCOLHER O EMOJI DA FRUTA ---
-      function getFrutaEmoji(sabor) {
-        // Transforma em minúsculo e remove acentos para facilitar a busca
-        const nome = sabor
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-
-        if (nome.includes("morango")) return "🍓";
-        if (nome.includes("limao") || nome.includes("limão")) return "🍋";
-        if (nome.includes("uva")) return "🍇";
-        if (nome.includes("maracuja") || nome.includes("maracujá")) return "🥭"; // Manga é o emoji tropical mais próximo
-        if (nome.includes("manga")) return "🥭";
-        if (nome.includes("abacaxi")) return "🍍";
-        if (nome.includes("coco")) return "🥥";
-        if (nome.includes("chocolate") || nome.includes("choco")) return "🍫";
-        if (nome.includes("amendoim")) return "🥜";
-        if (nome.includes("cafe") || nome.includes("café")) return "☕";
-        if (
-          nome.includes("leite") ||
-          nome.includes("ninho") ||
-          nome.includes("creme")
-        )
-          return "🥛";
-        if (nome.includes("acai") || nome.includes("açaí")) return "🫐"; // Mirtilo é o mais parecido visualmente
-        if (nome.includes("kiwi")) return "🥝";
-        if (nome.includes("banana")) return "🍌";
-        if (nome.includes("laranja")) return "🍊";
-        if (nome.includes("milho")) return "🌽";
-        if (nome.includes("goiaba")) return "🍈";
-        if (nome.includes("melancia")) return "🍉";
-        if (nome.includes("pessego") || nome.includes("pêssego")) return "🍑";
-        if (nome.includes("ameixa")) return "🍑";
-        if (nome.includes("fruta")) return "🍉"; // Genérico
-
-        // Se não achar nenhuma fruta conhecida, coloca o emoji do sorvete
-        return "🍦";
-      }
-
-      // --- WHATSAPP ---
-      window.enviarReciboConsolidado = (clienteId) => {
-        const c = clientes.find((x) => x.id === clienteId);
-        if (!c || !c.whatsapp)
-          return showToast("Cliente sem WhatsApp.", "error");
-
-        const pedidosDoCliente = pedidos
-          .filter((p) => p.clienteId === clienteId)
-          .sort((a, b) => a.data.toDate() - b.data.toDate());
-
-        const pagos = pedidosDoCliente.filter((p) => p.pago);
-        const pendentes = pedidosDoCliente.filter((p) => !p.pago);
-
-        const totalPago = pagos.reduce((acc, p) => acc + p.total, 0);
-        const totalPendente = pendentes.reduce((acc, p) => acc + p.total, 0);
-        const totalGeral = totalPago + totalPendente;
-
-        const num = c.whatsapp.replace(/\D/g, "");
-        const dataHoje = new Date().toLocaleDateString("pt-BR");
-
-        let msg = `🍦 *Recibo Geladinho*\n\n`;
-        msg += `👤 *Cliente:* ${c.nome}\n`;
-        msg += `📅 *Data:* ${dataHoje}\n`;
-        msg += `━━━━━━━━━━━━━━\n`;
-
-        if (pagos.length > 0) {
-          msg += `✅ *PAGOS:*\n`;
-          pagos.forEach((p) => {
-            const dataF = p.data?.toDate
-              ? p.data.toDate().toLocaleDateString("pt-BR")
-              : "—";
-            const itensStr = p.itens
-              .map(
-                (i) =>
-                  `${getFrutaEmoji(i.saborNome)} ${i.quantidade}x ${
-                    i.saborNome
-                  }`
-              )
-              .join(", ");
-            msg += `▪️ ${dataF} - ${itensStr} (R$ ${p.total
-              .toFixed(2)
-              .replace(".", ",")})\n`;
-          });
-          msg += `\n`;
-        }
-
-        if (pendentes.length > 0) {
-          msg += `❌ *PENDENTES:*\n`;
-          pendentes.forEach((p) => {
-            const dataF = p.data?.toDate
-              ? p.data.toDate().toLocaleDateString("pt-BR")
-              : "—";
-            const itensStr = p.itens
-              .map(
-                (i) =>
-                  `${getFrutaEmoji(i.saborNome)} ${i.quantidade}x ${
-                    i.saborNome
-                  }`
-              )
-              .join(", ");
-            msg += `▪️ ${dataF} - ${itensStr} (R$ ${p.total
-              .toFixed(2)
-              .replace(".", ",")})\n`;
-          });
-          msg += `\n`;
-        }
-
-        msg += `━━━━━━━━━━━━━━\n`;
-        msg += `💰 *Total Geral:* R$ ${totalGeral
-          .toFixed(2)
-          .replace(".", ",")}\n`;
-
-        if (totalPendente > 0) {
-          msg += `⏳ *Falta Pagar:* R$ ${totalPendente
-            .toFixed(2)
-            .replace(".", ",")}\n\n`;
-        } else {
-          msg += `✅ *Tudo Pago!*\n\n`;
-        }
-
-        msg += `_Obrigado pela preferência!_ 😊`;
-
-        const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      };
-
-      // --- RELATÓRIOS ---
-      function atualizarRelatorios() {
-        const total = pedidos.reduce((a, p) => a + p.total, 0);
-        const pago = pedidos
-          .filter((p) => p.pago)
-          .reduce((a, p) => a + p.total, 0);
-        const pend = pedidos
-          .filter((p) => !p.pago)
-          .reduce((a, p) => a + p.total, 0);
-
-        document.getElementById("relTotalVendas").textContent = `R$ ${total
-          .toFixed(2)
-          .replace(".", ",")}`;
-        document.getElementById("relFaturamento").textContent = `R$ ${pago
-          .toFixed(2)
-          .replace(".", ",")}`;
-        document.getElementById("relPendente").textContent = `R$ ${pend
-          .toFixed(2)
-          .replace(".", ",")}`;
-        document.getElementById("relQtdPedidos").textContent = pedidos.length;
-
-        const devedoresMap = {};
-        pedidos
-          .filter((p) => !p.pago)
-          .forEach((p) => {
-            if (!devedoresMap[p.clienteId])
-              devedoresMap[p.clienteId] = { nome: p.clienteNome, total: 0 };
-            devedoresMap[p.clienteId].total += p.total;
-          });
-
-        const devs = Object.values(devedoresMap);
-        const container = document.getElementById("listaDevedores");
-        if (!devs.length) {
-          container.innerHTML =
-            '<div class="empty-state"><i class="ph ph-confetti"></i> Tudo pago! Nenhum devedor.</div>';
-        } else {
-          container.innerHTML = devs
-            .map(
-              (d) => `
-          <div class="list-item">
-            <div class="item-info">
-              <div class="item-title">${d.nome}</div>
-              <div class="item-sub">Valor pendente</div>
-            </div>
-            <div style="font-weight: 700; color: var(--danger);">R$ ${d.total
-              .toFixed(2)
-              .replace(".", ",")}</div>
-          </div>
-        `
-            )
-            .join("");
-        }
-
-        // --- LÓGICA DOS GRÁFICOS ---
-        const contagemSabores = {};
-        const contagemClima = { Ensolarado: 0, Nublado: 0, Chuvoso: 0 };
-
-        pedidos.forEach((p) => {
-          if (p.clima && contagemClima[p.clima] !== undefined) {
-            contagemClima[p.clima] += p.itens.reduce(
-              (acc, i) => acc + i.quantidade,
-              0
-            );
-          }
-          p.itens.forEach((i) => {
-            contagemSabores[i.saborNome] =
-              (contagemSabores[i.saborNome] || 0) + i.quantidade;
-          });
-        });
-
-        const saboresOrdenados = Object.entries(contagemSabores)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 5);
-
-        if (window.chartSaboresInstance) window.chartSaboresInstance.destroy();
-        if (window.chartClimaInstance) window.chartClimaInstance.destroy();
-
-        // Função para dar cor de acordo com o sabor
-        function getCorSabor(nome) {
-          const n = nome.toLowerCase();
-          if (n.includes("morango")) return "#FF4B6B";
-          if (n.includes("limao") || n.includes("limão")) return "#FFD700";
-          if (n.includes("uva")) return "#8E24AA";
-          if (n.includes("maracuja") || n.includes("maracujá"))
-            return "#FF9800";
-          if (n.includes("manga")) return "#FFC107";
-          if (n.includes("abacaxi")) return "#FFEB3B";
-          if (n.includes("coco") || n.includes("ninho") || n.includes("leite"))
-            return "#F5F5F5";
-          if (n.includes("chocolate") || n.includes("choco")) return "#5D4037";
-          if (n.includes("amendoim")) return "#A1887F";
-          if (n.includes("abacate")) return "#8BC34A";
-          return "#007AFF"; // Padrão
-        }
-
-        // Desenha o palito de madeira embaixo do geladinho
-        const geladinhoPlugin = {
-          id: "geladinho",
-          afterDatasetsDraw(chart) {
-            const {
-              ctx,
-              scales: { y },
-            } = chart;
-            ctx.save();
-            chart.getDatasetMeta(0).data.forEach((bar) => {
-              const zeroY = y.getPixelForValue(0);
-              ctx.fillStyle = "#D2B48C"; // Cor do palito
-              ctx.beginPath();
-              ctx.roundRect(bar.x - 2, zeroY, 4, 15, 2);
-              ctx.fill();
-            });
-            ctx.restore();
-          },
-        };
-
-        const ctxSabores = document.getElementById("graficoSabores");
-        if (ctxSabores) {
-          const coresBarras = saboresOrdenados.map((s) => getCorSabor(s[0]));
-
-          window.chartSaboresInstance = new Chart(ctxSabores, {
-            type: "bar",
-            data: {
-              labels: saboresOrdenados.map((s) => s[0]),
-              datasets: [
-                {
-                  label: "Qtd. Vendida",
-                  data: saboresOrdenados.map((s) => s[1]),
-                  backgroundColor: coresBarras,
-                  borderColor: "rgba(0,0,0,0.1)",
-                  borderWidth: 1,
-                  borderRadius: {
-                    topLeft: 12,
-                    topRight: 12,
-                    bottomLeft: 4,
-                    bottomRight: 4,
-                  },
-                  borderSkipped: false,
-                },
-              ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              layout: { padding: { bottom: 15 } }, // Espaço para o palito
-              animation: { duration: 1000, easing: "easeOutQuart" },
-              plugins: {
-                legend: { display: false },
-                tooltip: {
-                  backgroundColor: "rgba(0,0,0,0.8)",
-                  padding: 10,
-                  cornerRadius: 8,
-                },
-              },
-              scales: {
-                y: { grid: { color: "rgba(0,0,0,0.05)" }, beginAtZero: true },
-                x: { grid: { display: false } },
-              },
-            },
-            plugins: [geladinhoPlugin], // Ativa o palito
-          });
-        }
-
-        const ctxClima = document.getElementById("graficoClima");
-        if (ctxClima) {
-          window.chartClimaInstance = new Chart(ctxClima, {
-            type: "doughnut",
-            data: {
-              labels: ["☀️ Ensolarado", "☁️ Nublado", "🌧️ Chuvoso"],
-              datasets: [
-                {
-                  data: [
-                    contagemClima.Ensolarado,
-                    contagemClima.Nublado,
-                    contagemClima.Chuvoso,
-                  ],
-                  backgroundColor: ["#FFCC00", "#8E8E93", "#5AC8FA"],
-                  borderWidth: 0,
-                },
-              ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              cutout: "70%",
-              animation: {
-                animateScale: true,
-                animateRotate: true,
-                duration: 1000,
-              }, // Animação de rotação
-              plugins: {
-                legend: {
-                  position: "bottom",
-                  labels: { usePointStyle: true, boxWidth: 8 },
-                },
-                tooltip: {
-                  backgroundColor: "rgba(0,0,0,0.8)",
-                  bodyFont: { size: 14, weight: "bold" },
-                  padding: 10,
-                  cornerRadius: 8,
-                },
-              },
-            },
-          });
-        }
-      }
-    </script>
-  </body>
+    } catch (e) { console.error(e); toast("Erro ao salvar", "err"); }
+  };
+  abrir("#ovForm"); setTimeout(() => !c && $("#fcNome").focus(), 350);
+}
+window.editarCliente = (id) => abrirFormCliente(id);
+$("#btnNovoCliente").addEventListener("click", () => abrirFormCliente(null));
+$("#buscaClientes").addEventListener("input", renderClientes);
+function renderClientes() {
+  const q = norm($("#buscaClientes").value);
+  const lista = clientes.filter((c) => !q || norm(c.nome).includes(q) || norm(c.departamento).includes(q));
+  $("#listaClientes").innerHTML = lista.length ? lista.map((c) => {
+    const deve = pedidos.filter((p) => p.clienteId === c.id).reduce((a, p) => a + falta(p), 0);
+    return `<div class="row">${avatar(c.nome)}<div class="t"><b>${esc(c.nome)}</b><small>${[c.departamento, c.whatsapp ? fmtFone(c.whatsapp) : ""].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</small></div>
+      ${deve > 0 ? `<span class="pill pend num">${brl(deve)}</span>` : ""}
+      <button class="icon-btn" onclick="editarCliente('${c.id}')" aria-label="Editar"><i class="ph ph-pencil-simple"></i></button>
+      <button class="icon-btn danger" onclick="excluirCliente('${c.id}')" aria-label="Excluir"><i class="ph ph-trash"></i></button></div>`;
+  }).join("") : `<div class="empty"><i class="ph ph-users-three"></i>${q ? "Ninguém encontrado." : "Nenhum cliente ainda."}</div>`;
+}
+window.excluirCliente = async (id) => {
+  const c = clientes.find((x) => x.id === id); if (!c) return;
+  const n = pedidos.filter((p) => p.clienteId === id).length;
+  if (!(await confirmar("Excluir cliente?", `${c.nome}${n ? ` tem ${n} pedido(s). Os pedidos continuam salvos.` : ""}`, "Excluir", true))) return;
+  await deleteDoc(doc(db, "clientes", id)); toast("Cliente excluído", "err");
+};
+
+/* ================= SABORES ================= */
+function abrirFormSabor(id) {
+  const s = id ? sabores.find((x) => x.id === id) : null;
+  $("#formTitulo").textContent = s ? "Editar sabor" : "Novo sabor";
+  $("#formBody").innerHTML = `
+    <label class="f">Sabor</label><input class="input" id="fsNome" value="${esc(s?.nome || "")}" placeholder="Ex.: Morango" autocomplete="off" />
+    <label class="f">Preço (R$)</label><input class="input num" id="fsPreco" inputmode="decimal" value="${s ? s.preco.toFixed(2).replace(".", ",") : ""}" placeholder="0,00" />
+    <button class="btn btn-primary btn-block" id="fsOk" style="margin-top:20px;padding:15px"><i class="ph-bold ph-check"></i>${s ? "Salvar alterações" : "Cadastrar"}</button>`;
+  $("#fsOk").onclick = async () => {
+    const nome = up($("#fsNome").value); const preco = round2(parseFloat($("#fsPreco").value.replace(",", ".")) || 0);
+    if (!nome || preco <= 0) return toast("Preencha sabor e preço", "err");
+    try { if (s) await updateDoc(doc(db, "sabores", s.id), { nome, preco }); else await addDoc(collection(db, "sabores"), { nome, preco }); fecharOv($("#ovForm")); toast(s ? "Sabor atualizado" : `${nome} cadastrado`); }
+    catch (e) { console.error(e); toast("Erro ao salvar", "err"); }
+  };
+  abrir("#ovForm"); setTimeout(() => !s && $("#fsNome").focus(), 350);
+}
+window.editarSabor = (id) => abrirFormSabor(id);
+$("#btnNovoSabor").addEventListener("click", () => abrirFormSabor(null));
+function renderSabores() {
+  $("#listaSabores").innerHTML = sabores.length ? sabores.map((s) => `
+    <div class="row"><span class="av" style="background:var(--surface-2);font-size:1.4rem">${emoji(s.nome)}</span><div class="t"><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small></div>
+    <button class="icon-btn" onclick="editarSabor('${s.id}')" aria-label="Editar"><i class="ph ph-pencil-simple"></i></button>
+    <button class="icon-btn danger" onclick="excluirSabor('${s.id}')" aria-label="Excluir"><i class="ph ph-trash"></i></button></div>`).join("")
+    : `<div class="empty"><i class="ph ph-ice-cream"></i>Nenhum sabor cadastrado.</div>`;
+}
+window.excluirSabor = async (id) => {
+  const s = sabores.find((x) => x.id === id); if (!s) return;
+  if (!(await confirmar("Excluir sabor?", `${s.nome} sai da lista. Pedidos antigos continuam salvos.`, "Excluir", true))) return;
+  await deleteDoc(doc(db, "sabores", id)); toast("Sabor excluído", "err");
+};
+
+/* ================= RELATÓRIOS ================= */
+$$("#segPeriodo button").forEach((b) => b.addEventListener("click", () => { periodo = +b.dataset.p; $$("#segPeriodo button").forEach((x) => x.classList.toggle("on", x === b)); renderRelatorios(); }));
+let chDias, chSab;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function corSabor(n) { n = norm(n); const m = [["morango","#f43f5e"],["limao","#eab308"],["uva","#8b5cf6"],["maracuja","#f59e0b"],["manga","#fbbf24"],["abacaxi","#facc15"],["coco","#94a3b8"],["ninho","#cbd5e1"],["leite","#cbd5e1"],["choco","#78350f"],["nutella","#78350f"],["amendoim","#a16207"],["acai","#6b21a8"],["abacate","#65a30d"]]; for (const [k, c] of m) if (n.includes(k)) return c; return css("--brand"); }
+function renderRelatorios() {
+  if (!$("#tab-relatorios").classList.contains("active") && chDias) return;
+  const ini = periodo ? new Date(Date.now() - (periodo - 1) * 864e5) : null; if (ini) ini.setHours(0, 0, 0, 0);
+  const ps = pedidos.filter((p) => !ini || (toDate(p.data) && toDate(p.data) >= ini));
+  $("#rVendido").textContent = brl(ps.reduce((a, p) => a + p.total, 0));
+  $("#rRecebido").textContent = brl(ps.reduce((a, p) => a + recebido(p), 0));
+  $("#rPendente").textContent = brl(ps.reduce((a, p) => a + falta(p), 0));
+  $("#rQtd").textContent = ps.reduce((a, p) => a + qtdItens(p), 0);
+
+  const dev = {};
+  for (const p of pedidos) if (falta(p) > 0) { dev[p.clienteId] ??= { nome: p.clienteNome, v: 0, desde: toDate(p.data) }; dev[p.clienteId].v += falta(p); if (toDate(p.data) < dev[p.clienteId].desde) dev[p.clienteId].desde = toDate(p.data); }
+  const ds = Object.entries(dev).sort((a, b) => b[1].v - a[1].v);
+  $("#listaDevedores").innerHTML = ds.length ? ds.map(([id, d]) => `<div class="row">${avatar(d.nome)}<div class="t"><b>${esc(d.nome)}</b><small>Desde ${dLonga(d.desde)}</small></div><div class="r num" style="color:var(--red)">${brl(d.v)}</div>
+    <button class="icon-btn" onclick="abrirReceber('${id}')" aria-label="Receber"><i class="ph ph-money"></i></button></div>`).join("")
+    : `<div class="empty"><i class="ph ph-confetti"></i>Ninguém devendo!</div>`;
+
+  if (!window.Chart) return;
+  const grid = css("--line"), txt = css("--muted");
+  Chart.defaults.font.family = "Inter, sans-serif"; Chart.defaults.color = txt;
+  // por dia
+  const nd = periodo || Math.min(60, Math.max(7, Math.ceil((Date.now() - Math.min(...pedidos.map((p) => toDate(p.data)?.getTime() || Date.now()))) / 864e5) + 1));
+  const dias = [...Array(nd)].map((_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (nd - 1 - i)); return d; });
+  const porDia = Object.fromEntries(dias.map((d) => [dKey(d), 0]));
+  for (const p of pedidos) { const k = toDate(p.data) && dKey(toDate(p.data)); if (k in porDia) porDia[k] += p.total; }
+  chDias?.destroy();
+  chDias = new Chart($("#chDias"), { type: "bar", data: { labels: dias.map((d) => dCurta(d)), datasets: [{ data: Object.values(porDia), backgroundColor: css("--brand"), borderRadius: 6, maxBarThickness: 22 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: { duration: 700, easing: "easeOutQuart" }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => brl(c.parsed.y) } } },
+      scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 7, maxRotation: 0 } }, y: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { callback: (v) => "R$ " + v } } } } });
+  // sabores
+  const cont = {}; for (const p of ps) for (const i of p.itens || []) cont[i.saborNome] = (cont[i.saborNome] || 0) + i.quantidade;
+  const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  chSab?.destroy();
+  chSab = new Chart($("#chSabores"), { type: "bar", data: { labels: top.map((t) => t[0]), datasets: [{ data: top.map((t) => t[1]), backgroundColor: top.map((t) => corSabor(t[0])), borderRadius: 8, maxBarThickness: 26 }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: { duration: 700, easing: "easeOutQuart" }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.x + " un." } } },
+      scales: { x: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { precision: 0 } }, y: { grid: { display: false } } } } });
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { chDias?.destroy(); chDias = null; renderRelatorios(); });
+</script>
+</body>
 </html>
