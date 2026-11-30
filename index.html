@@ -55,11 +55,11 @@ input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- Header ---------- */
-.top{position:sticky;top:0;z-index:50;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+.top{position:sticky;top:0;z-index:50;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:var(--bg);transition:box-shadow .25s}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
 .top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm)}
-.top h1{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.top h1{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .top .sub{font-size:.78rem;color:var(--muted);font-weight:500}
 .top .grow{flex:1;min-width:0}
 .sync{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:.3s}
@@ -263,7 +263,13 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .pulse::after{animation-delay:.8s}
 @keyframes ring{to{transform:scale(1.9);opacity:0}}
 .voice-ov p{font-size:1rem;max-width:340px;line-height:1.5;opacity:.9}
-.voice-ov .heard{font-size:1.15rem;font-weight:700;min-height:1.5em}
+.voice-ov .heard{font-size:1.15rem;font-weight:700;min-height:1.5em;max-width:360px}
+.voice-ov .pulse{color:#fff;cursor:pointer}
+.voice-ov .pulse.idle{background:rgba(255,255,255,.18)}
+.voice-ov .pulse.idle::before,.voice-ov .pulse.idle::after{display:none}
+.voice-box{display:flex;gap:8px;width:100%;max-width:380px}
+.voice-box .input{flex:1;background:rgba(255,255,255,.95);color:#111827}
+.voice-box .btn{padding:0 16px;flex:none}
 
 /* Toast */
 #toasts{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
@@ -448,8 +454,12 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 
 <!-- ============ VOZ ============ -->
 <div class="voice-ov" id="voiceOv">
-  <div class="pulse"><i class="ph-fill ph-microphone"></i></div>
+  <button class="pulse" id="voiceMic" aria-label="Falar"><i class="ph-fill ph-microphone"></i></button>
   <div class="heard" id="voiceHeard">Pode falar…</div>
+  <div class="voice-box">
+    <input class="input" id="voiceTxt" placeholder="Ou escreva / dite pelo teclado" autocomplete="off" enterkeyhint="go" />
+    <button class="btn btn-primary" id="voiceOk" aria-label="Lançar"><i class="ph-bold ph-arrow-right"></i></button>
+  </div>
   <p>Ex.: <b>"Elias, três de morango e dois de uva"</b></p>
   <button class="btn btn-soft" id="voiceCancel">Cancelar</button>
 </div>
@@ -561,6 +571,7 @@ function iniciar() {
 function renderTudo() { renderPedidos(); renderClientes(); renderRepasses(); renderRelatorios(); renderHeader(); }
 
 /* ================= Navegação ================= */
+addEventListener("scroll", () => $(".top").classList.toggle("scrolled", scrollY > 4), { passive: true });
 function irPara(tab) {
   $$("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
   $$(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + tab));
@@ -858,7 +869,7 @@ $("#pedSalvar").addEventListener("click", async () => {
 /* ================= VOZ ================= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
-if (SR) { $("#btnVozHero").classList.remove("hide"); $("#pedVoz").classList.remove("hide"); }
+$("#btnVozHero").classList.remove("hide"); $("#pedVoz").classList.remove("hide");
 const NUMS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30 };
 function interpretar(txt) {
   let t = " " + norm(txt).replace(/[.,;!?]/g, " ").replace(/\s+/g, " ") + " ";
@@ -893,29 +904,74 @@ function interpretar(txt) {
   return { cli, qtd };
 }
 window.__interpretar = interpretar;
-function ouvir() {
-  if (!SR) return;
-  if (!clientes.length || !sabores.length) return toast("Cadastre clientes e sabores primeiro", "err");
-  rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
-  let final = "";
-  $("#voiceHeard").textContent = "Pode falar…"; $("#voiceOv").classList.add("show");
-  rec.onresult = (e) => { let s = ""; for (const r of e.results) s += r[0].transcript; $("#voiceHeard").textContent = "“" + s + "”"; final = s; };
-  rec.onerror = (e) => { $("#voiceOv").classList.remove("show"); if (e.error !== "aborted") toast(e.error === "not-allowed" ? "Permita o microfone" : "Não entendi, tente de novo", "err"); };
-  rec.onend = () => {
-    $("#voiceOv").classList.remove("show");
-    if (!final) return;
-    const { cli, qtd } = interpretar(final);
-    if (!$("#ovPedido").classList.contains("show")) abrirNovoPedido();
-    if (cli) escolherCliente(cli.id); else if (ped.cliente) passo(2);
-    if (Object.keys(qtd).length) { ped.qtd = qtd; renderGridSabores(); }
-    if (!cli && !ped.cliente) { $("#buscaCli").value = ""; passo(1); toast("Não reconheci a pessoa — escolha na lista", "err"); }
-    else toast(Object.keys(qtd).length ? "Confira e toque em Salvar" : "Não reconheci os sabores — toque neles", Object.keys(qtd).length ? "ok" : "err");
-  };
-  try { rec.start(); } catch { $("#voiceOv").classList.remove("show"); }
+// No iPhone o reconhecimento às vezes não dispara o "fim"; por isso há um
+// temporizador de silêncio, uma única instância reaproveitada e o campo de
+// texto como plano B (o microfone do teclado do iPhone sempre funciona).
+let ouvindo = false, timerSil = null, timerMax = null, textoVoz = "", jaAplicado = false;
+function aplicarComando(txt) {
+  txt = String(txt || "").trim(); if (!txt) return false;
+  const { cli, qtd } = interpretar(txt);
+  if (!cli && !Object.keys(qtd).length) { $("#voiceHeard").textContent = "Não entendi “" + txt + "”. Tente de novo."; return false; }
+  fecharVoz();
+  if (!$("#ovPedido").classList.contains("show")) abrirNovoPedido();
+  if (cli) escolherCliente(cli.id); else if (ped.cliente) passo(2);
+  if (Object.keys(qtd).length) { ped.qtd = qtd; renderGridSabores(); }
+  if (!cli && !ped.cliente) { passo(1); toast("Não reconheci a pessoa — escolha na lista", "err"); }
+  else toast(Object.keys(qtd).length ? "Confira e toque em Salvar" : "Não reconheci os sabores — toque neles", Object.keys(qtd).length ? "ok" : "err");
+  return true;
 }
+function pararTimers() { clearTimeout(timerSil); clearTimeout(timerMax); }
+function finalizarEscuta() {
+  pararTimers();
+  if (ouvindo) { ouvindo = false; try { rec.stop(); } catch {} }
+  $("#voiceMic").classList.add("idle");
+  if (jaAplicado) return; jaAplicado = true;
+  if (textoVoz) { $("#voiceTxt").value = textoVoz; aplicarComando(textoVoz); }
+  else $("#voiceHeard").textContent = "Toque no microfone para falar de novo";
+}
+function criarRec() {
+  rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  rec.onresult = (e) => {
+    let s = ""; for (const r of e.results) s += r[0].transcript;
+    textoVoz = s; $("#voiceHeard").textContent = "“" + s + "”";
+    clearTimeout(timerSil); timerSil = setTimeout(finalizarEscuta, 1500);
+    if ([...e.results].every((r) => r.isFinal)) finalizarEscuta();
+  };
+  rec.onerror = (e) => {
+    pararTimers(); ouvindo = false; $("#voiceMic").classList.add("idle");
+    if (e.error === "aborted") return;
+    jaAplicado = true;
+    $("#voiceHeard").textContent = e.error === "not-allowed" || e.error === "service-not-allowed"
+      ? "Microfone bloqueado — use o campo abaixo (microfone do teclado)"
+      : e.error === "no-speech" ? "Não ouvi nada. Toque no microfone e fale de novo" : "Falhou. Toque no microfone ou use o campo abaixo";
+  };
+  rec.onend = () => { if (ouvindo) finalizarEscuta(); };
+}
+function escutar() {
+  if (!SR) { $("#voiceMic").classList.add("idle"); $("#voiceHeard").textContent = "Use o microfone do teclado no campo abaixo"; return; }
+  try { rec?.abort(); } catch {}
+  if (!rec) criarRec();
+  textoVoz = ""; jaAplicado = false;
+  $("#voiceHeard").textContent = "Pode falar…"; $("#voiceMic").classList.remove("idle");
+  try { rec.start(); ouvindo = true; }
+  catch { // instância travada (comum no iPhone): recria e tenta de novo
+    try { criarRec(); rec.start(); ouvindo = true; } catch { $("#voiceMic").classList.add("idle"); $("#voiceHeard").textContent = "Não consegui abrir o microfone — use o campo abaixo"; return; }
+  }
+  timerMax = setTimeout(finalizarEscuta, 12000);
+}
+function fecharVoz() { pararTimers(); if (ouvindo) { ouvindo = false; try { rec.abort(); } catch {} } $("#voiceOv").classList.remove("show"); }
+function ouvir() {
+  if (!clientes.length || !sabores.length) return toast("Cadastre clientes e sabores primeiro", "err");
+  $("#voiceTxt").value = ""; $("#voiceOv").classList.add("show");
+  escutar();
+}
+$("#voiceMic").addEventListener("click", () => { if (ouvindo) finalizarEscuta(); else escutar(); });
+$("#voiceTxt").addEventListener("focus", () => { if (ouvindo) { pararTimers(); ouvindo = false; jaAplicado = true; try { rec.abort(); } catch {} $("#voiceMic").classList.add("idle"); } });
+$("#voiceTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); aplicarComando(e.target.value); } });
+$("#voiceOk").addEventListener("click", () => aplicarComando($("#voiceTxt").value));
 $("#btnVozHero").addEventListener("click", (e) => { e.stopPropagation(); vibrar(); ouvir(); });
 $("#pedVoz").addEventListener("click", ouvir);
-$("#voiceCancel").addEventListener("click", () => { try { rec?.abort(); } catch {} $("#voiceOv").classList.remove("show"); });
+$("#voiceCancel").addEventListener("click", fecharVoz);
 
 /* ================= REPASSES ================= */
 function renderRepasses() {
