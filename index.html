@@ -55,7 +55,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-s
   -webkit-font-smoothing:antialiased;touch-action:manipulation;overflow-x:hidden;
   padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
-input,select{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- Header ---------- */
@@ -66,12 +66,12 @@ html.standalone{--st:max(env(safe-area-inset-top,0px),50px)}
 .st-shield{position:fixed;top:0;left:0;right:0;height:var(--st);background:var(--bg);z-index:55;pointer-events:none}
 .top{position:sticky;top:0;z-index:50;padding:calc(var(--st) + 14px) 16px 12px;background:var(--bg)}
 html.standalone .top{padding-top:calc(var(--st) + 24px)}
-.brand{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;flex:1;border-radius:14px;padding:2px 6px 2px 2px;margin-left:-2px;transition:background .2s}
-.brand:hover{background:var(--surface-2)}
-.brand:active{transform:scale(.98)}
-.brand .grow{display:flex;flex-direction:column;min-width:0}
-.brand .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .ttl{display:block;font-size:1.3rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
+.home-btn{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;flex:1;border-radius:14px;padding:2px 6px 2px 2px;margin-left:-2px;transition:background .2s}
+.home-btn:hover{background:var(--surface-2)}
+.home-btn:active{transform:scale(.98)}
+.home-btn .grow{display:flex;flex-direction:column;min-width:0}
+.home-btn .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-btn .ttl{display:block;font-size:1.3rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
 .top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;border-radius:12px;display:block;flex:none}
 .top h1{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text);text-rendering:optimizeLegibility}
@@ -279,15 +279,19 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .vbox{background:var(--surface);width:100%;max-width:620px;border-radius:28px 28px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);max-height:92dvh;overflow-y:auto;animation:sheetUp .4s var(--ease)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @media (min-width:700px){.voice-ov{align-items:center}.vbox{border-radius:28px}}
-.vtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.vtop{display:flex;align-items:center;gap:16px;margin-bottom:14px;padding:10px 0 10px 12px}
 .vtop b{display:block;font-size:1.05rem;font-weight:700}
 .vtop small{color:var(--muted);font-size:.8rem;line-height:1.35;display:block}
-.vmic{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.6rem;background:var(--surface-2);color:var(--muted);position:relative;transition:background .25s,color .25s,transform .15s}
+.vmic{--lv:0;width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.6rem;background:var(--surface-2);color:var(--muted);position:relative;transition:background .25s,color .25s}
 .vmic:hover{background:var(--surface-3)}
 .vmic:active{transform:scale(.92)}
-.vmic.on{background:var(--brand);color:#fff}
-.vmic.on::before,.vmic.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);opacity:.45;animation:ring 1.6s ease-out infinite;z-index:-1}
-.vmic.on::after{animation-delay:.8s}
+.vmic.on{background:var(--brand);color:#fff;transform:scale(calc(1 + var(--lv) * .14))}
+.vmic.on i{transform:scale(calc(1 + var(--lv) * .22))}
+.vmic.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);z-index:-1;opacity:calc(.16 + var(--lv) * .34);transform:scale(calc(1.1 + var(--lv) * .45))}
+.vmic.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);z-index:-1;opacity:.35;animation:ring 2.4s ease-out infinite}
+.eq{display:inline-flex;align-items:center;gap:3px;height:18px;margin-left:8px;vertical-align:-3px}
+.eq i{width:3px;height:4px;border-radius:2px;background:var(--brand);opacity:.35;transition:opacity .2s}
+.eq.on i{opacity:1}
 .vmic{z-index:0;isolation:isolate}
 @keyframes ring{to{transform:scale(1.7);opacity:0}}
 #voiceTxt{resize:none;font-size:1rem;line-height:1.45;min-height:96px}
@@ -358,7 +362,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 <div class="st-shield"></div>
 <header class="top">
   <div class="top-in">
-    <button class="brand" id="btnHome" aria-label="Ir para o início">
+    <button class="home-btn" id="btnHome" aria-label="Ir para o início">
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B61FF"/><stop offset="1" stop-color="#FF6B9D"/></linearGradient><mask id="lgM"><rect width="64" height="64" fill="#fff"/><circle cx="43" cy="14.5" r="6.5" fill="#000"/><rect x="25" y="19" width="3.6" height="14" rx="1.8" fill="#000"/></mask></defs><rect width="64" height="64" fill="url(#lgG)"/><g fill="#fff"><path mask="url(#lgM)" d="M20 22a12 12 0 0 1 24 0v15a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><rect x="29" y="40" width="6" height="15" rx="3"/></g></svg>
       <span class="grow"><span class="ttl">Geladinhos</span><span class="sub" id="hdrSub"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg>Carregando…</span></span>
     </button>
@@ -520,7 +524,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
   <div class="vbox" role="dialog" aria-label="Pedidos por voz">
     <div class="vtop">
       <button class="vmic" id="voiceMic" aria-label="Ligar ou pausar o microfone"><i class="ph-fill ph-microphone"></i></button>
-      <div style="min-width:0"><b id="voiceStatus">Ouvindo…</b><small>Fale um ou vários pedidos, sem pressa. Ex.: “um de amendoim para o Elias, dois de leite condensado para a Daphyne”.</small></div>
+      <div style="min-width:0"><b><span id="voiceStatus">Ouvindo…</span><span class="eq" id="voiceEq"><i></i><i></i><i></i><i></i><i></i></span></b><small>Fale um ou vários pedidos, sem pressa. Ex.: “um de amendoim para o Elias, dois de leite condensado para a Daphyne”.</small></div>
     </div>
     <textarea class="input" id="voiceTxt" rows="3" placeholder="O que você falar aparece aqui. Também dá para digitar ou usar o microfone do teclado."></textarea>
     <div class="vprev" id="voicePrev"></div>
@@ -1045,24 +1049,43 @@ function juntar(lista) {
 function crescer() { const t = $("#voiceTxt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 220) + "px"; }
 function mostrarTexto() { $("#voiceTxt").value = (vozBase + " " + vozSess).replace(/\s+/g, " ").trim(); crescer(); prevVoz(); }
 function statusVoz(t) { $("#voiceStatus").textContent = t; }
-function uiMic() { $("#voiceMic").classList.toggle("on", vozOn); }
-function matarRec() { clearTimeout(vozTimer); if (recAt) { const r = recAt; recAt = null; r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch {} } }
+function uiMic() { $("#voiceMic").classList.toggle("on", vozOn); $("#voiceEq").classList.toggle("on", vozOn); }
+function matarRec() { clearTimeout(vozTimer); if (recAt) { const r = recAt; recAt = null; r.onresult = r.onend = r.onerror = r.onstart = r.onaudiostart = r.onsoundstart = r.onsoundend = r.onspeechstart = r.onspeechend = null; try { r.abort(); } catch {} } }
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 let falhasSeguidas = 0;
 function falhouMic(msg) {
-  matarRec(); vozOn = false; uiMic();
+  matarRec(); vozOn = false; uiMic(); somAtivo = false;
   statusVoz(msg || "O microfone não respondeu. Toque nele de novo ou use o ditado do teclado.");
   $("#voiceKb").classList.remove("hide");
 }
+
+// Animação: o microfone e as barrinhas crescem conforme a sua voz chega
+let nivel = 0, somAtivo = false, ultimoTam = 0, animando = false;
+function animarMic() {
+  if (!$("#voiceOv").classList.contains("show")) { animando = false; return; }
+  const t = performance.now() / 1000;
+  const base = vozOn && somAtivo ? 0.18 + 0.1 * Math.sin(t * 9) : 0;
+  nivel = Math.max(base, nivel * 0.9);
+  $("#voiceMic").style.setProperty("--lv", nivel.toFixed(3));
+  const fat = [0.55, 0.85, 1, 0.8, 0.6];
+  $$("#voiceEq i").forEach((el, i) => { const osc = 0.6 + 0.4 * Math.sin(t * 12 + i * 1.7); el.style.height = (4 + (vozOn ? nivel : 0) * 14 * fat[i] * osc).toFixed(1) + "px"; });
+  requestAnimationFrame(animarMic);
+}
+function iniciarAnim() { if (!animando) { animando = true; requestAnimationFrame(animarMic); } }
+function pulsoVoz(tam) { const d = Math.max(0, tam - ultimoTam); ultimoTam = tam; if (d > 0) nivel = Math.min(1, nivel + 0.35 + d * 0.03); }
+
+// Escuta sem fim: fica ligada até você tocar em Concluir (ou no microfone para pausar).
+// O iPhone encerra a escuta sozinho de tempos em tempos; o app religa na hora, sem perder o que já foi dito.
 function ligarVoz(automatico = false) {
   if (!SR) { vozOn = false; uiMic(); statusVoz("Use o ditado do teclado"); $("#voiceKb").classList.remove("hide"); return; }
   matarRec();
-  const r = new SR(); r.lang = "pt-BR"; r.interimResults = true; r.maxAlternatives = 1;
-  r.continuous = !IOS; // no iPhone o modo contínuo trava; ele ouve por trechos e o app religa sozinho
+  const r = new SR(); r.lang = "pt-BR"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = true;
   let ok = false;
   const marcarOk = () => { if (ok) return; ok = true; falhasSeguidas = 0; if (recAt === r) statusVoz("Ouvindo… fale à vontade"); };
   r.onstart = marcarOk; r.onaudiostart = marcarOk;
-  r.onresult = (e) => { marcarOk(); vozSess = juntar([...e.results].map((x) => x[0].transcript)); mostrarTexto(); };
+  r.onsoundstart = r.onspeechstart = () => { somAtivo = true; nivel = Math.max(nivel, 0.3); };
+  r.onsoundend = r.onspeechend = () => { somAtivo = false; };
+  r.onresult = (e) => { marcarOk(); somAtivo = true; vozSess = juntar([...e.results].map((x) => x[0].transcript)); pulsoVoz(vozSess.length); mostrarTexto(); };
   r.onerror = (e) => {
     if (recAt !== r) return;
     if (e.error === "not-allowed" || e.error === "service-not-allowed") falhouMic(automatico ? "Pausado — toque no microfone para continuar" : "Microfone bloqueado — use o ditado do teclado");
@@ -1070,20 +1093,19 @@ function ligarVoz(automatico = false) {
   };
   r.onend = () => {
     if (recAt !== r) return;
-    clearTimeout(vozTimer);
-    vozBase = (vozBase + " " + vozSess).trim(); vozSess = ""; recAt = null;
+    clearTimeout(vozTimer); somAtivo = false;
+    vozBase = (vozBase + " " + vozSess).trim(); vozSess = ""; ultimoTam = 0; recAt = null;
     if (!vozOn) { uiMic(); return; }
-    if (!ok && ++falhasSeguidas >= 2) return falhouMic(); // não chegou a ouvir: não fica preso em "Ouvindo"
-    vozTimer = setTimeout(() => { if (vozOn) ligarVoz(true); }, 150);
+    if (!ok && ++falhasSeguidas >= 3) return falhouMic("Pausado — toque no microfone para continuar");
+    ligarVoz(true); // religa imediatamente
   };
-  recAt = r; vozOn = true; uiMic(); $("#voiceKb").classList.add("hide");
-  statusVoz(automatico ? "Ouvindo… fale à vontade" : "Ligando o microfone…");
+  recAt = r; vozOn = true; uiMic(); iniciarAnim(); $("#voiceKb").classList.add("hide");
+  if (!automatico) statusVoz("Ligando o microfone…");
   try { r.start(); } catch (err) { return falhouMic(automatico ? "Pausado — toque no microfone para continuar" : undefined); }
-  // vigia: se o iPhone não abrir o microfone em 3 s, avisa em vez de fingir que está ouvindo
-  vozTimer = setTimeout(() => { if (recAt === r && !ok) falhouMic(automatico ? "Pausado — toque no microfone para continuar" : undefined); }, 3000);
+  vozTimer = setTimeout(() => { if (recAt === r && !ok) falhouMic(automatico ? "Pausado — toque no microfone para continuar" : undefined); }, automatico ? 5000 : 3000);
 }
 function pausarVoz(msg) {
-  vozOn = false; clearTimeout(vozTimer);
+  vozOn = false; somAtivo = false; clearTimeout(vozTimer);
   if (recAt) { try { recAt.stop(); } catch {} }
   uiMic(); statusVoz(msg || "Pausado — toque no microfone para continuar");
 }
