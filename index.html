@@ -9,8 +9,10 @@
 <meta name="apple-mobile-web-app-title" content="Geladinhos" />
 <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="geladinhos.jpg?v=3" />
-<link rel="icon" type="image/jpeg" href="geladinhos.jpg?v=3" />
+<link rel="apple-touch-icon" href="icone-180.png?v=4" />
+<link rel="icon" type="image/svg+xml" href="icone.svg?v=4" />
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=4" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>Geladinhos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +48,9 @@
   }
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg)}
+html,body{background:var(--bg);overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{min-width:0;max-width:100%}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100dvh;
   -webkit-font-smoothing:antialiased;touch-action:manipulation;overflow-x:hidden;
   padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
@@ -55,16 +59,20 @@ input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- Header ---------- */
-.top{position:relative;z-index:1;padding:calc(16px + env(safe-area-inset-top)) 20px 14px;background:var(--bg)}
+.top{position:sticky;top:0;z-index:50;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;flex:1;border-radius:14px;padding:2px 6px 2px 2px;margin-left:-2px;transition:background .2s}
+.brand:hover{background:var(--surface-2)}
+.brand:active{transform:scale(.98)}
+.brand .grow{display:flex;flex-direction:column;min-width:0}
+.brand .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .ttl{display:block;font-size:1.3rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
 .top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:12px;object-fit:cover;display:block}
+.logo{width:42px;height:42px;border-radius:12px;display:block;flex:none}
 .top h1{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text);text-rendering:optimizeLegibility}
 .top .sub{font-size:.78rem;color:var(--muted);font-weight:500}
 .top .grow{flex:1;min-width:0}
-.sync{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:.3s}
-.sync.on{background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
 
-main{max-width:760px;margin:0 auto;padding:6px 16px 0}
+main{max-width:760px;margin:0 auto;padding:6px 16px 0;overflow-x:clip}
 .tab{display:none}
 .tab.active{display:block;animation:tabIn .45s var(--ease)}
 @keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -81,9 +89,11 @@ main{max-width:760px;margin:0 auto;padding:6px 16px 0}
 .stat{background:var(--surface);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-sm);text-align:left;transition:transform .2s var(--ease)}
 button.stat:active{transform:scale(.97)}
 .stat .l{font-size:.7rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:6px;white-space:nowrap}
-.stat .v{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.stat{min-width:0;overflow:hidden}
+.stat .v{font-size:clamp(.82rem,3.8vw,1.06rem);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .stat.red .v{color:var(--red)} .stat.green .v{color:var(--green)} .stat.amber .v{color:var(--amber)} .stat.brand .v{color:var(--brand)}
-@media (max-width:380px){.stat{padding:12px 10px}.stat .v{font-size:.95rem}}
+@media (max-width:420px){.stat{padding:12px 10px}.stat .l{font-size:.66rem}}
+@media (max-width:360px){.stats{gap:6px}.stat{padding:11px 8px}.stat .l i{display:none}.stat .v{font-size:.8rem}.grp-act .btn{font-size:.78rem;padding:9px 6px;gap:5px}}
 
 /* ---------- Hero button ---------- */
 .hero-btn{width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r-xl);
@@ -160,7 +170,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .pill.part{background:var(--amber-soft);color:var(--amber)}
 .pill.rep{background:var(--brand-soft);color:var(--brand)}
 .grp-act{display:flex;gap:8px;margin-top:12px}
-.grp-act .btn{flex:1}
+.grp-act .btn{flex:1 1 0;min-width:0}
 
 /* ---------- Simple rows ---------- */
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -231,7 +241,10 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .fl{position:relative;border-radius:var(--r-lg);background:var(--surface-2);padding:14px 12px 12px;text-align:left;transition:transform .2s var(--spring),background .2s,box-shadow .2s;animation:pop .35s var(--ease) both;user-select:none;-webkit-user-select:none;min-width:0}
 .fl:hover{background:var(--surface-3)}
 .fl:active{transform:scale(.95)}
-.fl .em{font-size:1.9rem;line-height:1}
+.fl .em{display:block;width:34px;height:40px}
+.pic{width:100%;height:100%;display:block;overflow:visible}
+.av.pic-av{background:var(--surface-2);padding:6px 9px}
+.mini-pic{display:inline-block;width:14px;height:17px;vertical-align:-3px;margin-right:2px}
 .fl b{display:block;font-size:.9rem;font-weight:700;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl small{font-size:.78rem;color:var(--muted);font-weight:600}
 .fl.sel{background:var(--brand-soft);box-shadow:inset 0 0 0 2px var(--brand)}
@@ -255,21 +268,38 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .tot .btn{padding:15px 22px;font-size:1rem}
 
 /* Voice */
-.voice-ov{position:fixed;inset:0;z-index:200;background:rgba(10,12,20,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;color:#fff;padding:24px;text-align:center}
-.voice-ov.show{display:flex;animation:tabIn .3s var(--ease)}
-.pulse{width:96px;height:96px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:2.4rem;position:relative}
-.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);opacity:.5;animation:ring 1.6s ease-out infinite}
-.pulse::after{animation-delay:.8s}
-@keyframes ring{to{transform:scale(1.9);opacity:0}}
-.voice-ov p{font-size:1rem;max-width:340px;line-height:1.5;opacity:.9}
-.voice-ov .heard{font-size:1.15rem;font-weight:700;min-height:1.5em;max-width:360px}
-.voice-ov .pulse{color:#fff;cursor:pointer}
-.voice-ov .pulse.idle{background:rgba(255,255,255,.18)}
-.voice-ov .pulse.idle::before,.voice-ov .pulse.idle::after{display:none}
-.voice-box{display:flex;gap:8px;width:100%;max-width:380px}
-.voice-box .input{flex:1;background:rgba(255,255,255,.95);color:#111827}
-.voice-box .btn{padding:0 16px;flex:none}
-
+.voice-ov{position:fixed;inset:0;z-index:200;background:rgba(10,12,20,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+.voice-ov.show{display:flex;animation:tabIn .25s var(--ease)}
+.vbox{background:var(--surface);width:100%;max-width:620px;border-radius:28px 28px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);max-height:92dvh;overflow-y:auto;animation:sheetUp .4s var(--ease)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:700px){.voice-ov{align-items:center}.vbox{border-radius:28px}}
+.vtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.vtop b{display:block;font-size:1.05rem;font-weight:700}
+.vtop small{color:var(--muted);font-size:.8rem;line-height:1.35;display:block}
+.vmic{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.6rem;background:var(--surface-2);color:var(--muted);position:relative;transition:background .25s,color .25s,transform .15s}
+.vmic:hover{background:var(--surface-3)}
+.vmic:active{transform:scale(.92)}
+.vmic.on{background:var(--brand);color:#fff}
+.vmic.on::before,.vmic.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);opacity:.45;animation:ring 1.6s ease-out infinite;z-index:-1}
+.vmic.on::after{animation-delay:.8s}
+.vmic{z-index:0;isolation:isolate}
+@keyframes ring{to{transform:scale(1.7);opacity:0}}
+#voiceTxt{resize:none;font-size:1rem;line-height:1.45;min-height:96px}
+.vprev{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.vprev .vp{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2);animation:pop .25s var(--ease)}
+.vprev .vp .av{width:32px;height:32px;font-size:.72rem}
+.vprev .vp .t{flex:1;min-width:0;font-size:.88rem;line-height:1.35}
+.vprev .vp .t b{display:block;font-size:.9rem}
+.vprev .vp.warn{background:var(--amber-soft)}
+.vbtns{display:flex;gap:10px;margin-top:14px}
+.vbtns .btn{flex:1;padding:15px}
+/* Lote */
+.lote{display:flex;flex-direction:column;gap:8px}
+.lote .lp{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-lg);background:var(--surface-2);animation:pop .3s var(--ease) both}
+.lote .lp .t{flex:1;min-width:0}
+.lote .lp .t b{display:block;font-weight:700}
+.lote .lp .t small{color:var(--muted);font-size:.8rem;line-height:1.4;display:block}
+.lote .lp .r{font-weight:800;flex:none}
 /* Toast */
 #toasts{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
 .toast{background:#111827;color:#fff;padding:11px 16px;border-radius:14px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:tIn .4s var(--spring) both;pointer-events:auto}
@@ -293,17 +323,20 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .chart-box{height:240px;position:relative}
 @media (min-width:700px){.stats{gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .card{margin-bottom:0}}
 .hide{display:none!important}
-.spin{display:inline-block;animation:spin .9s steps(8) infinite}
+.spinner{width:1.15em;height:1.15em;fill:currentColor;display:inline-block;vertical-align:-.2em;flex:none;animation:spin .8s steps(8) infinite;will-change:transform}
+.empty .spinner{width:30px;height:30px;display:block;margin:0 auto 10px;color:var(--brand)}
+.btn .spinner{width:1.1em;height:1.1em}
 @keyframes spin{to{transform:rotate(360deg)}}
-.empty i.spin{opacity:.8;color:var(--brand)}
-.stat .v .spin{color:var(--faint);font-size:1.1rem}
-.rep-hero .v .spin{font-size:1.8rem;opacity:.8}
+.stat .v .spinner{color:var(--faint);width:20px;height:20px}
+.rep-hero .v .spinner{width:30px;height:30px;opacity:.85}
+.top .sub .spinner{width:13px;height:13px;margin-right:4px}
 .hint{color:var(--muted);font-size:.82rem;line-height:1.45;margin:-4px 0 12px}
 .dt{display:flex;gap:8px;align-items:center}
-.dt .input{flex:1;font-size:1.05rem;letter-spacing:.02em}
+.dt .input{flex:1;min-width:0;font-size:1.05rem;letter-spacing:.02em}
 .cal{position:relative;width:46px;height:46px;flex:none;border-radius:var(--r-md);background:var(--surface-2);display:grid;place-items:center;font-size:1.3rem;color:var(--brand);transition:background .2s}
 .cal:hover{background:var(--surface-3)}
-.cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.cal{overflow:hidden}
+.cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;cursor:pointer;border:0;padding:0;font-size:16px;-webkit-appearance:none;appearance:none}
 .kv{margin-top:14px;border-radius:var(--r-lg);background:var(--surface-2);padding:4px 14px;animation:pop .3s var(--ease)}
 .kv .row{border-color:var(--line)}
 .kv .row:first-child{padding-top:12px}
@@ -311,7 +344,6 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 .alert{margin-top:12px;border-radius:var(--r-lg);background:var(--amber-soft);padding:14px;font-size:.86rem;line-height:1.45;animation:pop .3s var(--ease)}
 .alert b{color:var(--amber)}
 .alert .btn{margin-top:10px}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -319,12 +351,10 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 
 <header class="top">
   <div class="top-in">
-    <img class="logo" src="geladinhos.jpg?v=3" alt="" />
-    <div class="grow">
-      <h1>Geladinhos</h1>
-      <div class="sub" id="hdrSub"><i class="ph-bold ph-spinner spin"></i> Carregando…</div>
-    </div>
-    <span class="sync" id="sync"></span>
+    <button class="brand" id="btnHome" aria-label="Ir para o início">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B61FF"/><stop offset="1" stop-color="#FF6B9D"/></linearGradient><mask id="lgM"><rect width="64" height="64" fill="#fff"/><circle cx="43" cy="14.5" r="6.5" fill="#000"/><rect x="25" y="19" width="3.6" height="14" rx="1.8" fill="#000"/></mask></defs><rect width="64" height="64" fill="url(#lgG)"/><g fill="#fff"><path mask="url(#lgM)" d="M20 22a12 12 0 0 1 24 0v15a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><rect x="29" y="40" width="6" height="15" rx="3"/></g></svg>
+      <span class="grow"><span class="ttl">Geladinhos</span><span class="sub" id="hdrSub"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg>Carregando…</span></span>
+    </button>
   </div>
 </header>
 
@@ -338,9 +368,9 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </button>
 
     <div class="stats">
-      <button class="stat red" data-go-filter="pendente"><div class="l"><i class="ph ph-hourglass-medium"></i>A receber</div><div class="v num" id="stReceber"><i class="ph-bold ph-spinner spin"></i></div></button>
-      <button class="stat amber" data-go-tab="repasses"><div class="l"><i class="ph ph-hand-coins"></i>A repassar</div><div class="v num" id="stRepassar"><i class="ph-bold ph-spinner spin"></i></div></button>
-      <div class="stat brand"><div class="l"><i class="ph ph-sun"></i>Hoje</div><div class="v num" id="stHoje"><i class="ph-bold ph-spinner spin"></i></div></div>
+      <button class="stat red" data-go-filter="pendente"><div class="l"><i class="ph ph-hourglass-medium"></i>A receber</div><div class="v num" id="stReceber"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg></div></button>
+      <button class="stat amber" data-go-tab="repasses"><div class="l"><i class="ph ph-hand-coins"></i>A repassar</div><div class="v num" id="stRepassar"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg></div></button>
+      <div class="stat brand"><div class="l"><i class="ph ph-sun"></i>Hoje</div><div class="v num" id="stHoje"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg></div></div>
     </div>
 
     <div class="seg" id="segFiltro" style="margin-bottom:12px">
@@ -349,14 +379,14 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
       <button data-f="todos">Todos</button>
     </div>
     <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaPedidos" placeholder="Buscar pessoa…" autocomplete="off" /></div>
-    <div id="listaPedidos"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
+    <div id="listaPedidos"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div>
   </section>
 
   <!-- ================= REPASSES ================= -->
   <section class="tab" id="tab-repasses">
     <div class="rep-hero" id="repHero">
       <div class="l">Recebido e ainda não repassado</div>
-      <div class="v num" id="repValor"><i class="ph-bold ph-spinner spin"></i></div>
+      <div class="v num" id="repValor"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg></div>
       <div class="s" id="repSub">Carregando…</div>
       <button class="btn" id="btnRepassar"><i class="ph-bold ph-check-circle"></i>Marcar como repassado</button>
     </div>
@@ -371,11 +401,11 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </div>
     <div class="card">
       <div class="card-h"><h3><i class="ph ph-clock-countdown"></i><span id="tituloFalta">Falta repassar</span></h3></div>
-      <div id="listaARepassar"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
+      <div id="listaARepassar"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div>
     </div>
     <div class="card">
       <div class="card-h"><h3><i class="ph ph-clock-counter-clockwise"></i>Repasses feitos</h3></div>
-      <div id="listaRepasses"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
+      <div id="listaRepasses"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div>
     </div>
   </section>
 
@@ -383,13 +413,13 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
   <section class="tab" id="tab-clientes">
     <button class="btn btn-primary btn-block" id="btnNovoCliente" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-user-plus"></i>Novo cliente</button>
     <div class="search"><i class="ph ph-magnifying-glass"></i><input id="buscaClientes" placeholder="Buscar cliente…" autocomplete="off" /></div>
-    <div class="card"><div id="listaClientes"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div></div>
+    <div class="card"><div id="listaClientes"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div></div>
   </section>
 
   <!-- ================= SABORES ================= -->
   <section class="tab" id="tab-sabores">
     <button class="btn btn-primary btn-block" id="btnNovoSabor" style="margin-bottom:12px;padding:15px"><i class="ph-bold ph-plus"></i>Novo sabor</button>
-    <div class="card"><div id="listaSabores"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div></div>
+    <div class="card"><div id="listaSabores"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div></div>
   </section>
 
   <!-- ================= RELATÓRIOS ================= -->
@@ -411,7 +441,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </div>
     <div class="card" style="margin-top:14px">
       <div class="card-h"><h3><i class="ph ph-warning-circle" style="color:var(--red)"></i>Quem está devendo</h3></div>
-      <div id="listaDevedores"><div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div></div>
+      <div id="listaDevedores"><div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div></div>
     </div>
   </section>
 </main>
@@ -480,14 +510,15 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 
 <!-- ============ VOZ ============ -->
 <div class="voice-ov" id="voiceOv">
-  <button class="pulse" id="voiceMic" aria-label="Falar"><i class="ph-fill ph-microphone"></i></button>
-  <div class="heard" id="voiceHeard">Pode falar…</div>
-  <div class="voice-box">
-    <input class="input" id="voiceTxt" placeholder="Ou escreva / dite pelo teclado" autocomplete="off" enterkeyhint="go" />
-    <button class="btn btn-primary" id="voiceOk" aria-label="Lançar"><i class="ph-bold ph-arrow-right"></i></button>
+  <div class="vbox" role="dialog" aria-label="Pedidos por voz">
+    <div class="vtop">
+      <button class="vmic" id="voiceMic" aria-label="Ligar ou pausar o microfone"><i class="ph-fill ph-microphone"></i></button>
+      <div style="min-width:0"><b id="voiceStatus">Ouvindo…</b><small>Fale um ou vários pedidos, sem pressa. Ex.: “um de amendoim para o Elias, dois de leite condensado para a Daphyne”.</small></div>
+    </div>
+    <textarea class="input" id="voiceTxt" rows="3" placeholder="O que você falar aparece aqui. Também dá para digitar ou usar o microfone do teclado."></textarea>
+    <div class="vprev" id="voicePrev"></div>
+    <div class="vbtns"><button class="btn btn-soft" id="voiceCancel">Cancelar</button><button class="btn btn-primary" id="voiceOk"><i class="ph-bold ph-check"></i>Concluir</button></div>
   </div>
-  <p>Ex.: <b>"Elias, três de morango e dois de uva"</b></p>
-  <button class="btn btn-soft" id="voiceCancel">Cancelar</button>
 </div>
 
 <script type="module">
@@ -526,8 +557,8 @@ const dKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "
 const dCurta = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—");
 const dLonga = (d) => (d ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "") : "—");
 const hojeKey = () => dKey(new Date());
-const LOAD = '<div class="empty"><i class="ph-bold ph-spinner spin"></i>Carregando…</div>';
-const SPIN = '<i class="ph-bold ph-spinner spin"></i>';
+const SPIN = '<svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg>';
+const LOAD = '<div class="empty"><svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(0 12 12)" opacity="0.125"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(45 12 12)" opacity="0.250"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(90 12 12)" opacity="0.375"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(135 12 12)" opacity="0.500"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(180 12 12)" opacity="0.625"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(225 12 12)" opacity="0.750"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(270 12 12)" opacity="0.875"/><rect x="11" y="1.5" width="2" height="6" rx="1" transform="rotate(315 12 12)" opacity="1.000"/></svg><span>Carregando…</span></div>';
 function carregando(btn, txt = "Salvando…") { const h = btn.innerHTML; btn.disabled = true; btn.innerHTML = SPIN + " " + txt; return () => { btn.disabled = false; btn.innerHTML = h; }; }
 const dataReceb = (p) => toDate(p.dataPagamento) || toDate(p.ultimoRecebimento) || toDate(p.data);
 
@@ -543,11 +574,34 @@ const corDe = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.cha
 const iniciais = (n) => { const p = String(n || "?").trim().split(/\s+/); return ((p[0]?.[0] || "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
 const avatar = (n) => `<span class="av" style="background:${corDe(n)}">${esc(iniciais(n))}</span>`;
 
-function emoji(sabor) {
-  const n = norm(sabor);
-  const m = [["morango","🍓"],["limao","🍋"],["uva","🍇"],["maracuja","🥭"],["manga","🥭"],["abacaxi","🍍"],["coco","🥥"],["nutella","🍫"],["choco","🍫"],["brigadeiro","🍫"],["amendoim","🥜"],["pacoca","🥜"],["cafe","☕"],["ninho","🥛"],["leite","🥛"],["creme","🥛"],["acai","🫐"],["kiwi","🥝"],["banana","🍌"],["laranja","🍊"],["milho","🌽"],["goiaba","🍈"],["melancia","🍉"],["pessego","🍑"],["ameixa","🍑"],["cereja","🍒"],["oreo","🍪"],["bolacha","🍪"],["abacate","🥑"],["caramelo","🍮"],["doce de leite","🍮"]];
-  for (const [k, e] of m) if (n.includes(k)) return e;
-  return "🍦";
+// Ícone de picolé desenhado com a cor do sabor (manga e maracujá ficam diferentes)
+const SAB_EST = [
+  ["maracuja", { c: "#facc15", s: "#3b2410" }], ["manga", { c: "#fb923c" }], ["morango", { c: "#f43f5e", s: "#fde68a" }],
+  ["limao", { c: "#a3e635" }], ["uva", { c: "#7c3aed" }], ["abacaxi", { c: "#fde047", s: "#ca8a04" }], ["coco", { c: "#f5f1e8", b: 1 }],
+  ["nutella", { c: "#5b3420" }], ["brigadeiro", { c: "#5b3420", s: "#f9a8d4" }], ["choco", { c: "#6b3e26" }], ["cacau", { c: "#6b3e26" }],
+  ["amendoim", { c: "#c8955c", s: "#8a5a2b" }], ["pacoca", { c: "#d4a373" }], ["cafe", { c: "#7c4a2d" }], ["capuccino", { c: "#a47148" }],
+  ["condensado", { c: "#fdf3d2", b: 1 }], ["ninho", { c: "#fffaf0", b: 1 }], ["leite", { c: "#fdf6e3", b: 1 }], ["creme", { c: "#fef3c7", b: 1 }],
+  ["danone", { c: "#f9a8d4" }], ["iogurte", { c: "#fbcfe8" }], ["acai", { c: "#4c1d95" }], ["kiwi", { c: "#84cc16", s: "#1f2937" }],
+  ["banana", { c: "#fde68a" }], ["laranja", { c: "#fb923c" }], ["tangerina", { c: "#f97316" }], ["milho", { c: "#facc15", s: "#eab308" }],
+  ["goiaba", { c: "#fb7185" }], ["melancia", { c: "#ef4444", s: "#111827" }], ["melao", { c: "#bef264" }], ["pessego", { c: "#fdba74" }],
+  ["ameixa", { c: "#7e22ce" }], ["cereja", { c: "#be123c" }], ["framboesa", { c: "#e11d48" }], ["mirtilo", { c: "#4338ca" }],
+  ["oreo", { c: "#374151", s: "#f9fafb" }], ["bolacha", { c: "#a16207" }], ["abacate", { c: "#65a30d" }], ["caramelo", { c: "#d97706" }],
+  ["doce de leite", { c: "#c2853a" }], ["menta", { c: "#6ee7b7" }], ["hortela", { c: "#6ee7b7" }], ["tamarindo", { c: "#92400e" }],
+  ["caju", { c: "#f59e0b" }], ["acerola", { c: "#dc2626" }], ["jabuticaba", { c: "#3b0764" }], ["cupuacu", { c: "#fef08a" }], ["graviola", { c: "#ecfccb", b: 1 }],
+];
+function estSabor(nome) {
+  const n = norm(nome);
+  for (const [k, e] of SAB_EST) if (n.includes(k)) return e;
+  return { c: corDe(n) };
+}
+function picole(nome) {
+  const partes = norm(nome).split(" com ");
+  const e = estSabor(partes[0]); const e2 = partes[1] ? estSabor(partes[1]) : null;
+  const corpo = "M8 16a12 12 0 0 1 24 0v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z";
+  const borda = e.b ? ' stroke="rgba(0,0,0,.16)" stroke-width="1"' : "";
+  const sem = e.s ? [[14, 26], [22, 22], [26, 30], [16, 32], [12, 20], [27, 17]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1" ry="1.4" fill="${e.s}"/>`).join("") : "";
+  const cob = e2 ? `<path d="M8 16a12 12 0 0 1 24 0v5q-2 3-4 0q-2 3-4 0q-2 3-4 0q-2 3-4 0q-2 3-4 0q-2 3-4 0z" fill="${e2.c}"/>` : "";
+  return `<svg class="pic" viewBox="0 0 40 48" aria-hidden="true"><rect x="17" y="33" width="6" height="13" rx="3" fill="#d9b382"/><path d="${corpo}" fill="${e.c}"${borda}/>${sem}${cob}<rect x="12.5" y="11" width="3" height="15" rx="1.5" fill="#fff" opacity=".38"/></svg>`;
 }
 
 function toast(msg, tipo = "ok", undo) {
@@ -591,7 +645,7 @@ onAuthStateChanged(auth, (u) => {
   if (u) iniciar();
   else signInAnonymously(auth).catch(() => toast("Sem conexão com o servidor", "err"));
 });
-function pronto() { if (Object.values(loaded).every(Boolean)) $("#sync").classList.add("on"); }
+function pronto() {}
 function iniciar() {
   onSnapshot(query(collection(db, "clientes"), orderBy("nome")), (s) => { clientes = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.c = true; pronto(); renderTudo(); });
   onSnapshot(query(collection(db, "sabores"), orderBy("nome")), (s) => { sabores = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded.s = true; pronto(); renderSabores(); if ($("#ovPedido").classList.contains("show")) renderGridSabores(); });
@@ -609,6 +663,7 @@ function irPara(tab) {
   if (tab === "relatorios") renderRelatorios();
 }
 $$("#nav button").forEach((b) => b.addEventListener("click", () => { vibrar(); irPara(b.dataset.tab); }));
+$("#btnHome").addEventListener("click", () => { $$(".ov.show").forEach(fecharOv); vibrar(); irPara("pedidos"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 $$("[data-go-tab]").forEach((b) => b.addEventListener("click", () => irPara(b.dataset.goTab)));
 $$("[data-go-filter]").forEach((b) => b.addEventListener("click", () => setFiltro(b.dataset.goFilter)));
 
@@ -778,13 +833,12 @@ window.enviarRecibo = (cid) => {
   if (!fone) return toast("Cliente sem WhatsApp cadastrado", "err");
   const ps = pedidos.filter((p) => p.clienteId === cid).sort((a, b) => toDate(a.data) - toDate(b.data));
   const pend = ps.filter((p) => falta(p) > 0);
-  const pagos = ps.filter((p) => falta(p) === 0).slice(-10);
-  const linha = (p) => `▪️ ${dCurta(toDate(p.data))} – ${(p.itens || []).map((i) => `${emoji(i.saborNome)} ${i.quantidade}x ${i.saborNome}`).join(", ")} (${brl(p.total)}${recebido(p) > 0 && falta(p) > 0 ? `, pago ${brl(recebido(p))}` : ""})`;
-  let m = `🍦 *Geladinhos*\n\n👤 *${c?.nome || ps[0]?.clienteNome}*\n📅 ${new Date().toLocaleDateString("pt-BR")}\n━━━━━━━━━━━━━━\n`;
-  if (pend.length) m += `⏳ *EM ABERTO:*\n${pend.map(linha).join("\n")}\n\n`;
-  if (pagos.length) m += `✅ *PAGOS (últimos):*\n${pagos.map(linha).join("\n")}\n\n`;
+  const nome = c?.nome || ps[0]?.clienteNome || "";
   const tf = pend.reduce((a, p) => a + falta(p), 0);
-  m += `━━━━━━━━━━━━━━\n` + (tf > 0 ? `💰 *Falta pagar: ${brl(tf)}*\n\n` : `✅ *Tudo pago!*\n\n`) + `_Obrigado!_ 😊`;
+  const linha = (p) => `${dCurta(toDate(p.data))} · ${(p.itens || []).map((i) => `${i.quantidade} ${i.saborNome}`).join(", ")} · ${brl(falta(p))}${recebido(p) > 0 ? ` (de ${brl(p.total)})` : ""}`;
+  const m = tf > 0
+    ? `*Geladinhos – ${nome}*\n\nEm aberto:\n${pend.map(linha).join("\n")}\n\n*Total: ${brl(tf)}*`
+    : `*Geladinhos – ${nome}*\n\nTudo pago ✅`;
   const num = fone.length <= 11 ? "55" + fone : fone;
   window.open(`https://wa.me/${num}?text=${encodeURIComponent(m)}`, "_blank", "noopener");
 };
@@ -855,7 +909,7 @@ function renderGridSabores() {
   $("#gridSabores").innerHTML = sabores.map((s, i) => {
     const q = ped.qtd[s.id] || 0;
     return `<div class="fl ${q ? "sel" : ""}" data-s="${s.id}" role="button" tabindex="0" style="animation-delay:${Math.min(i, 20) * 20}ms">
-      <span class="em">${emoji(s.nome)}</span><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small>
+      <span class="em">${picole(s.nome)}</span><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small>
       <span class="q num">${q}</span><button class="minus" aria-label="Tirar um"><i class="ph-bold ph-minus"></i></button></div>`;
   }).join("");
   atualizarTotal();
@@ -901,110 +955,167 @@ $("#pedSalvar").addEventListener("click", async () => {
 
 /* ================= VOZ ================= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null;
 $("#btnVozHero").classList.remove("hide"); $("#pedVoz").classList.remove("hide");
-const NUMS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30 };
-function interpretar(txt) {
-  let t = " " + norm(txt).replace(/[.,;!?]/g, " ").replace(/\s+/g, " ") + " ";
-  for (const [w, n] of Object.entries(NUMS)) t = t.replace(new RegExp(` ${w} `, "g"), ` ${n} `).replace(new RegExp(` ${w} `, "g"), ` ${n} `);
-  // cliente: nome completo, depois primeiro nome
-  let cli = null, melhor = 0;
-  for (const c of clientes) {
-    const n = norm(c.nome), f = n.split(" ")[0];
-    if (t.includes(` ${n} `) && n.length > melhor) { cli = c; melhor = n.length + 100; }
-    else if (f.length > 2 && t.includes(` ${f} `) && f.length > melhor) { cli = c; melhor = f.length; }
+const NUMS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20 };
+const FILLER = new Set(["de", "do", "da", "geladinho", "geladinhos", "picole", "picoles", "sabor", "sabores", "gelinho", "gelinhos", "dindin", "sacole", "sacoles"]);
+const STOP = new Set([...FILLER, "o", "a", "os", "as", "e", "para", "pra", "pro", "com", "mais", "tambem", "quero", "foi", "eh", "que", "um", "uma", "dos", "das", "no", "na", "pedido", "pedidos", "agora", "depois", "outro", "outra", "ele", "ela", "pago", "fiado", "pagou"]);
+const phon = (w) => norm(w).replace(/ph/g, "f").replace(/th/g, "t").replace(/y/g, "i").replace(/w/g, "v").replace(/k/g, "c").replace(/qu/g, "c").replace(/z/g, "s").replace(/h/g, "").replace(/(.)\1+/g, "$1");
+function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; const d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+const palavras = (t) => norm(t).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+function interpretarMulti(txt) {
+  const tk = palavras(txt).map((w) => (w in NUMS ? String(NUMS[w]) : w));
+  const usado = tk.map(() => false);
+  // 1) sabores (com quantidade antes)
+  const cands = [];
+  for (const s of sabores) {
+    const full = palavras(s.nome); cands.push({ s, k: full });
+    for (const w of full) if (w.length > 3 && !["com", "sabor"].includes(w) && sabores.filter((x) => palavras(x.nome).includes(w)).length === 1) cands.push({ s, k: [w] });
   }
-  // sabores: nome completo; senão palavra-chave única
-  const qtd = {};
-  const usados = [];
-  const ordenados = [...sabores].sort((a, b) => norm(b.nome).length - norm(a.nome).length);
-  for (const s of ordenados) {
-    const n = norm(s.nome);
-    let chaves = [n];
-    const palavras = n.split(" ").filter((w) => w.length > 3 && !["com", "de", "sabor"].includes(w));
-    for (const w of palavras) if (sabores.filter((x) => norm(x.nome).includes(w)).length === 1) chaves.push(w);
-    for (const k of chaves) {
-      const re = new RegExp(`(?:(\\d+)\\s+(?:(?:geladinhos?|picoles?)\\s+)?(?:de\\s+|do\\s+|da\\s+)?)?${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?= )`, "g");
-      let m, achou = false;
-      while ((m = re.exec(t))) {
-        const ini = m.index, fim = m.index + m[0].length;
-        if (usados.some(([a, b]) => ini < b && fim > a)) continue;
-        usados.push([ini, fim]); qtd[s.id] = (qtd[s.id] || 0) + (m[1] ? +m[1] : 1); achou = true;
-      }
-      if (achou) break;
+  cands.sort((a, b) => b.k.length - a.k.length || b.k.join("").length - a.k.join("").length);
+  const sab = [];
+  for (const { s, k } of cands) for (let i = 0; i + k.length <= tk.length; i++) {
+    if (usado.slice(i, i + k.length).some(Boolean)) continue;
+    if (!k.every((w, j) => tk[i + j] === w || (w.length > 4 && phon(tk[i + j]) === phon(w)))) continue;
+    let q = 1;
+    for (let j = i - 1, n = 0; j >= 0 && n < 4; j--, n++) { if (/^\d+$/.test(tk[j])) { q = +tk[j]; usado[j] = true; break; } if (!FILLER.has(tk[j])) break; }
+    for (let j = i; j < i + k.length; j++) usado[j] = true;
+    sab.push({ i, f: i + k.length - 1, s, q });
+  }
+  sab.sort((a, b) => a.i - b.i);
+  // 2) pessoas (nome completo, nome + sobrenome ou só o primeiro nome, tolerando erros de pronúncia)
+  const ordem = freqClientes(); const N = ordem.length;
+  const cc = ordem.map((c, idx) => { const p = palavras(c.nome); return { c, p, f: phon(p[0] || ""), l: phon(p[p.length - 1] || ""), bonus: (N - idx) / (N + 1) }; });
+  const cli = [];
+  for (let i = 0; i < tk.length; i++) {
+    if (usado[i] || STOP.has(tk[i]) || /^\d+$/.test(tk[i]) || tk[i].length < 3) continue;
+    let best = null;
+    const pt = phon(tk[i]), pn = i + 1 < tk.length ? phon(tk[i + 1]) : "";
+    for (const x of cc) {
+      let sc = -1, len = 1;
+      if (x.p.length > 1 && pt === x.f && pn && pn === x.l) { sc = 100; len = 2; }
+      else { const d = pt === x.f ? 0 : lev(pt, x.f); const lim = x.f.length >= 7 ? 2 : x.f.length >= 4 ? 1 : 0; if (d <= lim) sc = 50 - d * 15; }
+      if (sc >= 0) { sc += x.bonus; if (!best || sc > best.sc) best = { x, sc, len }; }
     }
+    if (best) { cli.push({ i, f: i + best.len - 1, c: best.x.c }); for (let j = i; j < i + best.len; j++) usado[j] = true; i += best.len - 1; }
   }
-  return { cli, qtd };
-}
-window.__interpretar = interpretar;
-// No iPhone o reconhecimento às vezes não dispara o "fim"; por isso há um
-// temporizador de silêncio, uma única instância reaproveitada e o campo de
-// texto como plano B (o microfone do teclado do iPhone sempre funciona).
-let ouvindo = false, timerSil = null, timerMax = null, textoVoz = "", jaAplicado = false;
-function aplicarComando(txt) {
-  txt = String(txt || "").trim(); if (!txt) return false;
-  const { cli, qtd } = interpretar(txt);
-  if (!cli && !Object.keys(qtd).length) { $("#voiceHeard").textContent = "Não entendi “" + txt + "”. Tente de novo."; return false; }
-  fecharVoz();
-  if (!$("#ovPedido").classList.contains("show")) abrirNovoPedido();
-  if (cli) escolherCliente(cli.id); else if (ped.cliente) passo(2);
-  if (Object.keys(qtd).length) { ped.qtd = qtd; renderGridSabores(); }
-  if (!cli && !ped.cliente) { passo(1); toast("Não reconheci a pessoa — escolha na lista", "err"); }
-  else toast(Object.keys(qtd).length ? "Confira e toque em Salvar" : "Não reconheci os sabores — toque neles", Object.keys(qtd).length ? "ok" : "err");
-  return true;
-}
-function pararTimers() { clearTimeout(timerSil); clearTimeout(timerMax); }
-function finalizarEscuta() {
-  pararTimers();
-  if (ouvindo) { ouvindo = false; try { rec.stop(); } catch {} }
-  $("#voiceMic").classList.add("idle");
-  if (jaAplicado) return; jaAplicado = true;
-  if (textoVoz) { $("#voiceTxt").value = textoVoz; aplicarComando(textoVoz); }
-  else $("#voiceHeard").textContent = "Toque no microfone para falar de novo";
-}
-function criarRec() {
-  rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-  rec.onresult = (e) => {
-    let s = ""; for (const r of e.results) s += r[0].transcript;
-    textoVoz = s; $("#voiceHeard").textContent = "“" + s + "”";
-    clearTimeout(timerSil); timerSil = setTimeout(finalizarEscuta, 1500);
-    if ([...e.results].every((r) => r.isFinal)) finalizarEscuta();
-  };
-  rec.onerror = (e) => {
-    pararTimers(); ouvindo = false; $("#voiceMic").classList.add("idle");
-    if (e.error === "aborted") return;
-    jaAplicado = true;
-    $("#voiceHeard").textContent = e.error === "not-allowed" || e.error === "service-not-allowed"
-      ? "Microfone bloqueado — use o campo abaixo (microfone do teclado)"
-      : e.error === "no-speech" ? "Não ouvi nada. Toque no microfone e fale de novo" : "Falhou. Toque no microfone ou use o campo abaixo";
-  };
-  rec.onend = () => { if (ouvindo) finalizarEscuta(); };
-}
-function escutar() {
-  if (!SR) { $("#voiceMic").classList.add("idle"); $("#voiceHeard").textContent = "Use o microfone do teclado no campo abaixo"; return; }
-  try { rec?.abort(); } catch {}
-  if (!rec) criarRec();
-  textoVoz = ""; jaAplicado = false;
-  $("#voiceHeard").textContent = "Pode falar…"; $("#voiceMic").classList.remove("idle");
-  try { rec.start(); ouvindo = true; }
-  catch { // instância travada (comum no iPhone): recria e tenta de novo
-    try { criarRec(); rec.start(); ouvindo = true; } catch { $("#voiceMic").classList.add("idle"); $("#voiceHeard").textContent = "Não consegui abrir o microfone — use o campo abaixo"; return; }
+  // 3) liga cada sabor a uma pessoa: "… para o Elias" vai para o próximo nome; senão, para o nome anterior
+  const grupos = new Map(); const sem = [];
+  for (const m of sab) {
+    const prev = [...cli].reverse().find((c) => c.f < m.i); const next = cli.find((c) => c.i > m.f);
+    let alvo = null;
+    if (next) { const gap = tk.slice(m.f + 1, next.i); if (gap.length <= 3 && gap.some((w) => ["para", "pra", "pro", "pros", "pras"].includes(w))) alvo = next; }
+    if (!alvo) alvo = prev || next;
+    if (!alvo) { sem.push(m); continue; }
+    if (!grupos.has(alvo.c.id)) grupos.set(alvo.c.id, { c: alvo.c, qtd: {} });
+    const g = grupos.get(alvo.c.id); g.qtd[m.s.id] = (g.qtd[m.s.id] || 0) + m.q;
   }
-  timerMax = setTimeout(finalizarEscuta, 12000);
+  const semSabor = cli.filter((c) => !grupos.has(c.c.id)).map((c) => c.c);
+  return { pedidos: [...grupos.values()], sem, semSabor: [...new Map(semSabor.map((c) => [c.id, c])).values()] };
 }
-function fecharVoz() { pararTimers(); if (ouvindo) { ouvindo = false; try { rec.abort(); } catch {} } $("#voiceOv").classList.remove("show"); }
+window.__interpretar = interpretarMulti;
+
+const itensDeQtd = (qtd) => Object.entries(qtd).map(([id, q]) => { const s = sabores.find((x) => x.id === id); return s && { s, q }; }).filter(Boolean);
+const totalQtd = (qtd) => round2(itensDeQtd(qtd).reduce((a, { s, q }) => a + s.preco * q, 0));
+function prevVoz() {
+  const txt = $("#voiceTxt").value.trim();
+  if (!txt) { $("#voicePrev").innerHTML = ""; return; }
+  const r = interpretarMulti(txt);
+  $("#voicePrev").innerHTML = r.pedidos.map((g) => `<div class="vp">${avatar(g.c.nome)}<div class="t"><b>${esc(g.c.nome)}</b>${itensDeQtd(g.qtd).map(({ s, q }) => `<span class="mini-pic">${picole(s.nome)}</span>${q}× ${esc(s.nome)}`).join(" · ")}</div><b class="num">${brl(totalQtd(g.qtd))}</b></div>`).join("")
+    + (r.sem.length ? `<div class="vp warn"><i class="ph-bold ph-question" style="font-size:1.2rem;color:var(--amber)"></i><div class="t"><b>Sem pessoa</b>${r.sem.map((m) => `${m.q}× ${esc(m.s.nome)}`).join(" · ")}</div></div>` : "")
+    + (r.semSabor.length ? `<div class="vp warn"><i class="ph-bold ph-question" style="font-size:1.2rem;color:var(--amber)"></i><div class="t"><b>Sem sabor</b>${r.semSabor.map((c) => esc(c.nome)).join(", ")}</div></div>` : "");
+}
+
+// Motor de voz: cada vez que liga, cria um reconhecedor NOVO (no iPhone, reaproveitar o antigo faz ele não ouvir mais).
+// Quando o iPhone encerra sozinho no meio da fala, religa automaticamente até você tocar em Concluir.
+let vozOn = false, recAt = null, vozBase = "", vozSess = "", vozTimer = null;
+function juntar(lista) {
+  let out = "";
+  for (const t of lista) { const tt = t.trim(); if (!tt) continue; const a = norm(out), b = norm(tt); if (out && b.startsWith(a)) out = tt; else if (out && a.endsWith(b)) continue; else out = (out + " " + tt).trim(); }
+  return out;
+}
+function crescer() { const t = $("#voiceTxt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 220) + "px"; }
+function mostrarTexto() { $("#voiceTxt").value = (vozBase + " " + vozSess).replace(/\s+/g, " ").trim(); crescer(); prevVoz(); }
+function statusVoz(t) { $("#voiceStatus").textContent = t; }
+function uiMic() { $("#voiceMic").classList.toggle("on", vozOn); }
+function matarRec() { clearTimeout(vozTimer); if (recAt) { const r = recAt; recAt = null; r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch {} } }
+function ligarVoz() {
+  if (!SR) { vozOn = false; uiMic(); statusVoz("Use o microfone do teclado"); return; }
+  matarRec();
+  const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = (e) => { vozSess = juntar([...e.results].map((x) => x[0].transcript)); mostrarTexto(); };
+  r.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") { vozOn = false; uiMic(); statusVoz("Microfone bloqueado — digite ou use o microfone do teclado"); }
+    else if (e.error === "audio-capture") { vozOn = false; uiMic(); statusVoz("Microfone ocupado — toque nele para tentar de novo"); }
+  };
+  r.onend = () => {
+    if (recAt !== r) return;
+    vozBase = (vozBase + " " + vozSess).trim(); vozSess = ""; recAt = null;
+    if (!vozOn) { uiMic(); return; }
+    vozTimer = setTimeout(() => { if (!vozOn) return; try { ligarVoz(); } catch { vozOn = false; uiMic(); statusVoz("Pausado — toque no microfone para continuar"); } }, 200);
+  };
+  recAt = r; vozOn = true; uiMic(); statusVoz("Ouvindo… fale à vontade");
+  try { r.start(); } catch (err) { recAt = null; vozOn = false; uiMic(); statusVoz("Toque no microfone para falar"); }
+}
+function pausarVoz(msg) {
+  vozOn = false; clearTimeout(vozTimer);
+  if (recAt) { try { recAt.stop(); } catch {} }
+  uiMic(); statusVoz(msg || "Pausado — toque no microfone para continuar");
+}
+function fecharVoz() { vozOn = false; matarRec(); vozBase = vozSess = ""; $("#voiceOv").classList.remove("show"); document.body.style.overflow = $$(".ov.show").length ? "hidden" : ""; }
 function ouvir() {
   if (!clientes.length || !sabores.length) return toast("Cadastre clientes e sabores primeiro", "err");
-  $("#voiceTxt").value = ""; $("#voiceOv").classList.add("show");
-  escutar();
+  vozBase = vozSess = ""; $("#voiceTxt").value = ""; $("#voicePrev").innerHTML = ""; $("#voiceTxt").style.height = "";
+  $("#voiceOv").classList.add("show"); document.body.style.overflow = "hidden";
+  ligarVoz(); // precisa ser chamado direto no toque (regra do iPhone)
 }
-$("#voiceMic").addEventListener("click", () => { if (ouvindo) finalizarEscuta(); else escutar(); });
-$("#voiceTxt").addEventListener("focus", () => { if (ouvindo) { pararTimers(); ouvindo = false; jaAplicado = true; try { rec.abort(); } catch {} $("#voiceMic").classList.add("idle"); } });
-$("#voiceTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); aplicarComando(e.target.value); } });
-$("#voiceOk").addEventListener("click", () => aplicarComando($("#voiceTxt").value));
-$("#btnVozHero").addEventListener("click", (e) => { e.stopPropagation(); vibrar(); ouvir(); });
-$("#pedVoz").addEventListener("click", ouvir);
+$("#voiceMic").addEventListener("click", () => { vibrar(); if (vozOn) pausarVoz(); else { vozBase = $("#voiceTxt").value.trim(); vozSess = ""; ligarVoz(); } });
+$("#voiceTxt").addEventListener("focus", () => { if (vozOn) pausarVoz("Editando o texto"); });
+$("#voiceTxt").addEventListener("input", (e) => { vozBase = e.target.value; vozSess = ""; crescer(); prevVoz(); });
 $("#voiceCancel").addEventListener("click", fecharVoz);
+$("#voiceOv").addEventListener("click", (e) => { if (e.target.id === "voiceOv") fecharVoz(); });
+$("#voiceOk").addEventListener("click", () => {
+  const txt = $("#voiceTxt").value.trim();
+  if (!txt) return statusVoz("Fale ou digite um pedido primeiro");
+  const r = interpretarMulti(txt);
+  if (!r.pedidos.length) { pausarVoz("Não reconheci nenhum pedido — confira o texto"); return; }
+  fecharVoz();
+  if (r.pedidos.length === 1 && !r.sem.length) {
+    const g = r.pedidos[0]; abrirNovoPedido(g.c.id); ped.qtd = { ...g.qtd }; renderGridSabores();
+    toast("Confira e toque em Salvar", "neutral");
+  } else abrirLote(r);
+});
+$("#btnVozHero").addEventListener("click", (e) => { e.stopPropagation(); vibrar(); ouvir(); });
+$("#pedVoz").addEventListener("click", () => { fecharOv($("#ovPedido")); ouvir(); });
+
+/* ---------- Vários pedidos de uma vez ---------- */
+function abrirLote(r) {
+  let lista = r.pedidos.map((g) => ({ ...g })); let pag = "fiado";
+  $("#formTitulo").textContent = "Confirmar pedidos";
+  const desenhar = () => {
+    const tot = round2(lista.reduce((a, g) => a + totalQtd(g.qtd), 0));
+    $("#formBody").innerHTML = `
+      <div class="lote">${lista.map((g, i) => `<div class="lp" style="animation-delay:${i * 40}ms">${avatar(g.c.nome)}<div class="t"><b>${esc(g.c.nome)}</b><small>${itensDeQtd(g.qtd).map(({ s, q }) => `<span class="mini-pic">${picole(s.nome)}</span>${q}× ${esc(s.nome)}`).join(" · ")}</small></div><span class="r num">${brl(totalQtd(g.qtd))}</span><button class="icon-btn danger" data-rm="${i}" aria-label="Tirar"><i class="ph-bold ph-x"></i></button></div>`).join("")}</div>
+      ${r.sem.length ? `<div class="alert">Não entendi de quem é: <b>${r.sem.map((m) => `${m.q}× ${esc(m.s.nome)}`).join(", ")}</b>. Lance esse depois pelo botão Novo pedido.</div>` : ""}
+      <div class="seg" id="lotePag" style="margin-top:16px"><button data-p="fiado" class="${pag === "fiado" ? "on" : ""}">Todos fiado</button><button data-p="pago" class="${pag === "pago" ? "on" : ""}">Todos pagos</button></div>
+      <button class="btn btn-primary btn-block" id="loteOk" style="margin-top:14px;padding:15px" ${lista.length ? "" : "disabled"}><i class="ph-bold ph-check"></i>Salvar ${lista.length} pedido${lista.length === 1 ? "" : "s"} · ${brl(tot)}</button>`;
+    $$("#formBody [data-rm]").forEach((b) => (b.onclick = () => { lista.splice(+b.dataset.rm, 1); vibrar(); desenhar(); }));
+    $$("#lotePag button").forEach((b) => (b.onclick = () => { pag = b.dataset.p; desenhar(); }));
+    $("#loteOk").onclick = async () => {
+      const pronto = carregando($("#loteOk"));
+      const pago = pag === "pago"; const batch = writeBatch(db); const refs = [];
+      for (const g of lista) {
+        const itens = itensDeQtd(g.qtd).map(({ s, q }) => ({ saborId: s.id, saborNome: s.nome, preco: s.preco, quantidade: q }));
+        const total = totalQtd(g.qtd); const ref = doc(collection(db, "pedidos")); refs.push(ref);
+        batch.set(ref, { clienteId: g.c.id, clienteNome: g.c.nome, clienteWhatsapp: g.c.whatsapp || "", itens, total, pago, valorPago: pago ? total : 0, valorRepassado: 0,
+          data: Timestamp.fromDate(new Date(hojeKey() + "T12:00:00")), dataPagamento: pago ? Timestamp.now() : null, criadoEm: Timestamp.now() });
+      }
+      try { await batch.commit(); } catch (e) { console.error(e); pronto(); return toast("Erro ao salvar", "err"); }
+      fecharOv($("#ovForm")); vibrar(25);
+      toast(`${lista.length} pedidos salvos`, "ok", async () => { const b2 = writeBatch(db); refs.forEach((x) => b2.delete(x)); await b2.commit(); });
+    };
+  };
+  desenhar(); abrir("#ovForm");
+}
 
 /* ================= REPASSES ================= */
 let corte = null; // Date do último repasse (filtro)
@@ -1186,7 +1297,7 @@ $("#btnNovoSabor").addEventListener("click", () => abrirFormSabor(null));
 function renderSabores() {
   if (!loaded.s) { $("#listaSabores").innerHTML = LOAD; return; }
   $("#listaSabores").innerHTML = sabores.length ? sabores.map((s) => `
-    <div class="row"><span class="av" style="background:var(--surface-2);font-size:1.4rem">${emoji(s.nome)}</span><div class="t"><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small></div>
+    <div class="row"><span class="av pic-av">${picole(s.nome)}</span><div class="t"><b>${esc(s.nome)}</b><small class="num">${brl(s.preco)}</small></div>
     <button class="icon-btn" onclick="editarSabor('${s.id}')" aria-label="Editar"><i class="ph ph-pencil-simple"></i></button>
     <button class="icon-btn danger" onclick="excluirSabor('${s.id}')" aria-label="Excluir"><i class="ph ph-trash"></i></button></div>`).join("")
     : `<div class="empty"><i class="ph ph-ice-cream"></i>Nenhum sabor cadastrado.</div>`;
