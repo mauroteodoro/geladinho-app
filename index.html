@@ -59,7 +59,13 @@ input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- Header ---------- */
-.top{position:sticky;top:0;z-index:50;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--bg)}
+:root{--st:env(safe-area-inset-top,0px)}
+html.standalone{--st:max(env(safe-area-inset-top,0px),50px)}
+@media (display-mode:standalone){:root{--st:max(env(safe-area-inset-top,0px),50px)}}
+/* Faixa sólida atrás da barra de status: o iPhone borra o que fica embaixo dela, então nada do app fica ali */
+.st-shield{position:fixed;top:0;left:0;right:0;height:var(--st);background:var(--bg);z-index:55;pointer-events:none}
+.top{position:sticky;top:0;z-index:50;padding:calc(var(--st) + 14px) 16px 12px;background:var(--bg)}
+html.standalone .top{padding-top:calc(var(--st) + 24px)}
 .brand{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;flex:1;border-radius:14px;padding:2px 6px 2px 2px;margin-left:-2px;transition:background .2s}
 .brand:hover{background:var(--surface-2)}
 .brand:active{transform:scale(.98)}
@@ -349,6 +355,7 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
 <body>
 <div id="toasts"></div>
 
+<div class="st-shield"></div>
 <header class="top">
   <div class="top-in">
     <button class="brand" id="btnHome" aria-label="Ir para o início">
@@ -517,10 +524,12 @@ button.pill:hover{filter:brightness(.96)} button.pill:active{transform:scale(.92
     </div>
     <textarea class="input" id="voiceTxt" rows="3" placeholder="O que você falar aparece aqui. Também dá para digitar ou usar o microfone do teclado."></textarea>
     <div class="vprev" id="voicePrev"></div>
+    <button class="btn btn-ghost-brand btn-block hide" id="voiceKb" style="margin-top:10px"><i class="ph-bold ph-keyboard"></i>Usar o ditado do teclado</button>
     <div class="vbtns"><button class="btn btn-soft" id="voiceCancel">Cancelar</button><button class="btn btn-primary" id="voiceOk"><i class="ph-bold ph-check"></i>Concluir</button></div>
   </div>
 </div>
 
+<script>if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("standalone");</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1038,23 +1047,40 @@ function mostrarTexto() { $("#voiceTxt").value = (vozBase + " " + vozSess).repla
 function statusVoz(t) { $("#voiceStatus").textContent = t; }
 function uiMic() { $("#voiceMic").classList.toggle("on", vozOn); }
 function matarRec() { clearTimeout(vozTimer); if (recAt) { const r = recAt; recAt = null; r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch {} } }
-function ligarVoz() {
-  if (!SR) { vozOn = false; uiMic(); statusVoz("Use o microfone do teclado"); return; }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let falhasSeguidas = 0;
+function falhouMic(msg) {
+  matarRec(); vozOn = false; uiMic();
+  statusVoz(msg || "O microfone não respondeu. Toque nele de novo ou use o ditado do teclado.");
+  $("#voiceKb").classList.remove("hide");
+}
+function ligarVoz(automatico = false) {
+  if (!SR) { vozOn = false; uiMic(); statusVoz("Use o ditado do teclado"); $("#voiceKb").classList.remove("hide"); return; }
   matarRec();
-  const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-  r.onresult = (e) => { vozSess = juntar([...e.results].map((x) => x[0].transcript)); mostrarTexto(); };
+  const r = new SR(); r.lang = "pt-BR"; r.interimResults = true; r.maxAlternatives = 1;
+  r.continuous = !IOS; // no iPhone o modo contínuo trava; ele ouve por trechos e o app religa sozinho
+  let ok = false;
+  const marcarOk = () => { if (ok) return; ok = true; falhasSeguidas = 0; if (recAt === r) statusVoz("Ouvindo… fale à vontade"); };
+  r.onstart = marcarOk; r.onaudiostart = marcarOk;
+  r.onresult = (e) => { marcarOk(); vozSess = juntar([...e.results].map((x) => x[0].transcript)); mostrarTexto(); };
   r.onerror = (e) => {
-    if (e.error === "not-allowed" || e.error === "service-not-allowed") { vozOn = false; uiMic(); statusVoz("Microfone bloqueado — digite ou use o microfone do teclado"); }
-    else if (e.error === "audio-capture") { vozOn = false; uiMic(); statusVoz("Microfone ocupado — toque nele para tentar de novo"); }
+    if (recAt !== r) return;
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") falhouMic(automatico ? "Pausado — toque no microfone para continuar" : "Microfone bloqueado — use o ditado do teclado");
+    else if (e.error === "audio-capture") falhouMic("Microfone ocupado — toque nele para tentar de novo");
   };
   r.onend = () => {
     if (recAt !== r) return;
+    clearTimeout(vozTimer);
     vozBase = (vozBase + " " + vozSess).trim(); vozSess = ""; recAt = null;
     if (!vozOn) { uiMic(); return; }
-    vozTimer = setTimeout(() => { if (!vozOn) return; try { ligarVoz(); } catch { vozOn = false; uiMic(); statusVoz("Pausado — toque no microfone para continuar"); } }, 200);
+    if (!ok && ++falhasSeguidas >= 2) return falhouMic(); // não chegou a ouvir: não fica preso em "Ouvindo"
+    vozTimer = setTimeout(() => { if (vozOn) ligarVoz(true); }, 150);
   };
-  recAt = r; vozOn = true; uiMic(); statusVoz("Ouvindo… fale à vontade");
-  try { r.start(); } catch (err) { recAt = null; vozOn = false; uiMic(); statusVoz("Toque no microfone para falar"); }
+  recAt = r; vozOn = true; uiMic(); $("#voiceKb").classList.add("hide");
+  statusVoz(automatico ? "Ouvindo… fale à vontade" : "Ligando o microfone…");
+  try { r.start(); } catch (err) { return falhouMic(automatico ? "Pausado — toque no microfone para continuar" : undefined); }
+  // vigia: se o iPhone não abrir o microfone em 3 s, avisa em vez de fingir que está ouvindo
+  vozTimer = setTimeout(() => { if (recAt === r && !ok) falhouMic(automatico ? "Pausado — toque no microfone para continuar" : undefined); }, 3000);
 }
 function pausarVoz(msg) {
   vozOn = false; clearTimeout(vozTimer);
@@ -1064,11 +1090,12 @@ function pausarVoz(msg) {
 function fecharVoz() { vozOn = false; matarRec(); vozBase = vozSess = ""; $("#voiceOv").classList.remove("show"); document.body.style.overflow = $$(".ov.show").length ? "hidden" : ""; }
 function ouvir() {
   if (!clientes.length || !sabores.length) return toast("Cadastre clientes e sabores primeiro", "err");
-  vozBase = vozSess = ""; $("#voiceTxt").value = ""; $("#voicePrev").innerHTML = ""; $("#voiceTxt").style.height = "";
+  vozBase = vozSess = ""; falhasSeguidas = 0; $("#voiceTxt").value = ""; $("#voicePrev").innerHTML = ""; $("#voiceTxt").style.height = ""; $("#voiceKb").classList.add("hide");
   $("#voiceOv").classList.add("show"); document.body.style.overflow = "hidden";
   ligarVoz(); // precisa ser chamado direto no toque (regra do iPhone)
 }
-$("#voiceMic").addEventListener("click", () => { vibrar(); if (vozOn) pausarVoz(); else { vozBase = $("#voiceTxt").value.trim(); vozSess = ""; ligarVoz(); } });
+$("#voiceMic").addEventListener("click", () => { vibrar(); if (vozOn) pausarVoz(); else { falhasSeguidas = 0; vozBase = $("#voiceTxt").value.trim(); vozSess = ""; ligarVoz(); } });
+$("#voiceKb").addEventListener("click", () => { pausarVoz("Toque no microfone do teclado e fale"); const t = $("#voiceTxt"); t.focus(); t.setSelectionRange(t.value.length, t.value.length); });
 $("#voiceTxt").addEventListener("focus", () => { if (vozOn) pausarVoz("Editando o texto"); });
 $("#voiceTxt").addEventListener("input", (e) => { vozBase = e.target.value; vozSess = ""; crescer(); prevVoz(); });
 $("#voiceCancel").addEventListener("click", fecharVoz);
