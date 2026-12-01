@@ -759,13 +759,15 @@ function renderPedidos() {
       <button class="grp-h" onclick="toggleGrupo('${g.id}')">
         ${avatar(g.nome)}
         <div style="min-width:0;flex:1"><div class="nm">${esc(g.nome)}</div><div class="meta">${g.ps.length} ${g.ps.length === 1 ? "pedido" : "pedidos"} · ${qtd} geladinho${qtd === 1 ? "" : "s"}</div></div>
-        <div class="amt">${g.falta > 0 ? `<b class="num" style="color:var(--red)">${brl(g.falta)}</b><small>a receber</small>` : `<b style="color:var(--green)"><i class="ph-bold ph-check-circle"></i></b><small>tudo pago</small>`}</div>
+        <div class="amt">${filtro === "pago"
+          ? `<b class="num" style="color:var(--green)">${brl(g.ps.reduce((t, p) => t + recebido(p), 0))}</b><small>pago</small>`
+          : g.falta > 0 ? `<b class="num" style="color:var(--red)">${brl(g.falta)}</b><small>a receber</small>` : `<b style="color:var(--green)"><i class="ph-bold ph-check-circle"></i></b><small>tudo pago</small>`}</div>
         <i class="ph-bold ph-caret-down chev"></i>
       </button>
       <div class="grp-b"><div><div class="grp-in">
         ${ords}
         <div class="grp-act">
-          ${g.falta > 0 ? `<button class="btn btn-ghost-green btn-sm" onclick="abrirReceber('${g.id}')"><i class="ph-bold ph-money"></i>Receber</button>` : ""}
+          ${g.falta > 0 && filtro !== "pago" ? `<button class="btn btn-ghost-green btn-sm" onclick="abrirReceber('${g.id}')"><i class="ph-bold ph-money"></i>Receber</button>` : ""}
           <button class="btn btn-ghost-brand btn-sm" onclick="novoParaCliente('${g.id}')"><i class="ph-bold ph-plus"></i>Pedido</button>
           <button class="btn btn-soft btn-sm" onclick="enviarRecibo('${g.id}')"><i class="ph-bold ph-whatsapp-logo"></i>Recibo</button>
         </div>
